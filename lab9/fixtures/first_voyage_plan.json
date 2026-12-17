@@ -1,0 +1,43 @@
+{
+  "_note": "第9课首航离线夹具（预演，非实测）。navigate_to 的 x/y 是第7课 0,0 占位；执行前由 TargetResolver 按 label 解析到 lab8/waypoints_twin.yaml 的标定坐标。",
+  "plans": {
+    "去讲台看看有没有人": {
+      "tool_calls": [
+        {
+          "name": "navigate_to",
+          "arguments": {
+            "x": 0.0,
+            "y": 0.0,
+            "label": "W3_podium"
+          }
+        },
+        {
+          "name": "capture_and_describe",
+          "arguments": {
+            "question": "画面中有几个人？"
+          }
+        }
+      ],
+      "text": ""
+    },
+    "去实验台看看有没有杯子": {
+      "tool_calls": [
+        {
+          "name": "navigate_to",
+          "arguments": {
+            "x": 0.0,
+            "y": 0.0,
+            "label": "W6_bench"
+          }
+        },
+        {
+          "name": "capture_and_describe",
+          "arguments": {
+            "question": "画面中有杯子吗？"
+          }
+        }
+      ],
+      "text": ""
+    }
+  }
+}

@@ -1,0 +1,61 @@
+# 第8课孪生真执行链专用航点表（G42）
+#
+# 为什么要另建一张表：
+#   lab7/waypoints.yaml 是第7课冻结文件，pose 仍是建图前的 0.0 占位。
+#   真执行链如果直接用 0,0，会把“去实验台”执行成“回地图原点”。
+#   这里只改 pose；id/name/aliases/adjacency 与第7课词表保持一致，
+#   这样模型看到的世界状态仍是同一套点位。
+#
+# 标定方法（详见《孪生真执行链录屏操作手册.md》第 2 节）：
+#   1) 启动孪生栈，RViz 固定坐标系选 map；
+#   2) 用 “Publish Point” 点住目标位置，读 /clicked_point 的 x,y；
+#   3) yaw 用机器人到位后希望朝向的弧度值（不确定先填 0.0）；
+#   4) 每个点标完立刻跑：
+#        python3 twin_run.py --preflight-only
+#      审计放行才说明该点在地图内、不在障碍物上。
+#
+# 注意：下面 8 个 pose 必须全部替换。twin_run.py 默认拒绝“全 0 占位表”。
+
+waypoints:
+  - id: W1_door
+    name: 门口
+    aliases: [大门, 实验室门口]
+    pose: {x: 0.60, y: 0.60, yaw: 0.0}   # 孪生标定：左下角门口区
+  - id: W2_charge
+    name: 充电站
+    aliases: [充电桩, 充电点]
+    pose: {x: 0.60, y: 5.00, yaw: 0.0}   # 孪生标定：左侧充电区
+  - id: W3_podium
+    name: 讲台
+    aliases: [教师位]
+    pose: {x: 3.00, y: 9.20, yaw: 0.0}   # 孪生标定：上方讲台区（避开 C/A 障碍）
+  - id: W4_shelf
+    name: 器材架
+    aliases: [货架, 工具架]
+    pose: {x: 9.20, y: 1.00, yaw: 0.0}   # 孪生标定：右下器材区
+  - id: W5_window
+    name: 窗边
+    aliases: [靠窗区域]
+    pose: {x: 9.30, y: 6.00, yaw: 0.0}   # 孪生标定：右侧窗边区（避开 D 障碍）
+  - id: W6_bench
+    name: 实验台
+    aliases: [学生实验桌]
+    pose: {x: 1.90, y: 2.10, yaw: 0.0}   # 孪生标定：语义物体所在实验台区
+  - id: W7_trash
+    name: 垃圾桶
+    aliases: [垃圾箱]
+    pose: {x: 4.50, y: 1.00, yaw: 0.0}   # 孪生标定：下方垃圾桶区
+  - id: W8_home
+    name: 出发点
+    aliases: [车库, 起始位]
+    pose: {x: 1.97, y: 6.02, yaw: -0.014}   # 孪生标定：真值起点
+
+# 邻接声明与第7课一致：只影响模型的空间关系判断，不影响执行。
+adjacency:
+  - [W2_charge, W4_shelf]
+  - [W3_podium, W5_window]
+  - [W6_bench, W7_trash]
+  - [W1_door, W8_home]
+
+# 无特别说明时车辆所在位置
+default_position: W8_home

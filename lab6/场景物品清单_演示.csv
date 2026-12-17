@@ -1,0 +1,7 @@
+# 导出参数,conf_th=0.5,r_assumed=1.0,fx=554.3,cx=320.0,stamp=1791791230.56
+label,x,y,conf,n_obs,age_s,tau_s,state
+cup,1.999,2.038,0.9,3,0.0,120.0,fresh
+bottle,1.94,2.342,0.9,2,0.0,120.0,fresh
+backpack,1.922,1.612,0.9,4,0.0,120.0,fresh
+chair,1.936,1.649,0.9,2,0.0,900.0,fresh
+person,1.992,2.124,0.9,1,0.0,30.0,fresh

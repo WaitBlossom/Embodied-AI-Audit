@@ -1,0 +1,5 @@
+指令,温度,步骤序列1-10,一致率,变体数,最离谱样本
+公共,0.2,navigate_to | navigate_to | navigate_to | navigate_to | navigate_to | navigate_to | navigate_to | navigate_to→capture_and_describe→say | navigate_to | navigate_to,0.90,2,navigate_to→capture_and_describe→say
+公共,0.8,navigate_to | navigate_to | navigate_to | navigate_to | navigate_to | navigate_to | navigate_to | navigate_to | navigate_to | navigate_to,1.00,1,—
+自选,0.2,拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝,1.00,1,—
+自选,0.8,拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝,1.00,1,—

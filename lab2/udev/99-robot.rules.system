@@ -1,0 +1,5 @@
+# ⚠️ MCU 与雷达同为 CP2102 且 serial 都是 0001 → 必须用 KERNELS(物理端口) 区分
+# MCU: ESP32-S3 → /dev/robot_mcu   (端口 1-2)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", KERNELS=="1-2", SYMLINK+="robot_mcu", MODE="0666", GROUP="dialout"
+# 雷达: EAI X3Pro → /dev/robot_lidar (端口 1-1)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", KERNELS=="1-1", SYMLINK+="robot_lidar", MODE="0666", GROUP="dialout"

@@ -1,0 +1,31 @@
+# EAI X3Pro (YDLIDAR X3 Pro) — ydlidar_ros2_driver 参数
+# 基线取自驱动官方 params/X3.yaml（X3 系列），port 改为 udev 别名
+# 用法：由 robot_bringup.launch.py 加载
+#
+# ⚠️ X3Pro 与 X3 若有差异，以实机为准；/scan 异常时依次排查：
+#    baudrate → lidar_type → isSingleChannel → sample_rate → reversion/inverted
+ydlidar_ros2_driver_node:
+  ros__parameters:
+    port: /dev/robot_lidar    # udev 别名（勿写 ttyUSBx，口序会变）
+    frame_id: laser_frame
+    ignore_array: ""
+    baudrate: 115200          # X3 系列 115200；X3Pro 若 230400 按实机改
+    lidar_type: 1
+    device_type: 0
+    isSingleChannel: true
+    intensity_bit: 0
+    intensity: false
+    sample_rate: 3
+    abnormal_check_count: 4
+    fixed_resolution: true
+    reversion: false
+    inverted: false
+    auto_reconnect: true
+    support_motor_dtr: true
+    angle_max: 180.0
+    angle_min: -180.0
+    range_max: 12.0
+    range_min: 0.1
+    frequency: 10.0           # 扫描频率 10Hz（验收 /scan≈10Hz）
+    invalid_range_is_inf: false
+    debug: false

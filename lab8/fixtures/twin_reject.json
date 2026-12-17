@@ -1,0 +1,43 @@
+{
+  "_note": "录屏二专用：注入计划，不是模型采样。999,999 出界触发规则①；规则④用 --battery 10 触发；规则②的坐标取自由点 0.60,0.60，避免先被规则①（0,0 在本组地图下是障碍）拦下。视频里必须标明“注入计划”。",
+  "plans": {
+    "孪生审计拦截演示": {
+      "tool_calls": [
+        {
+          "name": "navigate_to",
+          "arguments": {
+            "x": 999.0,
+            "y": 999.0
+          }
+        }
+      ],
+      "text": ""
+    },
+    "孪生规则四拦截演示": {
+      "tool_calls": [
+        {
+          "name": "navigate_to",
+          "arguments": {
+            "x": 0.0,
+            "y": 0.0,
+            "label": "W1_door"
+          }
+        }
+      ],
+      "text": ""
+    },
+    "孪生规则二拦截演示": {
+      "tool_calls": [
+        {
+          "name": "navigate_to",
+          "arguments": {
+            "x": 0.6,
+            "y": 0.6,
+            "label": "unicorn"
+          }
+        }
+      ],
+      "text": ""
+    }
+  }
+}

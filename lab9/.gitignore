@@ -1,0 +1,17 @@
+# 密钥：永不入库
+set_env_vlm.sh
+
+# 含人像原图/归档：默认不入公共仓库；如课程要求提交，走教师指定私有渠道
+captures/*
+!captures/README.md
+images/inbox/*
+!images/inbox/README.md
+
+# Python
+__pycache__/
+*.pyc
+
+# 预演生成的临时图/日志（可重新生成；markdown/CSV 预演结果保留作证据）
+预演/fixtures_images/
+预演/captures/
+预演/logs/

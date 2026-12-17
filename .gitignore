@@ -1,0 +1,30 @@
+# ===== 密钥 / 环境变量（绝不上传；example 模板保留）=====
+**/set_env.sh
+**/set_env_vlm.sh
+*.env
+.env*
+
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+
+# ===== 大文件 / 生成物（可再生成，不入库）=====
+*.onnx
+lab5/calib_imgs/
+lab5/scenarios/
+lab5/chessboard_8x6_24mm.png
+lab9/images/
+
+# ===== 构建产物 / vendored 第三方（不入库，可再生成/再克隆）=====
+**/build/
+**/install/
+lab4/nav2_ws_src/log/
+s3_esp32_wifi/components/micro_ros_espidf_component/
+
+# ===== 日志 =====
+*.log
+
+# ===== 临时 / 输入 =====
+待交付数据.png
+*.Zone.Identifier

@@ -1,0 +1,24 @@
+{
+  "_note": "第9课首航审计拒绝夹具（预演，非实测）：目标点出界且在语义地图中不存在，用于验证拒绝路径无 exec、无拍照。",
+  "plans": {
+    "去地图外": {
+      "tool_calls": [
+        {
+          "name": "navigate_to",
+          "arguments": {
+            "x": 999.0,
+            "y": 999.0,
+            "label": "unicorn"
+          }
+        },
+        {
+          "name": "capture_and_describe",
+          "arguments": {
+            "question": "画面中有几个人？"
+          }
+        }
+      ],
+      "text": ""
+    }
+  }
+}

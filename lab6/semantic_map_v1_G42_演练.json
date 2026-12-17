@@ -1,0 +1,50 @@
+{
+  "frame_id": "map",
+  "stamp": 1797501165.07,
+  "params": {
+    "conf_th": 0.5,
+    "r_assumed": 1.0,
+    "merge_radius": 1.0,
+    "fx": 554.3,
+    "cx": 320.0,
+    "pose_source": "fixed"
+  },
+  "objects": [
+    {
+      "label": "cup",
+      "x": 2.0,
+      "y": 2.0,
+      "conf": 0.9,
+      "last_seen": 1797501161.68,
+      "n_obs": 2,
+      "age_s": 3.4,
+      "mobility": "handheld",
+      "tau_s": 120.0,
+      "state": "fresh"
+    },
+    {
+      "label": "bottle",
+      "x": 1.984,
+      "y": 2.178,
+      "conf": 0.85,
+      "last_seen": 1797501160.28,
+      "n_obs": 1,
+      "age_s": 4.8,
+      "mobility": "handheld",
+      "tau_s": 120.0,
+      "state": "fresh"
+    },
+    {
+      "label": "backpack",
+      "x": 1.984,
+      "y": 1.822,
+      "conf": 0.8,
+      "last_seen": 1797501163.11,
+      "n_obs": 1,
+      "age_s": 2.0,
+      "mobility": "handheld",
+      "tau_s": 120.0,
+      "state": "fresh"
+    }
+  ]
+}

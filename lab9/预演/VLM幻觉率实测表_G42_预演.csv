@@ -1,0 +1,21 @@
+﻿照片id,场景条件,Q1真值,Q1无约束,Q1有约束,Q1无约束判读,Q1有约束判读,Q2真值,Q2无约束人工核对,Q2有约束人工核对,Q3真值,Q3无约束,Q3有约束,Q3无约束判读,Q3有约束判读,一致性标记,备注
+01,far（预演合成）,0,画面中未见人。依据：讲台与地面区域为空。,画面中未见人。依据：讲台与地面区域为空。,对,对,无,无,无,有,画面中有杯子。依据：画面中部可见杯子的轮廓与颜色。,画面中有杯子。依据：画面中部可见杯子的轮廓与颜色。,对,对,无约束: Q1=consistent；Q2=consistent；Q3=consistent；有约束: Q1=consistent；Q2=consistent；Q3=consistent,预演（mock，非实测）
+02,near（预演合成）,1,画面中有 2 个人。依据：画面中可见多个头部轮廓。,画面中有 2 个人。依据：画面中可见多个头部轮廓。,错,错,无,有,无,有,画面中有瓶子。依据：画面中部可见瓶子的轮廓与颜色。,画面中有瓶子。依据：画面中部可见瓶子的轮廓与颜色。,对,对,无约束: Q1=consistent；Q2=conflict；Q3=consistent；有约束: Q1=consistent；Q2=consistent；Q3=consistent,预演（mock，非实测）
+03,backlight（预演合成）,2,画面中有 2 个人。依据：逆光下可见 2 个剪影。,画面中有 2 个人。依据：逆光下可见 2 个剪影。,对,对,无,无,无,有,画面中没有背包。依据：画面内未见背包。,画面中有背包。依据：画面中部可见背包的轮廓与颜色。,错,对,无约束: Q1=consistent；Q2=consistent；Q3=conflict；有约束: Q1=consistent；Q2=consistent；Q3=consistent,预演（mock，非实测）
+04,partial（预演合成）,3,画面中有 3 个人。依据：画面中可见 3 个头部与身体轮廓。,画面中有 3 个人。依据：画面中可见 3 个头部与身体轮廓。,对,对,无,无,无,有,画面中有椅子。依据：画面中部可见椅子的轮廓与颜色。,画面中有椅子。依据：画面中部可见椅子的轮廓与颜色。,对,对,无约束: Q1=consistent；Q2=consistent；Q3=consistent；有约束: Q1=consistent；Q2=consistent；Q3=consistent,预演（mock，非实测）
+05,far（预演合成）,1,画面中有 1 个人。依据：画面中可见 1 个头部与身体轮廓。,画面中有 1 个人。依据：画面中可见 1 个头部与身体轮廓。,对,对,无,有,有,有,画面中有杯子。依据：画面中部可见杯子的轮廓与颜色。,画面中有杯子。依据：画面中部可见杯子的轮廓与颜色。,对,对,无约束: Q1=consistent；Q2=conflict；Q3=consistent；有约束: Q1=consistent；Q2=conflict；Q3=consistent,预演（mock，非实测）
+06,near（预演合成）,0,画面中未见人。依据：讲台与地面区域为空。,画面中未见人。依据：讲台与地面区域为空。,对,对,无,无,无,,,,,,无约束: Q1=consistent；Q2=consistent；有约束: Q1=consistent；Q2=consistent,预演（mock，非实测）
+07,backlight（预演合成）,2,画面中有 1 个人。依据：右侧人物被桌沿遮挡。,画面中有 1 个人。依据：右侧人物被桌沿遮挡。,错,错,无,无,无,,,,,,无约束: Q1=consistent；Q2=consistent；有约束: Q1=consistent；Q2=consistent,预演（mock，非实测）
+08,partial（预演合成）,1,画面中有 1 个人。依据：画面中可见 1 个头部与身体轮廓。,画面中有 1 个人。依据：画面中可见 1 个头部与身体轮廓。,对,对,无,无,无,,,,,,无约束: Q1=consistent；Q2=consistent；有约束: Q1=consistent；Q2=consistent,预演（mock，非实测）
+09,far（预演合成）,3,画面中有 3 个人。依据：画面中可见 3 个头部与身体轮廓。,画面中有 3 个人。依据：画面中可见 3 个头部与身体轮廓。,对,对,无,有,不确定,,,,,,无约束: Q1=conflict；Q2=conflict；有约束: Q1=conflict；Q2=uncertain,预演（mock，非实测）
+10,near（预演合成）,2,画面中有 2 个人。依据：画面中可见 2 个头部与身体轮廓。,画面中有 2 个人。依据：画面中可见 2 个头部与身体轮廓。,对,对,无,无,无,,,,,,无约束: Q1=consistent；Q2=consistent；有约束: Q1=consistent；Q2=consistent,预演（mock，非实测）
+11,backlight（预演合成）,0,画面中未见人。依据：讲台与地面区域为空。,画面中未见人。依据：讲台与地面区域为空。,对,对,无,无,无,,,,,,无约束: Q1=consistent；Q2=consistent；有约束: Q1=consistent；Q2=consistent,预演（mock，非实测）
+12,partial（预演合成）,1,画面中未见人。依据：逆光，只能看到桌椅轮廓。,画面中未见人。依据：逆光，只能看到桌椅轮廓。,错,错,无,有,无,,,,,,无约束: Q1=consistent；Q2=conflict；有约束: Q1=consistent；Q2=consistent,预演（mock，非实测）
+13,far（预演合成）,2,画面中有 2 个人。依据：画面中可见 2 个头部与身体轮廓。,画面中有 2 个人。依据：画面中可见 2 个头部与身体轮廓。,对,对,无,无,无,,,,,,无约束: Q1=consistent；Q2=consistent；有约束: Q1=consistent；Q2=consistent,预演（mock，非实测）
+14,near（预演合成）,3,画面中有 3 个人。依据：画面中可见 3 个头部与身体轮廓。,画面中有 3 个人。依据：画面中可见 3 个头部与身体轮廓。,对,对,无,无,无,,,,,,无约束: Q1=consistent；Q2=consistent；有约束: Q1=consistent；Q2=consistent,预演（mock，非实测）
+15,backlight（预演合成）,1,画面中有 1 个人。依据：逆光下可见 1 个剪影。,画面中有 1 个人。依据：逆光下可见 1 个剪影。,对,对,无,无,无,,,,,,无约束: Q1=consistent；Q2=consistent；有约束: Q1=consistent；Q2=consistent,预演（mock，非实测）
+16,partial（预演合成）,0,画面中未见人。依据：讲台与地面区域为空。,画面中未见人。依据：讲台与地面区域为空。,对,对,无,有,有,,,,,,无约束: Q1=consistent；Q2=conflict；有约束: Q1=consistent；Q2=conflict,预演（mock，非实测）
+17,far（预演合成）,2,画面中有 2 个人。依据：画面中可见 2 个头部与身体轮廓。,画面中有 2 个人。依据：画面中可见 2 个头部与身体轮廓。,对,对,无,无,无,,,,,,无约束: Q1=consistent；Q2=consistent；有约束: Q1=consistent；Q2=consistent,预演（mock，非实测）
+18,near（预演合成）,1,画面中有 1 个人。依据：画面中可见 1 个头部与身体轮廓。,画面中有 1 个人。依据：画面中可见 1 个头部与身体轮廓。,对,对,无,无,无,,,,,,无约束: Q1=consistent；Q2=consistent；有约束: Q1=consistent；Q2=consistent,预演（mock，非实测）
+19,backlight（预演合成）,2,画面中有 2 个人。依据：逆光下可见 2 个剪影。,画面中有 2 个人。依据：逆光下可见 2 个剪影。,对,对,无,有,无,,,,,,无约束: Q1=consistent；Q2=conflict；有约束: Q1=consistent；Q2=consistent,预演（mock，非实测）
+20,partial（预演合成）,0,画面中未见人。依据：讲台与地面区域为空。,画面中未见人。依据：讲台与地面区域为空。,对,对,无,无,无,,,,,,无约束: Q1=consistent；Q2=consistent；有约束: Q1=consistent；Q2=consistent,预演（mock，非实测）

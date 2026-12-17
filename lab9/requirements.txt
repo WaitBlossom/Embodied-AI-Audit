@@ -1,0 +1,7 @@
+# 第9课 Python 依赖（ROS 2 Humble / vision_msgs 走 apt，不在 pip）
+Pillow>=9.0
+openai>=1.0
+PyYAML>=6.0
+
+# 可选：第8课审计链复用（若仓库已有则可跳过）
+jsonschema>=3.2

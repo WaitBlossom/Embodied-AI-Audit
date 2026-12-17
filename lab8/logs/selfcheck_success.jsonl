@@ -1,0 +1,4 @@
+{"ts": 1792401401.427, "type": "plan", "state": "PLANNING", "payload": {"instruction": "去门口", "tool_names": ["navigate_to"], "text": "", "raw": {"tool_calls": [{"name": "navigate_to", "arguments": {"x": 0.0, "y": 0.0, "label": "W1_door"}}], "text": ""}, "source": "fixture", "replan_count": 0}}
+{"ts": 1792401401.427, "type": "audit", "state": "AUDITING", "payload": {"all_ok": true, "results": [{"ok": true, "rule": "ok", "reason": "ok"}]}}
+{"ts": 1792401401.427, "type": "exec", "state": "EXECUTING", "payload": {"tool": "navigate_to", "arguments": {"x": 0.0, "y": 0.0, "label": "W1_door"}, "ok": true, "detail": "干跑执行 navigate_to"}}
+{"ts": 1792401401.427, "type": "report", "state": "REPORTING", "payload": {"result": "完成（全部步骤执行，干跑）", "evidence": ["四规则全部通过（①–④）", "执行 1 个工具调用"], "limitations": "未验证：语义地图条目的 conf 与真实位置、定位误差、执行层打滑；审计只覆盖规则①–④，规则外失效需第9课交叉验证与第11课回归。", "tool_names": ["navigate_to"]}}
