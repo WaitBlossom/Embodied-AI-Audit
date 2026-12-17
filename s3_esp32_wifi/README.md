@@ -23,7 +23,7 @@
 
 ## 通信配置
 
-- WiFi：`Cool_Li` / `123456li`（写在 `sdkconfig`）
+- WiFi：`Cool_Li` / `***`（写在 `sdkconfig`）
 - micro-ROS agent：`10.197.238.59:9999`（`CONFIG_MICRO_ROS_AGENT_IP/PORT`），`rcl_init_options_set_domain_id(..., 20)`
 - 话题：`/odom`（50Hz）、`/imu`（best_effort，占位，未接 QMI8658B 驱动）、
   `/scan`（10Hz，`laser_frame`，361 点，[-π, π]）、订阅 `/cmd_vel`

@@ -1,6 +1,6 @@
 # ROS 2 查看 WiFi 图传模块画面 — 操作文档
 
-> **2026-12-14 更新（硬件/链路）**：实际控制板为 **MicroROS-V2（YB-EET01-V2.0）**，雷达为 **T-mini Plus**（UART1 GPIO17/18，230400）。Windows 侧中转改为 `udp_relay_route.py`：监听 UDP 9999，按来源 IP 分流（相机 `10.197.238.131` → 本机源端口 42001 → WSL 9999 demux → agent 10001；板子 → 源端口 42002 → demux → agent 10002），两个 agent 均在 `ROS_DOMAIN_ID=20`。相机串口配置未变：`wifi_mode:2`、`sta_ssid:Cool_Li`、`sta_pd:123456li`、`ros2_ip:10.197.238.59`、`domain_id:20`。
+> **2026-12-14 更新（硬件/链路）**：实际控制板为 **MicroROS-V2（YB-EET01-V2.0）**，雷达为 **T-mini Plus**（UART1 GPIO17/18，230400）。Windows 侧中转改为 `udp_relay_route.py`：监听 UDP 9999，按来源 IP 分流（相机 `10.197.238.131` → 本机源端口 42001 → WSL 9999 demux → agent 10001；板子 → 源端口 42002 → demux → agent 10002），两个 agent 均在 `ROS_DOMAIN_ID=20`。相机串口配置未变：`wifi_mode:2`、`sta_ssid:Cool_Li`、`sta_pd:***`、`ros2_ip:10.197.238.59`、`domain_id:20`。
 
 - 更新日期：2026-11-11
 - 环境：Windows 11 + WSL2 Ubuntu 22.04 + ROS 2 Humble
