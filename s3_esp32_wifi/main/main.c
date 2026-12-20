@@ -6,7 +6,8 @@
  *   - 左电机 M1: A=GPIO13, B=GPIO14；编码器 H1A=GPIO5, H1B=GPIO4
  *   - 右电机 M2: A=GPIO11, B=GPIO12；编码器 H2A=GPIO7, H2B=GPIO6
  *   - 状态灯 LED1=GPIO48, LED2=GPIO45；蜂鸣器 GPIO47；电池检测 GPIO3
- *   - 雷达接口 UART1: TX=GPIO17 -> 雷达 M_CTR（空闲高电平=默认6Hz，X3 Pro 无RX）, RX=GPIO18 <- 雷达 TX, 115200 8N1
+ *   - 雷达接口 UART1: 只开 RX=GPIO18 <- 雷达 TX, 115200 8N1（X3 Pro 无 RX 针，UART1_TX 不分配引脚）
+ *     GPIO17 改作 LEDC PWM 输出 -> 雷达 M_CTR（10kHz, 37% ≈ 6Hz 转速）
  *   - 图传模块接口 UART2: TX=GPIO36, RX=GPIO35（本固件未用）
  *   - 雷达型号 YDLIDAR X3 Pro（三角雷达，4 针: VCC/TX/GND/M_CTR，TX 单向 115200 8N1，上电即连续输出）
  *
@@ -44,6 +45,7 @@
 #include "esp_netif.h"
 #include "nvs_flash.h"
 #include <uros_network_interfaces.h>
+#include <rmw_microros/timing.h>
 
 #include <rcl/error_handling.h>
 #include <rcl/rcl.h>
@@ -256,12 +258,19 @@ static void odom_update_from_encoders(void)
  *   角度(deg) = ((FSA>>1)/64) + step*i + 二级修正
  *   距离(m)   = raw / 4000.0   （raw = 4 * mm）
  *   CS = 0xAA55 ^ (byte2|byte3<<8) ^ FSA ^ LSA ^ Σ(raw16)
- * 板子 TX=GPIO17 不再发送命令，保持 UART 空闲高电平（可给 M_CTR 默认 6Hz）。
+ * 引脚分配（2026-12-20 链路打通后定型，与诊断固件 uart1_raw_diag v2 一致）：
+ *   UART1 只分配 RX=GPIO18，TX 用 UART_PIN_NO_CHANGE 不占引脚；
+ *   GPIO17 作独立 LEDC PWM 驱动雷达 M_CTR：10kHz、37% 占空比 ≈ 6Hz 扫描。
  */
 #define LIDAR_UART_NUM      UART_NUM_1
-#define LIDAR_TX_GPIO       17
+#define LIDAR_MCTR_GPIO     17           /* 原 UART1_TX，现作 M_CTR PWM 输出 */
 #define LIDAR_RX_GPIO       18
 #define LIDAR_BAUD          115200
+/* M_CTR PWM：与电机 LEDC 分开用 TIMER_1 / CHANNEL_4（电机占 TIMER_0 / CH0..3） */
+#define MCTR_LEDC_TIMER     LEDC_TIMER_1
+#define MCTR_LEDC_CHANNEL   LEDC_CHANNEL_4
+#define MCTR_PWM_HZ         10000
+#define MCTR_DUTY_PCT       37           /* 100%=恒高=默认6Hz；37%≈6Hz；0%=停转 */
 #define LIDAR_BINS          361          /* [-pi, pi], 1 deg */
 #define LIDAR_MAX_LSN       80
 
@@ -272,6 +281,34 @@ static portMUX_TYPE g_lidar_mux = portMUX_INITIALIZER_UNLOCKED;
 static volatile uint32_t g_lidar_ok_pkts = 0;
 static volatile uint32_t g_lidar_cs_err = 0;
 static volatile uint32_t g_lidar_rx_bytes = 0;
+
+static void lidar_mctr_pwm_init(void)
+{
+    ledc_timer_config_t t = {
+        .speed_mode      = LEDC_MODE,
+        .duty_resolution = LEDC_RES,
+        .timer_num       = MCTR_LEDC_TIMER,
+        .freq_hz         = MCTR_PWM_HZ,
+        .clk_cfg         = LEDC_AUTO_CLK,
+    };
+    ESP_ERROR_CHECK(ledc_timer_config(&t));
+
+    uint32_t full = (1U << 10) - 1;
+    uint32_t duty = (full * MCTR_DUTY_PCT) / 100U;
+    ledc_channel_config_t c = {
+        .gpio_num   = LIDAR_MCTR_GPIO,
+        .speed_mode = LEDC_MODE,
+        .channel    = MCTR_LEDC_CHANNEL,
+        .intr_type  = LEDC_INTR_DISABLE,
+        .timer_sel  = MCTR_LEDC_TIMER,
+        .duty       = (int)duty,
+        .hpoint     = 0,
+    };
+    ESP_ERROR_CHECK(ledc_channel_config(&c));
+    ESP_ERROR_CHECK(ledc_update_duty(LEDC_MODE, MCTR_LEDC_CHANNEL));
+    ESP_LOGI(TAG, "lidar M_CTR PWM: GPIO%d %dHz duty=%d%% (%lu/1023)",
+             LIDAR_MCTR_GPIO, MCTR_PWM_HZ, MCTR_DUTY_PCT, (unsigned long)duty);
+}
 
 static void lidar_uart_init(void)
 {
@@ -285,7 +322,8 @@ static void lidar_uart_init(void)
     };
     /* 顺序按 IDF 官方示例：param_config -> set_pin -> driver_install */
     ESP_ERROR_CHECK(uart_param_config(LIDAR_UART_NUM, &cfg));
-    ESP_ERROR_CHECK(uart_set_pin(LIDAR_UART_NUM, LIDAR_TX_GPIO, LIDAR_RX_GPIO,
+    /* X3 Pro 为单向 TX，UART1_TX 不分配引脚；GPIO17 由 lidar_mctr_pwm_init 接管 */
+    ESP_ERROR_CHECK(uart_set_pin(LIDAR_UART_NUM, UART_PIN_NO_CHANGE, LIDAR_RX_GPIO,
                                  UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
     ESP_ERROR_CHECK(uart_driver_install(LIDAR_UART_NUM, 4096, 0, 0, NULL, 0));
     /* 打开 RX 内部上拉：若雷达 TX 为开漏/弱驱动，无上拉时可能一直读到 0 */
@@ -347,8 +385,9 @@ static void lidar_task(void *arg)
     uint8_t chunk[256];
     uint32_t last_log = 0;
 
+    lidar_mctr_pwm_init();
     lidar_uart_init();
-    /* 不发送启动命令：X3 Pro 无 RX，TX 空闲高电平即可让 M_CTR 默认 6Hz 转动 */
+    /* 不发送启动命令：X3 Pro 无 RX，上电/有 M_CTR PWM 即自动按 115200 连续输出 */
 
     while (true) {
         int n = uart_read_bytes(LIDAR_UART_NUM, chunk, sizeof(chunk), pdMS_TO_TICKS(50));
@@ -411,7 +450,6 @@ nav_msgs__msg__Odometry     odom;
 sensor_msgs__msg__Imu       imu;
 sensor_msgs__msg__LaserScan scan_msg;
 static float g_scan_ranges[LIDAR_BINS];
-static float g_scan_intensities[LIDAR_BINS];
 
 static float cmd_vx = 0, cmd_wz = 0;
 static volatile int g_pub_fail = 0;
@@ -495,11 +533,15 @@ static void timer_callback(rcl_timer_t * timer, int64_t last_call_time)
     rcl_ret_t rc_imu = rcl_publish(&imu_pub, &imu, NULL);
     g_enc_raw[0] = 0; g_enc_raw[1] = 0;
 
-    /* 断线检测（WiFi/UDP） */
-    if (++g_ping_tick >= 25) {                  /* 50Hz × 25 = 500ms */
+    /* 断线检测（WiFi/UDP）
+     * 注意：WiFi 经热点时 RTT 抖动大（实测 8~116ms，均值 ~35ms）。原 30ms 超时
+     * 在 50Hz timer 正常跑起来后每 500ms ping 一次、约 10s 就凑满 20 次失败，
+     * 误判断线并拆掉 micro-ROS 会话（表现为话题十几秒后全部消失、反复重连）。
+     * 改为每 1s ping、超时 200ms、连续失败 10 次（≈10s）才判定断线。 */
+    if (++g_ping_tick >= 50) {                  /* 50Hz × 50 = 1s */
         g_ping_tick = 0;
-        if (rmw_uros_ping_agent(30, 1) != RMW_RET_OK) {
-            if (++g_ping_fail >= 20) {          /* ≈10s 连续失败 → 断线 */
+        if (rmw_uros_ping_agent(200, 1) != RMW_RET_OK) {
+            if (++g_ping_fail >= 10) {          /* ≈10s 连续失败 → 断线 */
                 g_ping_fail = 0;
                 g_link_lost = true;
             }
@@ -563,6 +605,12 @@ static void micro_ros_task(void * arg)
                 ROSIDL_GET_MSG_TYPE_SUPPORT(sensor_msgs, msg, Imu), "/imu") == RCL_RET_OK);
         ok &= (rclc_publisher_init_default(&scan_pub, &node,
                 ROSIDL_GET_MSG_TYPE_SUPPORT(sensor_msgs, msg, LaserScan), "/scan") == RCL_RET_OK);
+        /* 非阻塞可靠发布：rmw_publish 默认同步等 ACK（confirm_delivery，最长 1000ms），
+         * 在 WiFi 往返 10~100ms 抖动下 50Hz timer 被拖到 ~4Hz。把单次等待缩到 3ms：
+         * 片段留在可靠流缓冲里，由后续 spin 的心跳/ACKNACK 重传确认（libmicroros MTU=1400、
+         * STREAM_HISTORY=8 后 /odom 单包、/scan 2 片）。缓冲满时本次发布直接失败丢弃。 */
+        rmw_uros_set_publisher_session_timeout(rcl_publisher_get_rmw_handle(&odom_pub), 3);
+        rmw_uros_set_publisher_session_timeout(rcl_publisher_get_rmw_handle(&scan_pub), 3);
         ok &= (rclc_subscription_init_default(&cmd_sub, &node,
                 ROSIDL_GET_MSG_TYPE_SUPPORT(geometry_msgs, msg, Twist), "/cmd_vel") == RCL_RET_OK);
 
@@ -585,13 +633,14 @@ static void micro_ros_task(void * arg)
         scan_msg.range_min = 0.05f;
         scan_msg.range_max = 12.0f;
         memset(g_scan_ranges, 0, sizeof(g_scan_ranges));
-        memset(g_scan_intensities, 0, sizeof(g_scan_intensities));
         scan_msg.ranges.data = g_scan_ranges;
         scan_msg.ranges.size = LIDAR_BINS;
         scan_msg.ranges.capacity = LIDAR_BINS;
-        scan_msg.intensities.data = g_scan_intensities;
-        scan_msg.intensities.size = LIDAR_BINS;
-        scan_msg.intensities.capacity = LIDAR_BINS;
+        /* 不发布 intensities（X3 Pro 解析器不填强度，原先 361 个 0 白占 1444B，
+         * 使 /scan 需要 7 个 500B 分片；置空后 /scan 约 1.5KB，MTU=1400 下仅 2 片） */
+        scan_msg.intensities.data = NULL;
+        scan_msg.intensities.size = 0;
+        scan_msg.intensities.capacity = 0;
 
         rcl_timer_t timer;
         rcl_timer_t scan_timer;
@@ -656,11 +705,18 @@ void app_main(void)
     motors_stop_all();
     encoders_init();
 
+    /* X3 Pro 雷达任务（UART1 只开 RX=GPIO18, 115200；GPIO17 输出 M_CTR PWM）
+     * 放在 WiFi 初始化之前：uros_network_interface_initialize() 会阻塞到连上 AP，
+     * 若先连 WiFi，AP 不可达时雷达电机与解析都不会启动。 */
+    xTaskCreate(lidar_task, "lidar_task", 6144, NULL, 5, NULL);
+
     /* WiFi 连接 + netif：SSID/密码/agent IP 端口来自 sdkconfig */
     ESP_ERROR_CHECK(uros_network_interface_initialize());
 
-    /* X3 Pro 雷达任务（UART1 GPIO17/18, 115200） */
-    xTaskCreate(lidar_task, "lidar_task", 6144, NULL, 5, NULL);
+    /* 关闭 WiFi 省电（默认 WIFI_PS_MIN_MODEM）：AP beacon 周期 102.4ms，
+     * modem sleep 会把下行包延迟到 wake 窗口，UDP 往返抖到上百 ms，
+     * 导致可靠流发布被 ACK 拖到 ~4Hz。板子 USB 供电，无需省电。 */
+    ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
 
     /* micro-ROS 任务（UDP 传输，domain 20） */
     xTaskCreate(micro_ros_task, "uros_task", CONFIG_MICRO_ROS_APP_STACK, NULL,

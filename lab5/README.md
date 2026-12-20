@@ -7,7 +7,10 @@
 
 | 文件 | 作用 | 要 ROS 吗 |
 |---|---|---|
-| `camera_node.py` | 相机接入：发 `/image_raw` 与 `/camera_info` | 要 |
+| `camera_node.py` | USB 相机接入：发 `/image_raw` 与 `/camera_info` | 要 |
+| `wifi_cam_bridge.py` | **本组实车相机（ESP32 WiFi 图传模块）桥接**：`/espRos/esp32camera`(domain 20, best_effort) → `/image_raw` + `/camera_info`（lab5/6/10/11 通用输入） | 要 |
+| `cam_web_viewer.py` | 浏览器实时看 WiFi 相机：`http://localhost:8080/`（`/stream`、`/snapshot.jpg`） | 要 |
+| `ROS2查看摄像头操作文档.md` | 相机链路启动顺序、浏览器查看、画面翻转、故障排查（**第 0 节 2026-12-20 最新**） | — |
 | `camera_calib.py` | 棋盘格标定（8×6 内角点，格 0.024 m）→ `camera_info.yaml` | 不要 |
 | `yolo_post.py` | **后处理单一真源**：`conf_th`（第一道门）→ NMS（第二道门） | 不要 |
 | `detector_node.py` | 检测节点：ONNX Runtime CPU 推理 → `/detections` | 要 |

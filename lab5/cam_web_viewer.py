@@ -20,6 +20,8 @@
 """
 
 import argparse
+import select
+import socket
 import threading
 
 import cv2
@@ -85,6 +87,17 @@ class CamSub(Node):
         self.store.put(data)
 
 
+def _peer_closed(conn):
+    """非阻塞探测对端是否已关闭（浏览器关标签/退出进程后 MJPEG 线程及时退出）。"""
+    try:
+        r, _, _ = select.select([conn], [], [], 0)
+        if not r:
+            return False
+        return conn.recv(1, socket.MSG_PEEK) == b""
+    except (OSError, ValueError):
+        return True
+
+
 class Handler(BaseHTTPRequestHandler):
     store = None
 
@@ -104,10 +117,14 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
             self.send_header("Cache-Control", "no-cache")
             self.end_headers()
+            try:
+                self.connection.settimeout(5.0)     # 写入卡死时不至于占住线程
+            except OSError:
+                pass
             seq = -1
             try:
-                while True:
-                    data, seq = self.store.wait_next(seq, timeout=2.0)
+                while not _peer_closed(self.connection):
+                    data, seq = self.store.wait_next(seq, timeout=0.2)
                     if data is None:
                         continue
                     self.wfile.write(b"--frame\r\n")
@@ -116,7 +133,8 @@ class Handler(BaseHTTPRequestHandler):
                     self.wfile.write(data)
                     self.wfile.write(b"\r\n")
                     self.wfile.flush()
-            except (BrokenPipeError, ConnectionResetError):
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError,
+                    socket.timeout, OSError):
                 pass
         elif self.path == "/snapshot.jpg":
             data = self.store.latest()
