@@ -36,7 +36,9 @@ class Capture(Node):
         self.last_save_t = 0.0
         self.done = False
         os.makedirs(out, exist_ok=True)
-        qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT,
+        # 相机重连后发布端 QoS 实测为 RELIABLE（2026-12-23），订阅端必须匹配 RELIABLE，
+        # 否则永远收不到帧（best_effort 订阅端 + reliable 发布端在 FastDDS 下不匹配）。
+        qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                          history=HistoryPolicy.KEEP_LAST)
         if src == "compressed":
             self.create_subscription(CompressedImage, "/espRos/esp32camera", self.on_compressed, qos)

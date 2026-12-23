@@ -70,7 +70,7 @@ class CamSub(Node):
         super().__init__("cam_web_viewer")
         self.store = store
         self.flip = flip
-        qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT,
+        qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                          history=HistoryPolicy.KEEP_LAST)
         self.create_subscription(CompressedImage, "/espRos/esp32camera", self.cb, qos)
         self.get_logger().info(f"订阅 /espRos/esp32camera(best_effort)，flip={flip}，等待帧…")

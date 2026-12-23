@@ -42,7 +42,7 @@ class WifiCamBridge(Node):
             self.get_logger().info(f"已加载标定 {calib}: fx={self.K[0][0]:.2f} cx={self.K[0][2]:.2f}")
 
         self.bridge = CvBridge()
-        qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT,
+        qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                          history=HistoryPolicy.KEEP_LAST)
         self.create_subscription(
             CompressedImage, self.get_parameter("sub_topic").value, self.on_compressed, qos)

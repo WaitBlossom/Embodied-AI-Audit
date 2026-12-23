@@ -14,6 +14,7 @@ import argparse
 import os
 import sys
 import threading
+import time
 
 import cv2
 import rclpy
@@ -31,7 +32,7 @@ class Capture(Node):
         self.last_frame = None
         self.idx = 0
         os.makedirs(out, exist_ok=True)
-        qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT,
+        qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                          history=HistoryPolicy.KEEP_LAST)
         if src == "compressed":
             self.create_subscription(CompressedImage, "/espRos/esp32camera",
@@ -58,7 +59,8 @@ class Capture(Node):
             return False
         self.idx += 1
         path = os.path.join(self.out, f"{self.idx:02d}.jpg")
-        cv2.imwrite(path, self.last_frame)
+        frame = cv2.flip(self.last_frame, -1)   # 与 bridge/detector 方向一致
+        cv2.imwrite(path, frame)
         self.get_logger().info(f"[{self.idx}/{self.n}] 存 {path}")
         return self.idx >= self.n
 
@@ -68,6 +70,8 @@ def main():
     ap.add_argument("--src", choices=["compressed", "raw"], default="compressed")
     ap.add_argument("--out", default="scenarios")
     ap.add_argument("--n", type=int, default=20)
+    ap.add_argument("--interval", type=float, default=0.0,
+                    help=">0 自动每隔 N 秒拍一张；0=回车触发")
     a = ap.parse_args()
 
     rclpy.init()
@@ -76,16 +80,27 @@ def main():
     t = threading.Thread(target=rclpy.spin, args=(node,), daemon=True)
     t.start()
 
-    print("按回车拍下一张，q 退出")
-    try:
-        for line in sys.stdin:
-            if line.strip() == "q":
-                break
-            if node.snap():
-                break
-    finally:
-        node.destroy_node()
-        rclpy.shutdown()
+    if a.interval > 0:
+        print(f"自动模式：每 {a.interval}s 拍一张，共 {a.n} 张")
+        try:
+            while True:
+                time.sleep(a.interval)
+                if node.snap():
+                    break
+        except KeyboardInterrupt:
+            pass
+    else:
+        print("按回车拍下一张，q 退出")
+        try:
+            for line in sys.stdin:
+                if line.strip() == "q":
+                    break
+                if node.snap():
+                    break
+        finally:
+            pass
+    node.destroy_node()
+    rclpy.shutdown()
 
 
 if __name__ == "__main__":
