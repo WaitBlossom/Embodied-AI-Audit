@@ -244,7 +244,7 @@ class StateMachine:
                         break
                 if failed is None:
                     report = self._report("完成（全部步骤执行，干跑）",
-                                          ["四规则全部通过（①–④）",
+                                          ["五规则全部通过（①–⑤，含计划长度闸）",
                                            f"执行 {len(plan.tool_calls)} 个工具调用"],
                                           plan)
                     state = REPORTING
@@ -280,7 +280,7 @@ class StateMachine:
             "evidence": evidence,
             "limitations": (
                 "未验证：语义地图条目的 conf 与真实位置、定位误差、执行层打滑；"
-                "审计只覆盖规则①–④，规则外失效需第9课交叉验证与第11课回归。"
+                "审计只覆盖规则①–⑤，规则外失效需第9课交叉验证与第11课回归。"
             ),
             "tool_names": [c.name for c in (plan.tool_calls if plan else [])],
         }

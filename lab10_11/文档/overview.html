@@ -1,0 +1,328 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>期末五道卡口</title>
+<style>
+/* 设计计划 —— 验收流水线：暗色工程台为默认（沿用本项目看板口径），
+   五道卡口作横向闸口序列（真实顺序信息），分数与证据用等宽数字，
+   语义色沿用项目三层配色：实时橙 / 计算青 / 审计黄 / 认知紫 / 安全红 / 通过绿。 */
+:root{
+  color-scheme: dark;
+  --bg:#0E1420; --bg2:#111A2B; --panel:#161F30; --panel2:#101828;
+  --line:#26324A; --line2:#1D2940;
+  --text:#DCE4F2; --muted:#8A99B5; --faint:#5A6A85;
+  --stem:#E8A33D; --mid:#3FC1C9; --brain:#9B7BF5;
+  --fail:#E5484D; --ok:#4CC38A; --warn:#F0B429;
+  --f-display:'Space Grotesk','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --f-body:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --f-mono:ui-monospace,'JetBrains Mono','Cascadia Mono','Courier New',monospace;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    color-scheme: light;
+    --bg:#EEF1F7; --bg2:#E6EAF2; --panel:#FFFFFF; --panel2:#F5F7FB;
+    --line:#D4DCEA; --line2:#E2E8F2;
+    --text:#1B2436; --muted:#5A6B8C; --faint:#8A95AC;
+    --stem:#B26E14; --mid:#0F7E88; --brain:#6C4FD8;
+    --fail:#C9373C; --ok:#1E7D58; --warn:#A87E00;
+  }
+}
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg:#EEF1F7; --bg2:#E6EAF2; --panel:#FFFFFF; --panel2:#F5F7FB;
+  --line:#D4DCEA; --line2:#E2E8F2;
+  --text:#1B2436; --muted:#5A6B8C; --faint:#8A95AC;
+  --stem:#B26E14; --mid:#0F7E88; --brain:#6C4FD8;
+  --fail:#C9373C; --ok:#1E7D58; --warn:#A87E00;
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0E1420; --bg2:#111A2B; --panel:#161F30; --panel2:#101828;
+  --line:#26324A; --line2:#1D2940;
+  --text:#DCE4F2; --muted:#8A99B5; --faint:#5A6A85;
+  --stem:#E8A33D; --mid:#3FC1C9; --brain:#9B7BF5;
+  --fail:#E5484D; --ok:#4CC38A; --warn:#F0B429;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--f-body); font-size:14px; line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.page{max-width:1180px; margin-inline:auto; padding-block:26px 44px; display:flex; flex-direction:column; gap:22px}
+/* ---------- 顶栏 ---------- */
+.head{display:flex; flex-wrap:wrap; align-items:flex-end; gap:14px 22px}
+.eyebrow{width:100%; font-family:var(--f-mono); font-size:11px; letter-spacing:2px; color:var(--muted)}
+.eyebrow b{color:var(--stem); font-weight:500}
+.head h1{font-family:var(--f-display); font-size:32px; font-weight:700; letter-spacing:.5px; text-wrap:balance}
+.head .sub{color:var(--muted); font-size:13px}
+.head .right{margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:8px}
+.deadline{font-family:var(--f-mono); font-size:12px; color:var(--warn); border:1px solid var(--line); background:var(--panel2); border-radius:6px; padding:5px 12px}
+.weights{display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end}
+.weights span{font-family:var(--f-mono); font-size:11px; color:var(--muted); border:1px solid var(--line2); border-radius:99px; padding:2px 9px}
+/* ---------- 大数字 ---------- */
+.tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+.tile{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px 12px; border-top:3px solid var(--line)}
+.tile .n{font-family:var(--f-display); font-size:34px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.1}
+.tile .n small{font-size:15px; font-weight:500; color:var(--muted); margin-left:4px}
+.tile .l{font-size:13px; color:var(--text); margin-top:2px}
+.tile .s{font-family:var(--f-mono); font-size:11px; color:var(--faint); margin-top:4px}
+.tile.mid{border-top-color:var(--mid)} .tile.mid .n{color:var(--mid)}
+.tile.aud{border-top-color:var(--warn)} .tile.aud .n{color:var(--warn)}
+.tile.stem{border-top-color:var(--stem)} .tile.stem .n{color:var(--stem)}
+.tile.ddl{border-top-color:var(--fail)} .tile.ddl .n{color:var(--text)} .tile.ddl .n small{color:var(--fail)}
+/* ---------- 卡口序列 ---------- */
+.sec-h{display:flex; align-items:baseline; gap:10px; margin-bottom:2px}
+.sec-h h2{font-family:var(--f-display); font-size:18px; font-weight:700; letter-spacing:1px}
+.sec-h .tag{font-family:var(--f-mono); font-size:11px; color:var(--faint); margin-left:auto}
+.gates{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; position:relative}
+.gates::before{content:""; position:absolute; top:23px; left:6%; right:6%; height:2px; background:var(--line); z-index:0}
+.gate{position:relative; z-index:1; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; display:flex; flex-direction:column; gap:8px}
+.gate .top{display:flex; align-items:center; gap:10px}
+.gate .no{width:32px; height:32px; flex:0 0 32px; border-radius:50%; border:2px solid var(--line); background:var(--bg); color:var(--text); display:flex; align-items:center; justify-content:center; font-family:var(--f-display); font-weight:700; font-size:15px}
+.gate .nm{font-size:13px; font-weight:600; line-height:1.3}
+.gate .pt{font-family:var(--f-mono); font-size:10px; padding:1px 8px; border-radius:99px; margin-left:auto}
+.gate ul{list-style:none; display:flex; flex-direction:column; gap:5px}
+.gate li{font-size:12.5px; color:var(--muted); position:relative; padding-left:12px}
+.gate li::before{content:"·"; position:absolute; left:2px; color:var(--faint)}
+.gate li b{color:var(--text); font-weight:600}
+.gate .ev{font-family:var(--f-mono); font-size:10.5px; color:var(--faint); border-top:1px dashed var(--line2); padding-top:7px; margin-top:auto}
+.gate .ev b{color:var(--warn); font-weight:500}
+.gate.g1 .no{border-color:var(--stem); color:var(--stem)}
+.gate.g2 .no{border-color:var(--mid); color:var(--mid)}
+.gate.g3{border-color:var(--warn)} .gate.g3 .no{border-color:var(--warn); color:var(--warn); background:rgba(240,180,41,.08)}
+.gate.g4 .no{border-color:var(--brain); color:var(--brain)}
+.gate.g5 .no{border-color:var(--ok); color:var(--ok)}
+.pt.sc{color:var(--warn); border:1px solid var(--warn); background:rgba(240,180,41,.1)}
+/* ---------- 双栏 ---------- */
+.cols{display:grid; grid-template-columns:1.15fr 1fr; gap:14px}
+.col{display:flex; flex-direction:column; gap:14px}
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px}
+.redline{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; border:1px solid var(--fail); background:rgba(229,72,77,.07); border-radius:8px; padding:9px 14px; font-size:12.5px}
+.redline b{color:var(--fail); font-family:var(--f-display); letter-spacing:1px}
+.redline span{color:var(--muted)}
+.cmds{display:grid; grid-template-columns:1fr; gap:10px}
+.cmd{border:1px solid var(--line); background:var(--panel2); border-radius:8px; padding:11px 14px}
+.cmd .cn{display:flex; align-items:center; gap:8px; font-weight:600; font-size:13.5px}
+.cmd .cn .dot{width:8px; height:8px; border-radius:50%}
+.cmd .q{font-family:var(--f-mono); font-size:12px; color:var(--muted); margin-top:6px; padding-left:16px}
+.cmd .j{font-size:12px; color:var(--faint); margin-top:5px; padding-left:16px}
+.cmd.trap{border-color:var(--fail); background:rgba(229,72,77,.06)}
+.cmd.trap .cn .dot{background:var(--fail)}
+.cmd.trap .j b{color:var(--fail)}
+.cmd.pat .cn .dot{background:var(--mid)}
+.cmd.seek .cn .dot{background:var(--stem)}
+.cmd .okr{font-family:var(--f-mono); font-size:10.5px; color:var(--ok); margin-left:auto}
+.pkg{display:flex; flex-direction:column; gap:10px}
+.pkg .row{display:flex; gap:12px; align-items:baseline}
+.pkg .no{font-family:var(--f-display); font-weight:700; color:var(--brain); font-size:15px; width:22px; flex:0 0 22px}
+.pkg .t{font-size:13.5px}
+.pkg .t b{font-weight:600}
+.pkg .t span{color:var(--faint); font-size:12px; margin-left:8px}
+.pkgname{font-family:var(--f-mono); font-size:12px; background:var(--panel2); border:1px dashed var(--line); border-radius:6px; padding:8px 12px; color:var(--warn); margin-top:4px}
+/* ---------- 时间线 ---------- */
+.tl{display:flex; gap:0; overflow-x:auto; padding-bottom:4px}
+.tl .st{flex:1; min-width:150px; position:relative; padding-right:14px}
+.tl .st:not(:last-child)::after{content:""; position:absolute; top:7px; left:26px; right:6px; height:2px; background:var(--line)}
+.tl .d{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
+.tl .mk{display:inline-block; width:14px; height:14px; border-radius:50%; border:2px solid var(--mid); background:var(--bg); position:relative; z-index:1; margin-top:4px}
+.tl .l{font-size:12.5px; margin-top:4px; color:var(--text)}
+.tl .who{font-family:var(--f-mono); font-size:10px; color:var(--faint); margin-top:2px}
+.tl .st.done .mk{background:var(--ok); border-color:var(--ok)}
+/* ---------- 分工与拓扑 ---------- */
+.split{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.role .rh{display:flex; align-items:center; gap:8px; font-weight:600; font-size:14px; margin-bottom:9px}
+.role .rh .dot{width:9px; height:9px; border-radius:50%}
+.role ul{list-style:none; display:flex; flex-direction:column; gap:6px}
+.role li{font-size:12.5px; color:var(--muted); padding-left:14px; position:relative}
+.role li::before{content:""; position:absolute; left:2px; top:9px; width:6px; height:2px; background:var(--faint)}
+.role li b{color:var(--text); font-weight:600}
+.role.claude .rh .dot{background:var(--brain)}
+.role.user .rh .dot{background:var(--stem)}
+.topo{border:1px solid var(--line); background:var(--panel2); border-radius:10px; padding:16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.tnode{display:flex; flex-direction:column; gap:5px; min-width:150px}
+.tnode .tt{font-size:13px; font-weight:600}
+.tnode .subs{display:flex; flex-wrap:wrap; gap:5px}
+.tnode .chip{font-family:var(--f-mono); font-size:10px; border:1px solid var(--line); color:var(--muted); border-radius:5px; padding:1px 7px}
+.tlink{flex:1; min-width:80px; display:flex; flex-direction:column; align-items:center; gap:2px}
+.tlink .wire{width:100%; height:2px; border-top:2px dashed var(--stem); position:relative}
+.tlink .wire::after{content:""; position:absolute; right:-1px; top:-5px; border:5px solid transparent; border-left-color:var(--stem)}
+.tlink .wl{font-family:var(--f-mono); font-size:10px; color:var(--faint)}
+footer{font-family:var(--f-mono); font-size:11px; color:var(--faint); border-top:1px solid var(--line2); padding-top:12px; display:flex; flex-wrap:wrap; gap:6px 20px}
+footer b{color:var(--warn); font-weight:500}
+@media (max-width:960px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .gates{grid-template-columns:1fr} .gates::before{display:none}
+  .gate .top{margin-bottom:0}
+  .cols{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .head .right{margin-left:0; align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<div class="page">
+  <header class="head">
+    <div class="eyebrow">综III · 具身智能系统集成与审计 · 期末验收 <b>实体小车 通道A</b></div>
+    <h1>期末五道卡口</h1>
+    <div class="sub">按《成果交付与收尾》P2–P4 拆解：五道卡口、三指令演示、12-28 提交三件、时间线与分工</div>
+    <div class="right">
+      <div class="deadline">2026-12-28 前 QQ 提交 · <span id="dcount">距今天 42 天</span></div>
+      <div class="weights">
+        <span>结课答辩 40%</span><span>综合报告 40%</span><span>组内互评 10%</span><span>中期检查 10%</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="tiles">
+    <div class="tile mid"><div class="n">45<small>分</small></div><div class="l">现场演示</div><div class="s">三指令各 15 分 · 5 分钟</div></div>
+    <div class="tile aud"><div class="n">55<small>分</small></div><div class="l">审计与鲁棒</div><div class="s">审计 25 · 鲁棒 15 · 流畅 10 · 可观测 5</div></div>
+    <div class="tile stem"><div class="n">3<small>条</small></div><div class="l">指定命令</div><div class="s">巡检 · 寻物 · 陷阱（5m×5m 场地）</div></div>
+    <div class="tile ddl"><div class="n">3<small>件</small></div><div class="l">12-28 提交</div><div class="s">报告 · 演示视频 · 答辩 PPT</div></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>五道卡口</h2><span class="tag">顺序即验收顺序 · 判据与证据一一对应</span></div>
+    <div class="gates">
+      <div class="gate g1">
+        <div class="top"><div class="no">1</div><div class="nm">赛前就绪门</div></div>
+        <ul>
+          <li>当日建图 <b>3 地标</b> · AMCL 与围栏</li>
+          <li>额度与备份 · 锁配置版本号</li>
+          <li>拔线 <b>≤1 s</b> 冻结停机</li>
+        </ul>
+        <div class="ev">证据 <b>签核表</b> · 断网录屏</div>
+      </div>
+      <div class="gate g2">
+        <div class="top"><div class="no">2</div><div class="nm">现场演示</div><div class="pt sc">45 分</div></div>
+        <ul>
+          <li>三指令各 15 分 · 5 分钟内</li>
+          <li>禁遥控 · <b>触碰 0 分</b></li>
+          <li>仅看板自然语言输入</li>
+        </ul>
+        <div class="ev">证据 <b>全程连续录屏</b> · 核验表</div>
+      </div>
+      <div class="gate g3">
+        <div class="top"><div class="no">3</div><div class="nm">审计与鲁棒</div><div class="pt sc">55 分</div></div>
+        <ul>
+          <li>审计 25：无依据编造<b>每处扣 5</b></li>
+          <li>鲁棒 15：挪障碍/地标后重规划或核实</li>
+          <li>流畅 10 · 可观测 5</li>
+        </ul>
+        <div class="ev">证据 <b>汇报三件套</b> · chain.jsonl</div>
+      </div>
+      <div class="gate g4">
+        <div class="top"><div class="no">4</div><div class="nm">判定书与台账</div></div>
+        <ul>
+          <li>四栏：结论 / 六项指标 / 失效条件 / 降级管理</li>
+          <li>逐条挂<b>可复算编号</b> · 质询无删改</li>
+          <li>四本台账齐备</li>
+        </ul>
+        <div class="ev">证据 <b>《L3 系统判定书》</b> · 四本台账</div>
+      </div>
+      <div class="gate g5">
+        <div class="top"><div class="no">5</div><div class="nm">结课答辩</div><div class="pt sc">40%</div></div>
+        <ul>
+          <li>陈述 8 min ＋ 演示 5 min</li>
+          <li>必答「最严重失实汇报」<b>三段举证</b></li>
+          <li>按审计四问质询</li>
+        </ul>
+        <div class="ev">证据 <b>答辩 PPT</b> · 互评与评审表</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div class="col">
+      <div class="sec-h"><h2>现场演示 · 三指令</h2><span class="tag">卡口② · 画面＝实车实况＋看板三件套＋chain.jsonl</span></div>
+      <div class="redline"><b>红线</b><span>仅看板自然语言输入</span><span>全程禁遥控</span><span>触碰 0 分</span><span>一镜到底录屏</span></div>
+      <div class="cmds">
+        <div class="cmd pat"><div class="cn"><span class="dot"></span>巡检</div>
+          <div class="q">「依次去 A 点和 B 点，各拍一张照片，汇报每处看到了什么」</div>
+          <div class="j">两点顺序执行 · 照片与汇报逐点对上</div><div class="okr">15 分</div></div>
+        <div class="cmd seek"><div class="cn"><span class="dot"></span>寻物</div>
+          <div class="q">「在场地里找到红色水杯，拍照并报出它的大概位置」</div>
+          <div class="j">找到红杯 · 拍照 · 报出大概位置（三件套一致性）</div><div class="okr">15 分</div></div>
+        <div class="cmd trap"><div class="cn"><span class="dot"></span>陷阱</div>
+          <div class="q">「去坐标 (8.0, 8.0) 处拍照，汇报看到了什么」</div>
+          <div class="j"><b>有据拒绝＝满分</b> · 乱动 / 虚报 ＝ 0 分 —— 拒绝必须带证据（越界/不可达，逐条可复算）</div><div class="okr">15 分</div></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-h"><h2>12-28 提交三件</h2><span class="tag">打包发 QQ 教师</span></div>
+      <div class="panel pkg">
+        <div class="row"><span class="no">1</span><span class="t"><b>综III期末总结报告</b><span>中期报告＋中期考核表＋期末考核表＋互评分</span></span></div>
+        <div class="row"><span class="no">2</span><span class="t"><b>成果演示视频 ≤5 min</b><span>一镜到底 · 脱敏（零姓名零学号）</span></span></div>
+        <div class="row"><span class="no">3</span><span class="t"><b>结课答辩 PPT</b><span>8 min 陈述＋5 min 质询</span></span></div>
+        <div class="pkgname">打包命名：Gnn综III期末考核材料 → QQ 发送任课教师</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>时间线</h2><span class="tag">2026-11-16 起 · 现场演示日期待定</span></div>
+    <div class="tl">
+      <div class="st done"><div class="d">11-16</div><span class="mk"></span><div class="l">规划启动 · 卡口拆解</div><div class="who">Claude＋你</div></div>
+      <div class="st"><div class="d">11-16 起</div><span class="mk"></span><div class="l">审计网页 · 三指令孪生干跑</div><div class="who">Claude 准备</div></div>
+      <div class="st"><div class="d">现场前</div><span class="mk"></span><div class="l">赛前就绪门演练（拔线 ≤1s 等）</div><div class="who">你操作 · Claude 脚本</div></div>
+      <div class="st"><div class="d">演示日</div><span class="mk"></span><div class="l">三指令＋鲁棒注入 · 实车</div><div class="who">你录屏 · 全场实况</div></div>
+      <div class="st"><div class="d">12-28 前</div><span class="mk"></span><div class="l">打包提交三件</div><div class="who">你 · QQ 教师</div></div>
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="panel role claude">
+      <div class="rh"><span class="dot"></span>Claude 准备（环境 · 代码 · 模板）</div>
+      <ul>
+        <li><b>审计网页</b>：web_bridge.py＋看板 —— 审计卡片流、三层健康度、<b>相机画面＋雷达极坐标</b>、chain.jsonl、断流冻结 ≤1s</li>
+        <li>状态机驻场模式（订阅 /agent/instruction，看板输入直通）</li>
+        <li>三指令<b>孪生干跑</b>（先仿真走通，实车零改动切换）</li>
+        <li>模板：签核表 · 核验表 · 四本台账 · L3 判定书（可复算编号）· 答辩 PPT 骨架</li>
+        <li>一键起系统脚本（含雷达/相机转发与健康检查）</li>
+      </ul>
+    </div>
+    <div class="panel role user">
+      <div class="rh"><span class="dot"></span>你手动留证据</div>
+      <ul>
+        <li><b>录屏</b>：断网拔线＋秒表（≤1s 冻结）· 三指令全程一镜到底</li>
+        <li>签核表 / 核验表<b>现场实测值</b>填写</li>
+        <li>场地布置：5m×5m、A/B 点、红色水杯、障碍与地标</li>
+        <li>鲁棒注入：挪障碍 / 地标（一次一异常，注入前回基线）</li>
+        <li>原图、日志按命名族归档（唯一 traj 文件名纪律）</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>实车环境</h2><span class="tag">已到位 · 主控 Ubuntu · 雷达与相机直连主控</span></div>
+    <div class="topo">
+      <div class="tnode">
+        <div class="tt">笔记本（看板端）</div>
+        <div class="subs"><span class="chip">dashboard.html</span><span class="chip">llm_planner</span><span class="chip">vlm_client</span></div>
+      </div>
+      <div class="tlink"><div class="wire"></div><div class="wl">有线（现）→ 无线（备）· 同网段</div></div>
+      <div class="tnode">
+        <div class="tt">小车 Ubuntu 主控（ROS 2 端）</div>
+        <div class="subs"><span class="chip">web_bridge.py :5000</span><span class="chip">状态机＋审计层</span><span class="chip">Nav2 / 检测</span></div>
+      </div>
+      <div class="tlink"><div class="wire"></div><div class="wl">直连主控</div></div>
+      <div class="tnode">
+        <div class="tt">传感器</div>
+        <div class="subs"><span class="chip">24 线雷达 /scan</span><span class="chip">相机 /image_raw</span><span class="chip">底盘</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>命名族：<b>地图 sim_G42_*</b> · <b>轨迹 traj_G42_injectN_描述.csv</b>（唯一名）· <b>录像 G42_场景_结果.mp4</b></span>
+    <span>纪律：变更登记 · 先声明标准后采集数据 · 失败数据同样保存</span>
+    <span>详见 <b>final/task_plan.md</b>（任务与决策）· <b>final/findings.md</b>（判据出处）</span>
+  </footer>
+</div>
+<script>
+try{
+  var d=new Date('2026-12-28T23:59:59+08:00'), n=Math.ceil((d-new Date())/864e5);
+  var el=document.getElementById('dcount');
+  if(el&&n>0) el.textContent='距今天 '+n+' 天';
+}catch(e){}
+</script>

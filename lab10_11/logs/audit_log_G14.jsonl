@@ -1,0 +1,110 @@
+{"ts": "2026-11-16T16:22:15+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-11-16T16:43:01+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-11-16T16:45:59+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-11-16T16:48:09+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-11-16T16:48:09+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-11-16T16:48:31+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-11-16T16:48:32+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-11-16T17:08:36+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-11-16T17:08:37+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-11-16T17:08:47+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-11-16T17:08:48+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-11-16T17:16:30+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T15:27:05+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T15:29:39+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T15:32:57+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T15:33:50+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T15:34:03+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T15:34:08+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T15:34:11+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T15:48:34+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T15:52:01+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T15:52:08+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T15:52:09+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T15:52:15+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T15:52:15+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:03:07+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:04:45+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:04:53+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:05:01+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:13:54+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:18:57+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:19:02+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:19:10+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T16:25:23+08:00", "result": "拒绝", "evidence": ["模型未产生可执行步骤（空计划）"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:25:27+08:00", "result": "拒绝", "evidence": ["模型未产生可执行步骤（空计划）"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:25:33+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:26:50+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:27:58+08:00", "result": "拒绝", "evidence": ["规则④｜电量不足 15%，拒绝新任务（当前 14.0%）"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:29:34+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T16:32:16+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:32:55+08:00", "result": "拒绝", "evidence": ["规则②｜语义地图中'cup'信息已过期（age_s=5709475s > τ=1800s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:34:13+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:35:22+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:37:15+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:38:26+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T16:39:11+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T17:55:27+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T17:55:49+08:00", "result": "拒绝", "evidence": ["规则②｜语义地图中不存在'水杯'。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T17:55:59+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T17:56:41+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T17:56:43+08:00", "result": "拒绝", "evidence": ["规则②｜语义地图中'cup'信息已过期（age_s=5743s > τ=1800s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T17:56:51+08:00", "result": "拒绝", "evidence": ["模型未产生可执行步骤（空计划）"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T18:03:07+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:00:24+08:00", "result": "拒绝", "evidence": ["规则②｜语义地图中'cup'信息已过期（age_s=16764s > τ=120s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:00:41+08:00", "result": "拒绝", "evidence": ["规则②｜语义地图中不存在'水杯'。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:01:19+08:00", "result": "拒绝", "evidence": ["规则②｜语义地图中不存在'水杯'。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:01:45+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:04:22+08:00", "result": "拒绝", "evidence": ["规则②｜语义地图中不存在'水杯'。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:04:23+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:04:24+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:05:20+08:00", "result": "拒绝", "evidence": ["规则②｜语义地图中'cup'信息已过期（age_s=126s > τ=120s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:05:20+08:00", "result": "拒绝", "evidence": ["规则②｜语义地图中'cup'信息已过期（age_s=126s > τ=120s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:05:21+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:05:22+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:28:16+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:28:16+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:28:16+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:28:16+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:28:20+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:28:20+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:28:20+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:28:20+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:28:24+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:28:24+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:28:24+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:28:24+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:28:30+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:28:30+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:28:32+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:28:34+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:28:35+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:28:36+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:28:40+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:28:40+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:28:41+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:28:53+08:00", "result": "完成", "evidence": [], "replan_count": 2, "loop_count": 3}
+{"ts": "2026-12-17T21:29:21+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:21+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:21+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:22+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:25+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:25+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:25+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:25+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:29+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:29+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:29+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:29+08:00", "result": "拒绝", "evidence": ["规则①｜目标(4.9,7.8)位于障碍物内"], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:34+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:34+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:35+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:29:35+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:29:37+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:38+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:39+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:29:39+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:29:41+08:00", "result": "完成", "evidence": [], "replan_count": 0, "loop_count": 1}
+{"ts": "2026-12-17T21:29:42+08:00", "result": "完成", "evidence": [], "replan_count": 1, "loop_count": 2}
+{"ts": "2026-12-17T21:29:42+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}
+{"ts": "2026-12-17T21:29:43+08:00", "result": "超限", "evidence": [], "replan_count": 3, "loop_count": 3}

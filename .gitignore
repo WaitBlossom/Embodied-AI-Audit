@@ -8,6 +8,8 @@
 __pycache__/
 *.pyc
 *.pyo
+.venv/
+**/.venv/
 
 # ===== 大文件 / 生成物（可再生成，不入库）=====
 *.onnx
@@ -27,4 +29,5 @@ s3_esp32_wifi/components/micro_ros_espidf_component/
 
 # ===== 临时 / 输入 =====
 待交付数据.png
+带交付数据.png
 *.Zone.Identifier

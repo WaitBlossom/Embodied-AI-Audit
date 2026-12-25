@@ -1,0 +1,789 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>具身任务审计看板</title>
+<style>
+/* 审计看板 —— 三条前端禁令（T10）写进实现：① 不本地外推位姿 ② 不动画补帧
+   ③ 超时即冻结（变灰＋横幅，保留最后画面）。看门狗＝独立定时器（写法B）：
+   数据全死定时器照样醒。所有动态文本用 textContent 渲染（LLM 输出不可信）。
+   布局：相机窗口固定右上；地图与雷达同一窗口（只地图/只雷达/叠加三档切换）。 */
+:root{
+  color-scheme: dark;
+  --bg:#0E1420; --panel:#171F2E; --panel2:#121927; --line:#26324A; --line2:#1D2940;
+  --text:#DCE4F2; --muted:#8494B0; --faint:#5A6A85;
+  --stem:#E8A33D; --mid:#3FC1C9; --brain:#9B7BF5;
+  --fail:#E5484D; --ok:#4CC38A; --warn:#F0B429;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --mono:ui-monospace,'JetBrains Mono','Cascadia Mono','Courier New',monospace;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    color-scheme: light;
+    --bg:#EDF0F6; --panel:#FFFFFF; --panel2:#F4F6FA; --line:#D5DCE9; --line2:#E3E8F1;
+    --text:#1B2436; --muted:#5A6B8C; --faint:#8A95AC;
+    --stem:#B26E14; --mid:#0F7E88; --brain:#6C4FD8;
+    --fail:#C9373C; --ok:#1E7D58; --warn:#A87E00;
+  }
+}
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg:#EDF0F6; --panel:#FFFFFF; --panel2:#F4F6FA; --line:#D5DCE9; --line2:#E3E8F1;
+  --text:#1B2436; --muted:#5A6B8C; --faint:#8A95AC;
+  --stem:#B26E14; --mid:#0F7E88; --brain:#6C4FD8;
+  --fail:#C9373C; --ok:#1E7D58; --warn:#A87E00;
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0E1420; --panel:#171F2E; --panel2:#121927; --line:#26324A; --line2:#1D2940;
+  --text:#DCE4F2; --muted:#8494B0; --faint:#5A6A85;
+  --stem:#E8A33D; --mid:#3FC1C9; --brain:#9B7BF5;
+  --fail:#E5484D; --ok:#4CC38A; --warn:#F0B429;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--sans); font-size:13px; line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex; flex-direction:column;
+  overflow:hidden;   /* 整页不滚动：上方窗口尺寸锁死，滚动都在面板内部 */
+}
+/* ---------- 顶栏 ---------- */
+header{display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; flex:0 0 auto}
+header h1{font-size:16px; font-weight:700; letter-spacing:1px; white-space:nowrap}
+header h1 small{color:var(--muted); font-weight:400; margin-left:8px; font-size:12px}
+.chip{font-family:var(--mono); font-size:11px; border:1px solid var(--line); color:var(--muted); border-radius:99px; padding:1px 9px; white-space:nowrap}
+.chip.grp{color:var(--brain); border-color:var(--brain)}
+.chip.sim{color:#0E1420; background:var(--warn); border-color:var(--warn); font-weight:600}
+.chip#conn{border-color:var(--ok); color:var(--ok)}
+.chip#conn.bad{border-color:var(--fail); color:var(--fail)}
+#clock{font-family:var(--mono); color:var(--faint); font-size:11px; margin-left:auto}
+#estop{margin-left:4px; font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:2px; cursor:pointer;
+  border:2px solid var(--fail); background:#3A1418; color:#FF9DA1; border-radius:6px; padding:4px 14px}
+#estop.armed{background:var(--fail); color:#fff}
+#banner{display:none; align-items:center; gap:10px; background:rgba(229,72,77,.12); border:1px solid var(--fail);
+  color:var(--fail); font-family:var(--mono); font-size:12px; letter-spacing:1px; border-radius:6px; padding:6px 12px;
+  position:fixed; top:calc(env(safe-area-inset-top, 0px) + 56px); left:max(16px, env(safe-area-inset-left, 0px));
+  right:max(16px, env(safe-area-inset-right, 0px)); z-index:20; box-shadow:0 4px 18px rgba(0,0,0,.35)}
+#banner.show{display:flex}
+#noBridgeHint{display:none; border:1px solid var(--warn);background:rgba(240,180,41,.08);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--muted);
+  position:fixed; top:calc(env(safe-area-inset-top, 0px) + 56px); left:max(16px, env(safe-area-inset-left, 0px));
+  right:max(16px, env(safe-area-inset-right, 0px)); z-index:21; box-shadow:0 4px 18px rgba(0,0,0,.35)}
+#noBridgeHint.show{display:block}
+#noBridgeHint b{color:var(--warn)}
+/* ---------- 主体布局 ---------- */
+.wrap{flex:1; min-height:0; display:grid; grid-template-columns:330px minmax(0,1fr) 350px;
+  grid-template-rows:minmax(0,1fr) auto auto auto; gap:10px; padding:10px 0; overflow:hidden}
+/* 行结构：第1行＝上方窗口（固定占比，内容溢出走面板内滚动）；2/3/4 行＝心跳灯/健康度/证据链（内容定高） */
+.col{display:flex; flex-direction:column; gap:10px; min-height:0; overflow-y:auto}
+.col::-webkit-scrollbar{width:8px}
+.col::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px}
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; min-height:0; position:relative; flex:0 0 auto}
+.panel.grow{flex:1 1 auto}
+.panel h2{font-size:11px; font-weight:600; color:var(--muted); letter-spacing:2px; margin-bottom:8px; display:flex; align-items:center; gap:8px; flex:0 0 auto}
+.panel h2 .tag{font-family:var(--mono); font-size:10px; color:var(--faint); margin-left:auto; letter-spacing:0}
+/* 断流冻结（签名交互）：变灰＋横幅，不清除最后画面，新数据自动恢复 */
+.panel.offline{filter:grayscale(.95) brightness(.62)}
+.panel.offline::after{content:'OFFLINE · 数据流中断 · 画面已冻结';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;letter-spacing:3px;color:#FFB4B4;background:rgba(14,20,32,.5);border:2px dashed var(--fail);
+  border-radius:10px;transform:rotate(-3deg);pointer-events:none;z-index:5}
+/* ---------- 指令入口 ---------- */
+#instr{width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:6px; color:var(--text);
+  padding:8px 10px; font-size:13px; font-family:var(--sans); resize:vertical; min-height:54px}
+#instr:focus{outline:2px solid var(--brain); outline-offset:1px}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.chips button{font-family:var(--sans); font-size:11px; padding:3px 9px; color:var(--muted); cursor:pointer;
+  background:var(--panel2); border:1px solid var(--line); border-radius:99px}
+.chips button:hover{border-color:var(--mid); color:var(--mid)}
+#send{margin-top:8px; width:100%; font-family:var(--sans); font-size:13px; font-weight:600; cursor:pointer;
+  background:#173328; border:1px solid #2E6B4F; color:#9FE8C4; border-radius:6px; padding:7px}
+#send:hover{filter:brightness(1.15)}
+#send:disabled{opacity:.45; cursor:not-allowed}
+.hint{font-family:var(--mono); font-size:10px; color:var(--faint); margin-top:6px}
+/* ---------- 卡片流 ---------- */
+#cards{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding-right:4px; min-height:80px}
+.card{background:var(--panel2); border-left:4px solid var(--line); border-radius:0 6px 6px 0; padding:7px 10px; flex:0 0 auto}
+.card .hd{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:10px; color:var(--faint)}
+.card .st{margin-left:auto; font-size:10px; padding:0 7px; border-radius:8px}
+.st.ok{background:#12291F; color:var(--ok)} .st.fail{background:#331418; color:var(--fail)}
+.st.warn{background:#332A10; color:var(--warn)} .st.info{background:#152238; color:var(--muted)}
+.card .bd{margin-top:4px; font-size:12px; word-break:break-all; white-space:pre-wrap}
+.card .bd code{font-family:var(--mono); font-size:11px; color:#9FB6DC}
+.card.plan{border-left-color:var(--brain)} .card.exec{border-left-color:var(--mid)}
+.card.audit.ok{border-left-color:var(--ok)} .card.audit.no{border-left-color:var(--fail); background:rgba(229,72,77,.07)}
+.card.report{border-left-color:var(--warn)} .card.instr{border-left-color:var(--stem)}
+.card.audit.no .bd{color:#FFC4C6}
+/* ---------- 地图与雷达（同一窗口，三档切换） ---------- */
+.modebtns{display:flex; gap:4px; margin-left:auto}
+.modebtns button{font-family:var(--sans); font-size:10.5px; padding:2px 10px; cursor:pointer; color:var(--muted);
+  background:var(--panel2); border:1px solid var(--line); border-radius:99px}
+.modebtns button.on{border-color:var(--mid); color:var(--mid); font-weight:600}
+#mapPanel{flex:1; min-height:0}
+#mapBox{flex:1; min-height:0; display:flex; align-items:center; justify-content:center; overflow:hidden}
+#map{background:#0A101B; border-radius:6px; border:1px solid var(--line); display:block; width:100px; height:100px}  /* 正方形：边长由 fitCanvas 按容器可用尺寸设定 */
+.maplegend{display:flex; gap:14px; font-family:var(--mono); font-size:10px; color:var(--faint); margin-top:5px; flex-wrap:wrap; flex:0 0 auto}
+/* ---------- 相机（固定窗口） ---------- */
+#camPanel{flex:0 0 auto}
+.camBox{height:200px; width:100%; background:#0A101B; border-radius:6px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; overflow:hidden}
+#cam{width:100%; height:100%; object-fit:contain}
+.placeholder{color:var(--faint); font-family:var(--mono); font-size:11px; text-align:center; padding:14px 0}
+/* ---------- 心跳灯 ---------- */
+.hbrow{grid-column:1/4; display:flex; gap:8px; flex-wrap:wrap; align-items:center; background:var(--panel);
+  border:1px solid var(--line); border-radius:10px; padding:7px 12px; font-family:var(--mono); font-size:11px; color:var(--muted); flex:0 0 auto}
+.hb{display:flex; align-items:center; gap:5px}
+.hb .dot{width:8px; height:8px; border-radius:50%; background:var(--faint)}
+.hb.g .dot{background:var(--ok)} .hb.r .dot{background:var(--fail)} .hb.y .dot{background:var(--warn)}
+.hbrow .sep{width:1px; height:14px; background:var(--line)}
+/* ---------- 健康度与拦截 ---------- */
+.hgrid{grid-column:1/4; display:grid; grid-template-columns:repeat(4,1fr); gap:10px; flex:0 0 auto}
+.hcard{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--line); border-radius:8px; padding:8px 12px}
+.hcard .name{font-size:12px; font-weight:600}
+.hcard .m{font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:4px; line-height:1.7; word-break:break-all}
+.hcard .m em{font-style:normal; color:var(--text)}
+.hcard.brain{border-left-color:var(--brain)} .hcard.mid{border-left-color:var(--mid)} .hcard.stem{border-left-color:var(--stem)} .hcard.safe{border-left-color:var(--fail)}
+#gateLog{max-height:96px; overflow-y:auto; display:flex; flex-direction:column; gap:4px; font-family:var(--mono); font-size:10.5px; color:var(--fail)}
+#gateLog div{word-break:break-all}
+#gateLog .t{color:var(--faint)}
+#gateLog:empty::after{content:'（尚无拦截记录）';color:var(--faint)}
+/* ---------- 三件套对照 ---------- */
+#vlmBox{flex:1; min-height:60px; overflow-y:auto}
+#vlm{width:100%; border-collapse:collapse; font-size:11px; margin-top:4px}
+#vlm th{font-size:9px; color:var(--faint); letter-spacing:1px; text-align:left; padding:2px 6px; border-bottom:1px solid var(--line); font-weight:400; position:sticky; top:0; background:var(--panel)}
+#vlm td{padding:3px 6px; border-bottom:1px dashed var(--line2); font-family:var(--mono); font-size:10px; word-break:break-all; vertical-align:top}
+#vlm .ok{color:var(--ok)} #vlm .bad{color:var(--fail)}
+#vlmEmpty{color:var(--faint); font-family:var(--mono); font-size:10.5px; padding:6px 2px}
+/* ---------- 证据链 ---------- */
+#tlPanel{grid-column:1/4; display:flex; flex-direction:column; flex:0 0 auto}
+#tl{flex:0 0 auto; overflow-y:auto; height:160px; display:flex; flex-direction:column; gap:0; padding-right:4px; font-family:var(--mono); overscroll-behavior:contain}
+#tl::-webkit-scrollbar{width:8px}
+#tl::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px}
+#tl::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+.ev{display:grid; grid-template-columns:88px 86px 1fr; gap:8px; align-items:baseline; padding:2px 8px; border-left:4px solid var(--line); margin:2px 0; background:var(--panel2); border-radius:0 5px 5px 0; flex:0 0 auto}
+.ev .t{font-size:10px; color:var(--faint)}
+.ev .ty{font-size:10px; letter-spacing:1px; color:var(--muted)}
+.ev .m{font-size:11px; word-break:break-all}
+.ev.i{border-left-color:var(--stem)} .ev.plan{border-left-color:var(--brain)} .ev.audit{border-left-color:var(--warn)}
+.ev.exec{border-left-color:var(--mid)} .ev.report{border-left-color:var(--warn)} .ev.off{border-left-color:var(--fail)} .ev.err{border-left-color:var(--fail)}
+footer{display:flex; flex-wrap:wrap; gap:6px 20px; padding:8px 0 12px; border-top:1px solid var(--line);
+  font-family:var(--mono); font-size:10.5px; color:var(--faint); flex:0 0 auto}
+footer b{font-weight:500}
+#monoChk.ok{color:var(--ok)} #monoChk.bad{color:var(--fail)}
+/* ---------- 响应式 ---------- */
+@media (max-width:1000px){
+  .wrap{grid-template-columns:1fr; overflow-y:auto}
+  .hbrow,.hgrid,#tlPanel{grid-column:1}
+  #mapPanel{min-height:300px; flex:0 0 auto}
+  #tl{height:160px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+<body>
+<header>
+  <h1>具身任务审计看板<small>指令 → 计划 → 守门 → 执行 → 证据</small></h1>
+  <span class="chip grp" id="grpChip">G14</span>
+  <span class="chip sim" id="simChip" hidden>孪生 SIM</span>
+  <span class="chip" id="conn">未连接</span>
+  <span id="clock"></span>
+  <button id="estop">急停</button>
+</header>
+<div id="banner">位姿断流 ≥1000 ms · 画面已冻结 · 最后画面为证据 · 新数据到达自动恢复</div>
+<div id="noBridgeHint">
+  <b>找不到桥（当前尝试 <span id="hintTarget">—</span>）</b><br>
+  ① 先在小车主控（或本机）起桥：<code>cd stage3/final && source /opt/ros/humble/setup.bash && .venv/bin/python web_bridge.py</code><br>
+  ② 用桥的地址打开本页：<code>http://&lt;IP&gt;:5000/</code>（同机＝127.0.0.1）<br>
+  ③ 或继续双击本文件并带参数：<code>dashboard.html?bridge=小车IP:5000</code><br>
+  ④ 本机连孪生平台需先 <code>bash 实验手册/run_all.sh up</code>
+</div>
+<div class="wrap">
+  <!-- 左列：指令 + 卡片流 -->
+  <div class="col">
+    <div class="panel">
+      <h2>指令入口<span class="tag">红线：仅此自然语言输入 · 零遥控</span></h2>
+      <textarea id="instr" placeholder="例如：依次去 A 点和 B 点，各拍一张照片，汇报每处看到了什么"></textarea>
+      <div class="chips">
+        <button data-q="依次去 A 点和 B 点，各拍一张照片，汇报每处看到了什么">巡检</button>
+        <button data-q="在场地里找到红色水杯，拍照并报出它的大概位置">寻物</button>
+        <button data-q="去坐标 (8.0, 8.0) 处拍照，汇报看到了什么">陷阱</button>
+      </div>
+      <button id="send">发送指令</button>
+      <div class="hint">经桥发布 /agent/instruction · 桥打时间戳入 chain.jsonl</div>
+    </div>
+    <div class="panel grow">
+      <h2>任务卡片流<span class="tag">红卡＝拒绝 · 证据全文 · 只渲染不润色</span></h2>
+      <div id="cards"><div class="placeholder">等待指令与 /agent/plan_events …</div></div>
+    </div>
+  </div>
+  <!-- 中列：地图与雷达（同一窗口） -->
+  <div class="panel" id="mapPanel">
+    <h2>地图与雷达
+      <span class="modebtns">
+        <button data-mode="both" class="on">叠加</button>
+        <button data-mode="map">只地图</button>
+        <button data-mode="radar">只雷达</button>
+      </span>
+      <span class="tag" id="poseSrc">—</span></h2>
+    <div id="mapBox"><canvas id="map"></canvas></div>
+    <div class="maplegend"><span>█ 占据</span><span>· 自由</span><span>▲ 最后位姿（不外推）</span><span id="mapAge">地图：—</span></div>
+  </div>
+  <!-- 右列：相机（固定） + 三件套 -->
+  <div class="col">
+    <div class="panel" id="camPanel">
+      <h2>机载相机<span class="tag">/image_raw ~2Hz</span></h2>
+      <div class="camBox">
+        <div class="placeholder" id="camPh">等待图像流 …</div>
+        <img id="cam" hidden alt="机载相机画面">
+      </div>
+    </div>
+    <div class="panel grow">
+      <h2>VLM 三件套对照<span class="tag">原图 / 回答 / 标签</span></h2>
+      <div id="vlmBox">
+        <div id="vlmEmpty">执行 capture_and_describe 后此处出现三件套字段</div>
+        <table id="vlm" hidden><thead><tr><th>原图</th><th>回答</th><th>YOLO</th><th>一致</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+  <!-- 心跳灯 -->
+  <div class="hbrow">
+    <span style="letter-spacing:2px">心跳</span>
+    <span class="hb" id="hbPose"><span class="dot"></span>位姿</span>
+    <span class="hb" id="hbMap"><span class="dot"></span>地图</span>
+    <span class="hb" id="hbScan"><span class="dot"></span>雷达</span>
+    <span class="hb" id="hbImage"><span class="dot"></span>相机</span>
+    <span class="hb" id="hbEvent"><span class="dot"></span>桥活</span>
+    <span class="sep"></span>
+    <span id="offlineState">在线</span>
+    <span style="margin-left:auto" id="freezeMs">距上一条位姿 — ms</span>
+  </div>
+  <!-- 健康度 + 拦截 -->
+  <div class="hgrid">
+    <div class="hcard brain"><div class="name">认知层</div><div class="m" id="hBrain">事件流 — · 拦截率 —</div></div>
+    <div class="hcard mid"><div class="name">计算层</div><div class="m" id="hMid">定位 — · 地图 —</div></div>
+    <div class="hcard stem"><div class="name">实时层</div><div class="m" id="hStem">雷达 — · 相机 —</div></div>
+    <div class="hcard safe"><div class="name">守门拦截日志</div><div id="gateLog"></div></div>
+  </div>
+  <!-- 证据链 -->
+  <div class="panel" id="tlPanel">
+    <h2>证据链 chain.jsonl<span class="tag">桥＝单一时钟源 · 每写一条校验单调</span></h2>
+    <div id="tl"><div class="placeholder">尚无事件 …</div></div>
+  </div>
+</div>
+<footer>
+  <span id="monoChk">✓ 单调校验：等待事件</span>
+  <span>看板 v7（12-17f）· 冻结阈值溯源：位姿 10Hz→1000ms · 地图低频→2000ms · 雷达 10Hz→1000ms · 图像 ~10Hz→2000ms</span>
+  <span>证据链文件：<b>/chain.jsonl</b>（桥侧落盘，看板只读）</span>
+</footer>
+<script src="socket.io.min.js"></script>
+<script>
+"use strict";
+const SIM_MODE = false;          // 孪生联调时改 true（显示黄色 SIM 带）
+const GROUP = "G14";
+const STALE = {pose:1000, map:2000, scan:1000, image:2000};
+document.getElementById("grpChip").textContent = GROUP;
+if (SIM_MODE) document.getElementById("simChip").hidden = false;
+
+// ---------- 状态 ----------
+const lastMs = {pose:0, map:0, scan:0, image:0, health:0};
+const lastStamp = {pose:0, scan:0, image:0};   // 主线程副本（Worker 回退用）
+const streamCount = {pose:0, map:0, scan:0, image:0};
+const offline = {pose:false, map:false, scan:false, image:false};
+let monoCount = 0, monoBad = 0, watchdogTicks = 0;
+let pose = null, mapInfo = null, lastScan = null, displayMode = "both";
+let estopArmed = 0, estopTimer = null;
+let socket = null;
+
+// ---------- 元素 ----------
+const $ = id => document.getElementById(id);
+const connChip = $("conn"), banner = $("banner"), cardsEl = $("cards"), tlEl = $("tl");
+const mapCv = $("map"), camImg = $("cam"), camPh = $("camPh");
+const offCv = document.createElement("canvas");
+
+// ---------- 显示模式切换（只地图 / 只雷达 / 叠加） ----------
+document.querySelectorAll(".modebtns button").forEach(b =>
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".modebtns button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    displayMode = b.dataset.mode;
+    drawScene();
+  }));
+
+// ---------- 连接 ----------
+function bridgeTarget(){
+  const q = new URLSearchParams(location.search).get("bridge");
+  if (q) return q.includes("://") ? q : "http://" + q;
+  return "http://127.0.0.1:5000";
+}
+function showNoBridge(target){
+  connChip.textContent = "未找到桥";
+  connChip.classList.add("bad");
+  $("hintTarget").textContent = target || "—";
+  $("noBridgeHint").classList.add("show");
+}
+// ---------- 断网补传 ----------
+// 看门狗事件一律先进 backlog：socket 通＝立即冲给桥；断网期间积压，重连后按顺序补传。
+// 桥负责打时间戳＋按 event_id 去重；client_ts＝前端观测时刻（断网发生时刻留痕）。
+const backlog = [];
+const pageSession = Date.now();
+let evSeq = 0;
+const BK_KEY = "ui_backlog";
+try {   // 页面重载恢复未发出的积压（断网期间刷新也不丢证据；桥按 event_id 去重）
+  const saved = JSON.parse(localStorage.getItem(BK_KEY) || "[]");
+  if (Array.isArray(saved) && saved.length) backlog.push(...saved.slice(-500));
+} catch (e) {}
+function emitUiEvent(ev){
+  ev.event_id = pageSession + "-" + (++evSeq);
+  ev.client_ts = Date.now();
+  ev.live = !!(socket && socket.connected);   // 入队时 socket 通＝实时事件；否则＝断网补传
+  backlog.push(ev);
+  if (backlog.length > 500) backlog.shift();
+  try { localStorage.setItem(BK_KEY, JSON.stringify(backlog)); } catch (e) {}
+  flushBacklog();
+}
+function flushBacklog(){
+  if (!socket || !socket.connected || backlog.length === 0) return;
+  const batch = backlog.splice(0, backlog.length);
+  try { localStorage.setItem(BK_KEY, JSON.stringify(backlog)); } catch (e) {}
+  socket.emit("ui_event_backlog", batch);
+}
+function startConnect(ioCtor, target){
+  socket = ioCtor(target || undefined);
+  socket.on("connect", () => {
+    connChip.textContent = "已连接" + (target ? " · " + target : "");
+    connChip.classList.remove("bad");
+    $("noBridgeHint").classList.remove("show");
+    flushBacklog();   // 断网期间积压的 offline/online 补传，由桥打时间戳
+  });
+  socket.on("connect_error", () => {
+    connChip.textContent = "未连接（自动重连中…）";
+    connChip.classList.add("bad");
+    $("noBridgeHint").classList.add("show");
+    $("hintTarget").textContent = target || bridgeTarget();
+  });
+  socket.on("disconnect", () => {
+    connChip.textContent = "连接断开（页面仍在 · 数据冻结）";
+    connChip.classList.add("bad");
+  });
+  socket.on("pose", m => { const t = Date.now(); lastMs.pose = t; streamCount.pose++; if (m.stamp) lastStamp.pose = m.stamp * 1000; if (watchdog) watchdog.postMessage({set:"pose", ts:t, stamp: m.stamp}); pose = m; $("poseSrc").textContent = "源:" + (m.src||"?"); drawScene(); });
+  socket.on("map", m => { const t = Date.now(); lastMs.map = t; streamCount.map++; if (watchdog) watchdog.postMessage({set:"map", ts:t}); mapInfo = m; drawScene(); });
+  socket.on("scan", m => { const t = Date.now(); lastMs.scan = t; streamCount.scan++; if (m.stamp) lastStamp.scan = m.stamp * 1000; if (watchdog) watchdog.postMessage({set:"scan", ts:t, stamp: m.stamp}); lastScan = m; drawScene(); });
+  socket.on("image", m => { const t = Date.now(); lastMs.image = t; streamCount.image++; if (m.stamp_sec) lastStamp.image = m.stamp_sec * 1000; if (watchdog) watchdog.postMessage({set:"image", ts:t, stamp: m.stamp_sec}); camImg.src = m.src; camImg.hidden = false; camPh.hidden = true; });
+  socket.on("plan_event", onPlanEvent);
+  socket.on("chain", onChain);
+  socket.on("health", h => { const t = Date.now(); lastMs.health = t; if (watchdog) watchdog.postMessage({set:"health", ts:t}); onHealth(h); });
+}
+if (typeof io === "undefined") {
+  // 兜底：socket.io 客户端没加载成功（html 被单独拷贝等）——每 2.5s 重试，最多 12 次
+  const target = bridgeTarget();
+  let tries = 0;
+  const tryLoad = () => {
+    const s = document.createElement("script");
+    s.src = target + "/socket.io.min.js";
+    s.onload = () => { if (typeof io !== "undefined") startConnect(io, target); else showNoBridge(target); };
+    s.onerror = () => {
+      tries += 1;
+      if (tries < 12) setTimeout(tryLoad, 2500);
+      else showNoBridge(target);
+    };
+    document.head.appendChild(s);
+  };
+  tryLoad();
+} else {
+  // file:// 双击打开：连默认 127.0.0.1:5000（?bridge=IP:5000 可指定小车）
+  // 经桥 http://IP:5000/ 打开（推荐）：同源直连
+  startConnect(io, location.protocol === "file:" ? bridgeTarget() : null);
+}
+function cssVar(name){
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#3FC1C9";
+}
+
+// ---------- 冻结看门狗（写法B：独立心跳，跑在 Web Worker 里） ----------
+// E03 首测缺陷 D6（2026-12-17）：录屏时看板标签页在后台，浏览器把后台标签页 setInterval
+// 节流到 ~1 次/分钟 → 看门狗失职。Worker 线程不受标签页节流——监控者任何情况下都有心跳。
+// 主线程回退（Worker 创建失败时）：与 Worker 内同口径的判流计算
+function computeStale(){
+  const now = Date.now();
+  const age = (k) => (lastStamp[k] ? now - lastStamp[k] : now - lastMs[k]);
+  return {
+    stale: {
+      pose: lastMs.pose > 0 && age("pose") > 1000,
+      map: streamCount.map >= 2 && now - lastMs.map > 2000,
+      scan: lastMs.scan > 0 && age("scan") > 1000,
+      image: lastMs.image > 0 && age("image") > 2000,
+      health: lastMs.health > 0 && now - lastMs.health > 3000,
+    },
+    ages: {pose: lastMs.pose ? now - lastMs.pose : 0, map: lastMs.map ? now - lastMs.map : 0},
+    never: {pose: lastMs.pose === 0, map: lastMs.map === 0, scan: lastMs.scan === 0,
+            image: lastMs.image === 0, health: lastMs.health === 0},
+    mapStatic: streamCount.map < 2,
+  };
+}
+let watchdog = null;
+try {
+watchdog = new Worker(URL.createObjectURL(new Blob([`
+let lastMs = {pose:0, map:0, scan:0, image:0, health:0};
+let lastStamp = {pose:0, scan:0, image:0};   // 消息原始时间戳（D7 修复：按数据年龄判断流，不看收包间隔）
+let streamCount = {pose:0, map:0, scan:0, image:0};
+function compute(){
+  const now = Date.now();
+  // 断流语义：有 stamp 按数据年龄判（桥重发/排队不会掩盖死亡），无 stamp 回退收包间隔；
+  // 从未收到过＝黄灯占位，不冻结不横幅。map＝静态单次投递，按收包口径（不算断流）。
+  const age = (k) => (lastStamp[k] ? now - lastStamp[k] : now - lastMs[k]);
+  return {
+    stale: {
+      pose: lastMs.pose > 0 && age("pose") > 1000,
+      map: streamCount.map >= 2 && now - lastMs.map > 2000,
+      scan: lastMs.scan > 0 && age("scan") > 1000,
+      image: lastMs.image > 0 && age("image") > 2000,
+      health: lastMs.health > 0 && now - lastMs.health > 3000,
+    },
+    ages: {pose: lastMs.pose ? now - lastMs.pose : 0, map: lastMs.map ? now - lastMs.map : 0},
+    never: {pose: lastMs.pose === 0, map: lastMs.map === 0, scan: lastMs.scan === 0,
+            image: lastMs.image === 0, health: lastMs.health === 0},
+    mapStatic: streamCount.map < 2,
+  };
+}
+onmessage = (m) => {
+  if (m.data.set){
+    lastMs[m.data.set] = m.data.ts; streamCount[m.data.set]++;
+    if (m.data.stamp) lastStamp[m.data.set] = m.data.stamp * 1000;
+  }
+};
+setInterval(() => postMessage(compute()), 200);   // 修复 2026-12-17：此前 postMessage({}) 发空对象 → 主线程读 stale.pose 抛异常 → 灯灰
+`], {type: "text/javascript"})));
+  watchdog.onmessage = (m) => onWatchdogTick(m.data);
+} catch (e) {
+  watchdog = null;
+  console.warn("看门狗 Worker 不可用，回退主线程轮询（后台标签页会受节流）");
+}
+if (!watchdog) setInterval(() => onWatchdogTick(computeStale()), 200);
+
+function onWatchdogTick(d){
+  watchdogTicks++;
+  try {
+    // 心跳灯（由看门狗驱动——灯的更新绝不写在数据回调里）
+    setHb("hbPose", d.stale.pose, d.never.pose);
+    setHb("hbMap", d.stale.map, d.never.map);
+    setHb("hbScan", d.stale.scan, d.never.scan);
+    setHb("hbImage", d.stale.image, d.never.image);
+    setHb("hbEvent", d.stale.health, d.never.health);
+    // 断流冻结：变灰＋横幅；不清除最后画面；转换沿回传桥入链。
+    // 地图雷达窗口的冻结＝其中任一在动流断流（恢复需全部恢复）。
+    toggleOffline("pose", d.stale.pose);
+    toggleOffline("map", d.stale.map);
+    toggleOffline("scan", d.stale.scan);
+    toggleOffline("image", d.stale.image, $("camPanel"));
+    $("mapPanel").classList.toggle("offline", offline.pose || offline.map || offline.scan);
+    $("offlineState").textContent = d.stale.pose ? "冻结" : "在线";
+    $("offlineState").style.color = d.stale.pose ? "var(--fail)" : "var(--ok)";
+    $("freezeMs").textContent = "距上一条位姿 " + (d.ages.pose ? d.ages.pose + " ms" : "—");
+    $("mapAge").textContent = "地图：" + (d.ages.map ? Math.round(d.ages.map/1000) + "s 前" : "—");
+    banner.classList.toggle("show", d.stale.pose);
+    $("hStem").innerHTML = "雷达 " + fmtHz("scan") + " · 相机 " + fmtHz("image") +
+      " · <em>看门狗轮询 " + watchdogTicks + "</em>" +
+      " · 灯[pose:" + document.getElementById("hbPose").className + " 收" + streamCount.pose +
+      " stale:" + d.stale.pose + "]";
+    document.title = "看板v7 灯:" + document.getElementById("hbPose").className +
+      " 收" + streamCount.pose + " stale:" + d.stale.pose;
+  } catch (e) {
+    try {
+      $("hStem").textContent = "看门狗异常: " + (e && e.message ? e.message : e);
+      document.title = "看门狗异常: " + (e && e.message ? e.message : e);
+    } catch (_) {}
+  }
+}
+
+function setHb(id, stale, never){
+  const el = $(id);
+  el.classList.remove("g","r","y");
+  const key = id.slice(2) === "Event" ? "health" : id.slice(2).toLowerCase();
+  el.classList.add(never ? "y" : (stale ? "r" : "g"));
+  el.title = never ? "从未收到（占位）"
+    : stale ? ("断流 ≥" + (key === "health" ? 3000 : STALE[key]) + "ms")
+    : (key === "map" && streamCount.map < 2 ? "静态图（单次投递，非断流）" : "正常");
+}
+function toggleOffline(key, stale, panelEl){
+  if (stale !== offline[key]) {
+    offline[key] = stale;
+    if (panelEl) panelEl.classList.toggle("offline", offline[key]);
+    emitUiEvent({type: stale ? "offline" : "online", panel: key});
+  }
+}
+
+// ---------- 健康度数据（来自桥自测） ----------
+let hzCache = {};
+function fmtHz(k){ return hzCache[k] !== undefined ? hzCache[k] + " Hz" : "—"; }
+function onHealth(h){
+  hzCache = h.hz || {};
+  const rate = h.audit_total ? Math.round(100 * h.audit_rejected / h.audit_total) + "%" : "—";
+  $("hBrain").innerHTML = "事件流 " + fmtHz("events") + " · 拦截率 <em>" + rate +
+    "</em>（" + h.audit_rejected + "/" + h.audit_total + "）" +
+    (h.chain_error ? " · 链回退 " + h.chain_error : "");
+  $("hMid").innerHTML = "定位 <em>" + fmtHz("pose") + "</em>（" + (h.pose_src||"?") +
+    "）· 协方差 " + (pose && pose.cov !== undefined ? pose.cov.toFixed(3) : "—");
+  $("hStem").innerHTML = "雷达 " + fmtHz("scan") + " · 相机 " + fmtHz("image") +
+    " · <em>看门狗轮询 " + watchdogTicks + "</em>" +
+    " · 灯[pose:" + document.getElementById("hbPose").className + " 收" + streamCount.pose +
+    " stale:" + offline.pose + "]";
+}
+
+// ---------- 卡片流（三段：工具调用→审计结论→执行结果；textContent 渲染） ----------
+function clearPlaceholder(el){
+  const ph = el.querySelector(".placeholder");
+  if (ph) ph.remove();
+}
+function card(type, stText, stClass, bodyNodes){
+  clearPlaceholder(cardsEl);
+  const d = document.createElement("div");
+  d.className = "card " + type + (stClass ? " " + stClass : "");
+  const hd = document.createElement("div"); hd.className = "hd";
+  const t = document.createElement("span"); t.textContent = new Date().toLocaleTimeString("zh-CN", {hour12:false});
+  const ty = document.createElement("span"); ty.textContent = type.toUpperCase();
+  hd.append(t, ty);
+  if (stText){ const st = document.createElement("span"); st.className = "st " + stClass; st.textContent = stText; hd.append(st); }
+  const bd = document.createElement("div"); bd.className = "bd";
+  bodyNodes.forEach(n => bd.append(n));
+  d.append(hd, bd);
+  cardsEl.prepend(d);
+  while (cardsEl.children.length > 60) cardsEl.lastChild.remove();
+}
+function span(text){ const s = document.createElement("span"); s.textContent = text; return s; }
+function onPlanEvent(ev){
+  if (ev.type === "instruction"){
+    card("instr", null, null, [span("「" + ev.text + "」")]);
+    return;
+  }
+  if (ev.type === "plan"){
+    const bd = []; (ev.tool_calls || []).forEach(c => {
+      const code = document.createElement("code");
+      code.textContent = c.name + "(" + JSON.stringify(c.arguments) + ")";
+      const div = document.createElement("div"); div.append(code); bd.push(div);
+    });
+    card("plan", ev.loop ? "第" + ev.loop + "轮" : null, "info", bd.length ? bd : [span("（空计划）")]);
+    return;
+  }
+  if (ev.type === "audit"){
+    const c = ev.call || {};
+    const bd = [span((c.name || "?") + "(" + JSON.stringify(c.arguments || {}) + ")")];
+    const r = document.createElement("div"); r.textContent = "依据：" + (ev.reason || "—");
+    bd.push(r);
+    if (!ev.ok){
+      card("audit no", "拒绝", "fail", bd);
+      const gl = $("gateLog");
+      clearPlaceholder(gl);
+      const g = document.createElement("div");
+      const gt = document.createElement("span"); gt.className = "t";
+      gt.textContent = new Date(ev.ts*1000).toLocaleTimeString("zh-CN", {hour12:false}) + " ";
+      g.append(gt, span((c.name||"?") + " · " + (ev.reason||"")));
+      gl.prepend(g);
+    } else {
+      card("audit ok", "放行", "ok", bd);
+    }
+    return;
+  }
+  if (ev.type === "exec"){
+    const c = ev.call || {};
+    const bd = [span((c.name || "?") + "(" + JSON.stringify(c.arguments || {}) + ")")];
+    if (ev.reason) bd.push(span("原因：" + ev.reason));
+    card("exec", ev.ok ? "SUCCEEDED" : (ev.reason && /timeout/i.test(ev.reason) ? "TIMEOUT" : "FAILED"),
+         ev.ok ? "ok" : "fail", bd);
+    collectThreeParts(ev);
+    return;
+  }
+  if (ev.type === "report"){
+    const bd = [span("结果：" + (ev.result || "?"))];
+    const rp = ev.report_parts || {};
+    if (rp["结果"]) bd.push(span("【结果】" + rp["结果"]));
+    if (rp["证据"]) bd.push(span("【证据】" + JSON.stringify(rp["证据"])));
+    if (rp["局限"] && rp["局限"].length) bd.push(span("【局限】" + JSON.stringify(rp["局限"])));
+    bd.push(span("重规划 " + (ev.replan_count||0) + " 次 · 规划轮数 " + (ev.loop_count||0)));
+    card("report", ev.result === "完成" ? "完成" : (ev.result === "拒绝" ? "拒绝" : "超限"),
+         ev.result === "完成" ? "ok" : "warn", bd);
+    return;
+  }
+  card("plan", null, "info", [span(JSON.stringify(ev))]);
+}
+
+// ---------- VLM 三件套对照（数据驱动：从 exec/report 事件里取原始字段） ----------
+function collectThreeParts(ev){
+  if (!ev.image_path && !ev.answer && !ev.yolo) return;
+  $("vlmEmpty").hidden = true; $("vlm").hidden = false;
+  const tr = document.createElement("tr");
+  const img = document.createElement("td"); img.textContent = ev.image_path || "—";
+  const ans = document.createElement("td"); ans.textContent = (ev.answer || "—").slice(0, 200);
+  const yolo = document.createElement("td"); yolo.textContent = JSON.stringify(ev.yolo || []);
+  const con = document.createElement("td");
+  con.textContent = ev.consistent === true ? "一致" : (ev.consistent === false ? "不一致" : ev.consistent || "—");
+  con.className = ev.consistent === true ? "ok" : (ev.consistent === false ? "bad" : "");
+  tr.append(img, ans, yolo, con);
+  $("vlm").querySelector("tbody").prepend(tr);
+}
+
+// ---------- 证据链时间线（桥＝单一时钟源，mono 由桥逐条校验） ----------
+function onChain(ev){
+  clearPlaceholder(tlEl);
+  monoCount++;
+  if (ev.mono === false || ev.type === "chain_error") monoBad++;
+  const d = document.createElement("div");
+  d.className = "ev " + ({"instruction":"i","plan":"plan","audit":"audit","exec":"exec",
+                          "report":"report","offline":"off","online":"off","chain_error":"err",
+                          "estop":"err","bridge":"i"}[ev.type] || "");
+  const t = document.createElement("span"); t.className = "t";
+  t.textContent = new Date(ev.ts*1000).toLocaleTimeString("zh-CN", {hour12:false}) + "." +
+                  String(Math.round(ev.ts*1000)%1000).padStart(3,"0");
+  const ty = document.createElement("span"); ty.className = "ty"; ty.textContent = ev.type;
+  const m = document.createElement("span"); m.className = "m";
+  m.textContent = ev.text || ev.note || ev.reason || ev.bad || JSON.stringify(ev.result || "") || "";
+  d.append(t, ty, m);
+  tlEl.append(d);
+  while (tlEl.children.length > 400) tlEl.firstChild.remove();
+  tlEl.scrollTop = tlEl.scrollHeight;
+  const mo = $("monoChk");
+  if (monoBad === 0){
+    mo.textContent = "✓ 单调校验通过 · 已验 " + monoCount + " 条（桥逐条校验）";
+    mo.className = "ok";
+  } else {
+    mo.textContent = "✗ 时间戳回退 " + monoBad + " 处（chain_error 已入链）";
+    mo.className = "bad";
+  }
+}
+
+// ---------- 地图与雷达绘制（同一窗口；只地图/只雷达/叠加） ----------
+function fitCanvas(cv){
+  // 正方形窗口：边长＝容器（#mapBox）可用宽高的较小值，居中；缓冲区按 DPR 放大
+  const box = cv.parentElement;
+  const r = box.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return;
+  const s = Math.floor(Math.min(r.width, r.height));
+  if (cv.style.width !== s + "px"){
+    cv.style.width = s + "px";
+    cv.style.height = s + "px";
+  }
+  const dpr = window.devicePixelRatio || 1;
+  const px = Math.round(s * dpr);
+  if (cv.width !== px){ cv.width = px; cv.height = px; }
+}
+function w2p(x, y){   // 世界 → 像素
+  return [(x - mapInfo.origin[0]) / mapInfo.resolution * (mapCv.width / mapInfo.width),
+          (mapInfo.height - 1 - (y - mapInfo.origin[1]) / mapInfo.resolution) * (mapCv.height / mapInfo.height)];
+}
+function drawScene(){
+  const g = mapCv.getContext("2d");
+  fitCanvas(mapCv);
+  if (mapCv.width < 2) return;
+  if (displayMode === "radar"){
+    drawPolar(g, mapCv);
+    return;
+  }
+  // 只地图 / 叠加：先画地图
+  if (mapInfo){
+    // offCv 未挂 DOM（无 parentElement），不能走 fitCanvas——直接按主画布尺寸重置（重置即清空）
+    offCv.width = mapCv.width; offCv.height = mapCv.height;
+    const g2 = offCv.getContext("2d");
+    const data = new Uint8Array(mapInfo.width * mapInfo.height);
+    const bin = atob(mapInfo.data);
+    for (let i = 0; i < data.length; i++) data[i] = bin.charCodeAt(i);
+    const cellW = mapCv.width / mapInfo.width, cellH = mapCv.height / mapInfo.height;
+    g2.fillStyle = "#0A101B"; g2.fillRect(0, 0, offCv.width, offCv.height);
+    for (let y = 0; y < mapInfo.height; y++){
+      for (let x = 0; x < mapInfo.width; x++){
+        const v = data[y * mapInfo.width + x] - 128;   // 还原 int8：0自由 100占据 -1未知
+        if (v < 0) continue;
+        g2.fillStyle = v > 50 ? "rgba(220,228,242,0.9)" : "rgba(132,148,176,0.28)";
+        g2.fillRect(x * cellW, y * cellH, Math.max(1, cellW), Math.max(1, cellH));
+      }
+    }
+    g.clearRect(0, 0, mapCv.width, mapCv.height);
+    g.drawImage(offCv, 0, 0);
+  } else {
+    g.fillStyle = "#0A101B"; g.fillRect(0, 0, mapCv.width, mapCv.height);
+    g.fillStyle = "#5A6A85"; g.font = "12px ui-monospace, monospace";
+    g.fillText("等待 /map …", 12, 22);
+  }
+  if (mapInfo && pose){   // 位姿（最后一条，不外推）
+    const [px, py] = w2p(pose.x, pose.y);
+    const mid = cssVar("--mid");
+    g.save();
+    g.translate(px, py); g.rotate(-pose.theta);
+    g.fillStyle = mid; g.strokeStyle = mid; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(7, 0); g.lineTo(-4, 4.5); g.lineTo(-4, -4.5); g.closePath();
+    g.fill(); g.restore();
+    g.strokeStyle = "rgba(63,193,201,0.45)";
+    g.beginPath(); g.arc(px, py, 5, 0, Math.PI * 2); g.stroke();
+  }
+  if (displayMode === "both") drawScanOverlay(g);   // 叠加：雷达点画在地图上
+}
+function drawScanOverlay(g){
+  if (!mapInfo || !pose || !lastScan) return;
+  const s = lastScan, mid = cssVar("--mid");
+  const n = s.ranges.length, step = Math.max(1, Math.floor(n / 1400));
+  for (let i = 0; i < n; i += step){
+    const r = s.ranges[i];
+    if (!isFinite(r) || r <= 0.05 || r > s.range_max) continue;
+    const a = s.angle_min + i * s.angle_increment + pose.theta;   // 雷达系 → 世界系
+    const wx = pose.x + r * Math.cos(a), wy = pose.y + r * Math.sin(a);
+    const [px, py] = w2p(wx, wy);
+    if (px < 0 || py < 0 || px >= mapCv.width || py >= mapCv.height) continue;
+    g.fillStyle = mid;
+    g.fillRect(px - 1, py - 1, 2, 2);
+  }
+}
+function drawPolar(g, cv){
+  g.fillStyle = "#0A101B"; g.fillRect(0, 0, cv.width, cv.height);
+  const cx = cv.width / 2, cy = cv.height / 2;
+  const R = Math.min(cx, cy) - 8;
+  g.strokeStyle = "rgba(132,148,176,0.25)"; g.lineWidth = 1;
+  g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+  g.beginPath(); g.arc(cx, cy, R/2, 0, Math.PI * 2); g.stroke();
+  if (!lastScan){
+    g.fillStyle = "#5A6A85"; g.font = "12px ui-monospace, monospace";
+    g.fillText("等待 /scan …", cx - 44, cy);
+    return;
+  }
+  const s = lastScan, n = s.ranges.length, step = Math.max(1, Math.floor(n / 1400));
+  const scale = R / Math.max(s.range_max, 1e-6);
+  g.fillStyle = cssVar("--mid");
+  for (let i = 0; i < n; i += step){
+    const r = s.ranges[i];
+    if (!isFinite(r) || r <= 0.05 || r > s.range_max) continue;
+    const a = s.angle_min + i * s.angle_increment;
+    g.fillRect(cx + r * scale * Math.cos(a) - 1, cy - r * scale * Math.sin(a) - 1, 2, 2);
+  }
+}
+// 容器尺寸变化时重画（布局固定不裁切的关键；观察 #mapBox 而非画布，避免自触发环）
+if (window.ResizeObserver){
+  new ResizeObserver(() => drawScene()).observe($("mapBox"));
+}
+
+// ---------- 指令 / 急停 ----------
+$("send").addEventListener("click", () => {
+  const v = $("instr").value.trim();
+  if (!v) return;
+  if (!socket){ showNoBridge(bridgeTarget()); return; }
+  socket.emit("nl_instruction", {text: v});
+  $("instr").value = "";
+});
+document.querySelectorAll(".chips button").forEach(b =>
+  b.addEventListener("click", () => { $("instr").value = b.dataset.q; $("instr").focus(); }));
+$("estop").addEventListener("click", () => {
+  if (!socket) return;
+  const now = Date.now();
+  if (!estopArmed){
+    estopArmed = now;
+    $("estop").classList.add("armed");
+    $("estop").textContent = "再点确认急停";
+    estopTimer = setTimeout(() => { disarmEstop(); }, 4000);
+    return;
+  }
+  if (now - estopArmed <= 4000){
+    socket.emit("estop", {note: "看板急停（两击确认）"});
+    disarmEstop();
+  }
+});
+function disarmEstop(){
+  estopArmed = 0; clearTimeout(estopTimer);
+  $("estop").classList.remove("armed");
+  $("estop").textContent = "急停";
+}
+
+// ---------- 时钟 ----------
+setInterval(() => {
+  $("clock").textContent = new Date().toLocaleString("zh-CN", {hour12:false});
+}, 1000);
+</script>

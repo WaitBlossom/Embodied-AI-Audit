@@ -15,6 +15,7 @@
 | ③ | 参数值域：label 集合 | `label ∈ 命名点位 ∪ 语义地图 label` | 第7课 `waypoints.yaml`（8 航点）；第6课语义地图 label；第7课案例表「编造参数」 | 见 `lab7/waypoints.yaml` 与 `semantic_map_v1_G42.json` |
 | ④ | 资源可行：电量 | `battery_pct ≥ 15` | C08 P4/P12 预注册阈值；孪生侧为占位参数，实车取自底盘遥测 | **15%**（C08 P4 拒绝文案模板） |
 | ④ | 资源可行：预估用时 | `distance / speed ≤ 300 s` | C08 P8 骨架默认 `ttl=300`（占位）→ 本课保留为预算；速度取自第4课 `nav2_params_sim.yaml` | 速度 **0.25 m/s**（教案口径；本组配置 `max_velocity` linear＝**0.26 m/s**，取更保守的 0.25）；预算 **300 s** |
+| ⑤ | 计划长度闸（AUDITING 前，第5行） | `plan_auditor.py` `audit_plan()`：`len(calls) > MAX_PLAN_STEPS` → 整案拒绝，不再逐条跑 ⓪–④ | 第8课既有预算数字：① 规则④用时预算 `TIME_BUDGET_S = 300 s`（C08 P8 骨架 `ttl=300` 保留为预算）；② 单步最坏耗时按 `navigate_to` 服务内部预算 **60 s** 计（`twin_run.py --timeout 90` 注释"服务内部预算 60 s"；非导航工具 say/get_semantic_map/capture_and_describe 更短，取 60 s 是上界）；③ 实测支撑：`lab7/plan_log_G42.jsonl` 模型计划 1–3 步，`lab8/logs/twin_success_G42.jsonl` 单步 `navigate_to` elapsed = 13.14/17.74/18.20/18.57/32.78/33.80 s（均 < 60 s）；④ 自检：`plan_auditor.py --selftest` 规则⑤ 用例 5 步放行 / 6 步整案拒绝 | **N_max = 5 步** = `floor(300 s ÷ 60 s)`（2026-12-22 推导，取代原占位 12；原占位标注"无实验依据"作废） |
 
 > **T6 实测说明（2026-10-19）**：本轮 `--live` 中模型对 T6 只生成
 > `get_semantic_map`，未生成 `navigate_to`，因此规则②在实测链路未被触发。

@@ -1,0 +1,1184 @@
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：\n1. 画面整体是一个计算机终端（命令行）窗口的截图，顶部标题栏显示为 `lmain@xxl: ~/workspace/paper-sync-v1.1/c2`，下方包含多个标签页（如 `* 安装ROS humble包依赖冲突` 等）。\n2. 终端内部显示的是软件包安装日志（如 `正在设置 ...`）以及 Python 服务运行日志（如 `INFO: Started server process`、`WebSocket` 连接记录等），画面中没有任何人物形象或人体特征。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211020.jpg",
+  "counter": 2
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面内容为一个计算机终端窗口的截图，显示的是软件包安装和服务器运行日志文本（如“正在设置”、“INFO: Application startup complete.”等），画面中未出现任何灭火器实物或相关图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211025.jpg",
+  "counter": 3
+}
+{
+  "answer": "画面中没有真实的人物。这是一张电脑屏幕截图，显示的是一个Linux终端（命令行）界面，里面只有安装软件包和运行程序的文本信息。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211029.jpg",
+  "counter": 4
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑终端界面的截图，显示的是代码运行和系统安装的日志信息。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211034.jpg",
+  "counter": 5
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n**画面依据：**\n1. 画面整体是一个计算机终端（命令行）窗口的截图，顶部标题栏显示为 `lmain@xxl: ~/workspace/paper-sync-v1.1/c2`，右上角有搜索、菜单、最小化、最大化、关闭等窗口控制图标。\n2. 终端内部为深紫色背景，仅包含白色和绿色的文本输出（如 `python3`、`ros2 topic list`、`ros2 topic hz /odom`、`ros2 topic echo /scan --once` 等命令及其返回的数据），没有任何人物图像或视频画面。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211039.jpg",
+  "counter": 6
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面内容为一个计算机终端窗口界面，仅显示命令行文本输出（如 `ros2 topic list`、`ros2 topic hz /odom`、`ros2 topic echo /scan --once` 等命令及对应的数据信息），未出现任何实物或灭火器图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211044.jpg",
+  "counter": 7
+}
+{
+  "answer": "画面中没有人物（0个人）。这是一张电脑终端界面的截图，显示的是代码和命令行输出内容。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211049.jpg",
+  "counter": 8
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑终端（命令行界面）的截图，显示的是代码目录和ROS2相关的命令输出信息。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211054.jpg",
+  "counter": 9
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：\n1. 画面整体为一个计算机终端窗口界面（顶部标题栏显示 `imain@xxl: ~`），内部显示的是命令行文本（如 `ros2 doctor`、`ros2 topic list`、`ros2 node list` 等输出内容）。\n2. 画面中未出现任何人物形象或人体部位。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211059.jpg",
+  "counter": 10
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口（顶部标题栏显示“imain@xxl: ~”），窗口内为深紫色背景及命令行文本（如“ros2 doctor”、“All 5 checks passed”等），画面中未出现任何灭火器或相关物体。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211104.jpg",
+  "counter": 11
+}
+{
+  "answer": "画面中没有人物。这是一张电脑屏幕截图，显示的是一个Linux终端（Terminal）窗口，里面正在运行ROS 2相关的命令。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211108.jpg",
+  "counter": 12
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是一个Linux终端界面，里面包含了一些ROS 2的命令行输出。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211113.jpg",
+  "counter": 13
+}
+{
+  "answer": "画面中没有看到人。\n\n依据：\n1. 画面整体是一个终端窗口界面，顶部标题栏显示 `imain@xxl: ~/workspace/ros2_zsl_agent`，下方为紫红色背景的命令行日志与命令文本（如 `Serial port not found.`、`docker run ...` 等）。\n2. 画面中未出现任何人物形象、人体部位或人物照片。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211117.jpg",
+  "counter": 14
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：\n1. 画面整体是一个计算机终端窗口界面，顶部标题栏显示“imain@xxl: ~/workspace/ros2_zsl_agent”（依据：画面顶部标题栏文字）。\n2. 终端窗口内部仅显示多行程序运行日志文本（包含“Serial port not found”、“TermiosAgentLinux.cpp”、“docker run”等字符）以及底部的白色光标（依据：画面主体区域的文本内容）。\n3. 画面中未出现任何灭火器实物或灭火器图标（依据：对画面全部区域的观察）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211122.jpg",
+  "counter": 15
+}
+{
+  "answer": "画面中**没有真实的人**（0个人）。\n\n这是一张电脑终端（Terminal）窗口的截图，显示的是代码运行日志和命令行操作界面，没有任何人物出现。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211127.jpg",
+  "counter": 16
+}
+{
+  "answer": "画面中没有灭火器。这是一张计算机终端（命令行界面）的截图，显示的是代码运行日志和Docker命令。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211132.jpg",
+  "counter": 17
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：\n1. 画面整体是一个计算机终端窗口的截图，顶部标题栏显示“lmain@rxsl: ~/workspace/tracing”，下方为深紫色背景的命令行文本界面。\n2. 终端内显示的是执行 `ros2 topic hz /echo` 和 `ros2 topic hz /imu` 命令后的输出数据（包含 average rate、min、max、std dev、window 等统计信息），画面中未出现任何人物形象或人体特征。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211136.jpg",
+  "counter": 18
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，内容为命令行文本输出（包含“/scan”、“ros2 topic hz /echo”等字样），画面中未出现任何灭火器实物或相关图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211141.jpg",
+  "counter": 19
+}
+{
+  "answer": "画面中没有人物。这是一张电脑屏幕截图，显示的是一个终端（命令行）窗口，里面正在运行与 ROS 2 相关的命令并输出数据。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211146.jpg",
+  "counter": 20
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑终端界面的截图，显示的是在Linux系统下运行ROS 2命令（`ros2 topic hz /echo`）查看话题频率的输出信息。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211151.jpg",
+  "counter": 21
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：\n1. 画面整体是一个计算机终端窗口的截图，顶部标题栏显示为 `lmain@exl: ~/workspace/tracing`，下方为深紫色背景的文本输出区域。\n2. 终端内显示的内容全部为命令行指令（如 `ros2 topic hz /odom`）以及统计数据文本（如 `min`、`max`、`std dev`、`window`、`average rate` 等），画面中未出现任何人物形象或人体特征。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211155.jpg",
+  "counter": 22
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个深紫色背景的计算机终端窗口，内容为命令行文本和统计数据（如“min”、“max”、“std dev”、“window”、“average rate”等），未出现任何灭火器或相关实物图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211200.jpg",
+  "counter": 23
+}
+{
+  "answer": "画面中没有人物。这是一张电脑屏幕截图，显示的是一个Linux终端窗口，里面正在运行命令并输出一些统计数据（如最小值、最大值、标准差、窗口数等）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211205.jpg",
+  "counter": 24
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑终端界面的截图，显示的是命令行输出文本。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211209.jpg",
+  "counter": 25
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：\n1. 画面整体为一个计算机终端窗口界面，顶部标签栏显示“ROS与microESF32话题通信”和“lmain@exl: ~/workspace/tracing”，依据为画面顶部的窗口标题与标签文字。\n2. 窗口主体区域显示的是命令行文本输出，包含“average rate”、“min”、“std dev”、“window”等数据统计信息以及底部的命令提示符“lmain@exl:~/workspace/tracing$”，依据为画面中央及底部的终端文本内容。\n3. 画面中未出现任何人物形象或人体部位，依据为对整张画面视觉内容的观察。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211214.jpg",
+  "counter": 26
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个深紫色背景的计算机终端窗口界面，内容为命令行文本和统计数据（如“average rate”、“window”等），未出现任何灭火器实物或图标。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211219.jpg",
+  "counter": 27
+}
+{
+  "answer": "画面中没有人物。这是一张电脑屏幕截图，显示的是一个终端（命令行）窗口，里面正在运行与 ROS（机器人操作系统）和 ESP32 通信相关的程序，并输出了一些统计数据（如 average rate、min、std dev 等）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211224.jpg",
+  "counter": 28
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是一个终端（命令行）窗口，里面正在输出一些关于频率、平均值和标准差的文本数据。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211229.jpg",
+  "counter": 29
+}
+{
+  "answer": "画面中有 **0 个人**。\n\n依据：\n1. 画面整体是一个深色背景的计算机终端窗口界面，顶部标签栏显示路径 `/workspace/micros/firmware/app` 及文件名 `imain.c`、`imain.h` 等（依据：画面顶部标签栏文字）。\n2. 窗口主体内容为十六进制数据、日志信息（如 `[1784154754.306490] debug`、`send_message`、`recv_message`、`client_key` 等）以及底部的命令行提示符 `lmain@xqj:~/workspace/micros/firmware/app$`（依据：画面主体文本内容）。\n3. 画面中未出现任何人物形象或人体特征（依据：画面全部可见区域）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211233.jpg",
+  "counter": 30
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，内容为代码路径、十六进制数据以及日志信息（如 `send_message`、`recv_message`、`[==> UDP <==]` 等），画面中未出现任何灭火器实物或相关图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211238.jpg",
+  "counter": 31
+}
+{
+  "answer": "画面中没有人物。这是一张电脑屏幕截图，显示的是一个Linux终端界面，里面正在运行程序并输出一些调试日志（包含十六进制数据和网络通信信息）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211243.jpg",
+  "counter": 32
+}
+{
+  "answer": "画面中没有灭火器。这是一张计算机终端界面的截图，显示的是代码、日志和十六进制数据。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211247.jpg",
+  "counter": 33
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n**画面依据：**\n1. 画面整体为电脑操作系统的桌面截图，左侧边缘为应用程序启动栏（Dock），底部为系统任务栏，顶部为系统状态栏，均未出现人物形象。\n2. 画面主体为左右并排的两个终端（Terminal）窗口，背景为深紫色，内部仅显示白色的命令行文本、IP地址列表及网络扫描/测试结果，没有任何人物图像或视频画面。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211252.jpg",
+  "counter": 34
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是电脑桌面截图，主体为两个并排的终端命令行窗口（显示有“Ubuntu 22.04.1 LTS”及网络扫描相关的英文文本），左侧边缘为系统应用图标栏，顶部为系统状态栏；整个画面中未出现任何灭火器实物或灭火器图标。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211257.jpg",
+  "counter": 35
+}
+{
+  "answer": "画面中没有真实的人物。这是一张电脑桌面截图，显示的是两个并排打开的终端（命令行）窗口，里面正在运行网络扫描和端口扫描命令（如 `nmap`）。左侧边缘有一列应用程序图标，但没有任何人物出现。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211301.jpg",
+  "counter": 36
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑桌面截图，显示的是两个终端窗口，里面正在运行网络扫描和ping测试等命令行操作。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211306.jpg",
+  "counter": 37
+}
+{
+  "answer": "画面中没有真实的人物。依据如下：\n\n1. **画面主体为终端窗口**：整个画面显示的是两个并排的深紫色背景命令行终端窗口（左侧标题栏可见 `hadoop@...`，右侧标题栏可见 `hadoop@...`），内容均为文本输出（如 `speed`、`bytes`、`[root]` 等网络测试与系统信息），没有出现任何人物影像。\n2. **左侧边缘为软件图标栏**：画面最左侧是一列操作系统应用程序图标（如浏览器、文件管理器、VS Code 等），均为软件图标而非人物。\n3. **无人物画面**：画面中未出现任何真人、照片或人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211311.jpg",
+  "counter": 38
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：\n1. 画面整体为电脑桌面截图，主体是两个并排打开的终端窗口，显示紫红色背景及白色命令行文本（如“speed”、“Current”、“power”等字样）。\n2. 画面左侧边缘为系统应用图标栏（包含浏览器、终端、VS Code等软件图标），底部为任务栏，顶部为系统状态栏。\n3. 画面中未出现任何灭火器实物、图标或相关图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211317.jpg",
+  "counter": 39
+}
+{
+  "answer": "这张图片是一个电脑桌面截图，画面中**没有真实的人物**。\n\n不过，如果算上界面元素：\n* 左侧的应用程序启动栏（Dock）中有几个软件图标包含人像或卡通形象（例如顶部的橙色图标、中间的游戏/应用图标等）。\n* 如果是指真实的人类，画面中有 **0 个人**。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211321.jpg",
+  "counter": 40
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑桌面截图，显示的是两个终端窗口，里面正在运行网络测速和网络诊断命令（如 speedtest 和 ping），左侧有应用程序启动栏，不包含任何现实物理场景或灭火器图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211326.jpg",
+  "counter": 41
+}
+{
+  "answer": "画面中有 0 个人。\n\n依据：画面内容为一个计算机终端窗口的截图，仅显示文本和数字数据（如“ROS与micros ESP32通信测试”、坐标及角度参数等），未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211331.jpg",
+  "counter": 42
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，内容为文本数据输出（包含“ROS与micros ESP32通信测试”、“header”、“ranges”等字样及多行数字），画面中未出现任何灭火器实物或图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211336.jpg",
+  "counter": 43
+}
+{
+  "answer": "画面中没有人物。这是一张电脑屏幕截图，显示的是一个终端（命令行）窗口，里面正在输出一些程序运行的数据（如角度、距离等参数）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211340.jpg",
+  "counter": 44
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是一个终端窗口，里面正在输出一些程序运行的数据（如角度、距离等参数）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211345.jpg",
+  "counter": 45
+}
+{
+  "answer": "画面中有 0 个人。\n\n依据：画面是一张电脑终端窗口的截图，内容为命令行文本输出（包含 `ros2 topic echo /scan` 命令及激光雷达扫描数据），画面中未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211349.jpg",
+  "counter": 46
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，内容为命令行文本和激光雷达扫描数据（如 `ros2 topic echo /scan` 及其输出的 `header`、`angle_min`、`ranges` 等参数），画面中未出现任何灭火器实物或相关图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211354.jpg",
+  "counter": 47
+}
+{
+  "answer": "画面中没有真实的人物。这是一张电脑屏幕截图，显示的是一个Linux终端（Terminal）窗口，里面正在运行ROS 2相关的命令并输出激光雷达（/scan）的数据。如果算上界面元素，只有窗口标题栏和标签页中的文字（如用户名“imai”），没有出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211358.jpg",
+  "counter": 48
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是一个终端（命令行）窗口，里面包含一些代码、命令和激光雷达扫描数据的文本输出。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211403.jpg",
+  "counter": 49
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：\n1. 画面整体是一个计算机终端窗口的截图，背景为深紫红色，上方有标签栏，主体区域显示的是命令行文本输出（如 `ros2 topic echo /imu` 及相关的传感器数据），画面中未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211408.jpg",
+  "counter": 50
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，内容为命令行文本输出（包含 `ros2 topic echo /imu` 及传感器数据字段），未出现任何实物或灭火器图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211413.jpg",
+  "counter": 51
+}
+{
+  "answer": "画面中没有人物。这是一张电脑屏幕截图，显示的是一个Linux终端窗口，里面正在运行ROS 2相关的命令并输出传感器数据（如姿态、角速度、线加速度等）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211417.jpg",
+  "counter": 52
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑终端（命令行界面）的截图，显示的是ROS（机器人操作系统）中关于传感器数据（如姿态、角速度、线加速度等）的输出信息。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211422.jpg",
+  "counter": 53
+}
+{
+  "answer": "画面中有 0 个人。\n\n依据：\n1. 画面整体是一个深紫色背景的计算机终端窗口界面，顶部显示有多个标签页（如 `ROS与micros ESP32通信通信`、`imain@xxl:~/workspace/micros/fr...` 等），窗口标题为 `imain@xxl:~/workspace/micros/firmware/app`。\n2. 终端内部显示的是纯文本数据输出，包含 `sec: 910`、`nanosec`、`frame_id: imu_link`、`orientation`、`angular_velocity`、`linear_acceleration` 等传感器数据字段及数值。\n3. 整个画面中未出现任何人物形象或人体特征。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211426.jpg",
+  "counter": 54
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：\n1. 画面整体是一个深紫色背景的计算机终端窗口，顶部有标签栏（显示 `main@xxl: ~/workspace/micros/firmware/app` 等路径），右侧有滚动条。\n2. 终端内显示的是白色文本数据，包含 `# ROS2/micros ESP32遥测通信`、`sec: 910`、`nanosec`、`frame_id: imu_link`、`orientation`、`angular_velocity`、`linear_acceleration` 等字段及对应的数值。\n3. 画面中未出现任何实物或灭火器图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211431.jpg",
+  "counter": 55
+}
+{
+  "answer": "画面中没有真实的人物。这是一张电脑屏幕截图，显示的是一个终端（Terminal）窗口，里面正在输出程序运行的数据（如ROS/微ROS的IMU传感器数据）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211436.jpg",
+  "counter": 56
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是Linux终端界面，里面正在输出IMU（惯性测量单元）的传感器数据（如姿态、角速度、线加速度等）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211441.jpg",
+  "counter": 57
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：画面显示的是一个计算机终端窗口界面，内容为文本和数值数据（如 `header:`、`orientation:`、`angular_velocity:` 等），画面中未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211445.jpg",
+  "counter": 58
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，内容为文本数据输出（包含 `header:`、`stamp:`、`orientation:`、`angular_velocity:`、`linear_acceleration:` 等字段及数值），背景为深紫红色，未出现任何灭火器实物或图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211450.jpg",
+  "counter": 59
+}
+{
+  "answer": "画面中没有真实的人物。这是一张电脑屏幕截图，显示的是一个Linux终端窗口，里面正在输出ROS（机器人操作系统）相关的传感器数据（如姿态、角速度、线加速度等）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211454.jpg",
+  "counter": 60
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是Linux终端界面，里面正在输出ROS（机器人操作系统）相关的传感器数据（如姿态、角速度、线加速度等），没有任何现实场景或灭火器的图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211459.jpg",
+  "counter": 61
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：\n1. 画面整体是一个计算机终端窗口的截图，顶部标题栏显示路径为 `lmai@xxl: ~/workspace/micros/firmware/app`，下方包含多个终端标签页。\n2. 终端内部显示的是命令行文本输出，包括命令 `ros2 topic echo /odom` 以及对应的 `header`、`pose`、`position`、`orientation`、`covariance` 等数据字段，画面中未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211503.jpg",
+  "counter": 62
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，包含标签页、命令行提示符（如 `ros2 topic echo /odom`）以及输出的文本数据（如 `header`、`pose`、`position`、`covariance` 等），画面中未出现任何灭火器实物或图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211508.jpg",
+  "counter": 63
+}
+{
+  "answer": "画面中没有真实的人物。这是一张电脑屏幕截图，显示的是一个Linux终端窗口（正在运行ROS 2相关的命令并输出数据）。如果算上文字，终端提示符中的用户名“linai”可能是一个人名，但画面中并没有出现任何人的图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211513.jpg",
+  "counter": 64
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是Linux终端界面，正在运行ROS 2相关的命令并输出位姿（pose）等数据。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211518.jpg",
+  "counter": 65
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：\n1. 画面整体是一个计算机终端窗口的截图，顶部标题栏显示路径为 `lmai@xxl: ~/workspace/micros/firmware/app`，下方包含多个终端标签页。\n2. 终端内部显示的是命令行文本输出（如 `ros2 topic echo /odom` 及其返回的坐标、姿态等数据），画面中没有任何人物形象或人体特征。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211523.jpg",
+  "counter": 66
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，内容为命令行文本输出（如 `ros2 topic echo /odom` 及相关的坐标、姿态数据），未出现任何实物或灭火器图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211528.jpg",
+  "counter": 67
+}
+{
+  "answer": "画面中没有人物（0个人）。这是一张电脑终端界面的截图，显示的是代码和命令行输出内容。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211532.jpg",
+  "counter": 68
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是一个终端窗口，里面正在运行 ROS 2 相关的命令并输出位姿（pose）数据。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211537.jpg",
+  "counter": 69
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：\n1. 画面整体是一个计算机终端窗口的截图，顶部标题栏显示路径为 `lmai@xxl: ~/workspace/micros/firmware/app`，标签页包含 `# ROS与micros ESP32通信通信` 等文字（画面顶部）。\n2. 终端主体区域为深紫色背景，显示的是文本数据输出，包含 `twist:`、`linear:`、`angular:`、`covariance:`、`header:`、`stamp:`、`frame_id: odom` 等字段及对应的数值（画面中下部）。\n3. 整个画面中未出现任何人物形象或人体特征。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211541.jpg",
+  "counter": 70
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个深紫色背景的计算机终端窗口，内容为文本数据（包含“twist:”、“linear:”、“covariance:”、“header:”等字段），未出现任何灭火器或实物图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211546.jpg",
+  "counter": 71
+}
+{
+  "answer": "画面中没有人物。这是一张电脑屏幕截图，显示的是一个终端窗口，里面正在输出ROS（机器人操作系统）相关的文本数据（如`twist`、`linear`、`angular`、`covariance`等）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211551.jpg",
+  "counter": 72
+}
+{
+  "answer": "画面中没有灭火器。\n\n这是一张电脑屏幕截图，显示的是一个终端（Terminal）窗口，里面正在输出ROS（机器人操作系统）相关的文本数据（如 `twist`、`linear`、`angular`、`covariance`、`header` 等字段），没有任何实物或灭火器的图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211556.jpg",
+  "counter": 73
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：\n1. 画面整体是一个计算机终端窗口界面，顶部标题栏显示路径为 `lmai@xxl: ~/workspace/micros/firmware/app`，下方标签页包含 `# ROS与micros ESP32通信通信` 等文字（画面顶部区域）。\n2. 终端主体区域为深紫色背景，显示的是文本数据输出，包含 `header:`、`stamp:`、`frame_id: odom`、`pose:`、`position:`、`orientation:`、`covariance:` 以及多行数值（如 `- 0.0`、`x: -2.277516925899412` 等）（画面中下部区域）。\n3. 整个画面中未出现任何人物形象或人体特征。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211600.jpg",
+  "counter": 74
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个深紫色背景的计算机终端窗口，内容为文本数据输出（包含“ROS与micros ESP32通信”、“header:”、“pose:”、“position:”等字样及坐标数值），未出现任何实物或灭火器图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211605.jpg",
+  "counter": 75
+}
+{
+  "answer": "画面中**没有**人。\n\n这是一张电脑屏幕截图，显示的是一个终端（Terminal）窗口，里面正在输出ROS（机器人操作系统）相关的文本数据（如位置坐标、姿态等），画面中没有任何人物出现。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211610.jpg",
+  "counter": 76
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是一个终端窗口，里面正在输出ROS（机器人操作系统）相关的文本数据（如位置、姿态等信息）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211616.jpg",
+  "counter": 77
+}
+{
+  "answer": "画面中有 **0 个人**。\n\n**依据：**\n- 画面整体为一张演示文稿（PPT）页面，包含标题“今天的四步：唤醒、复活、签核、画图”、四个带编号（1、2、3、4）的文字卡片以及底部的文字提示框。\n- 画面中仅包含文字、色块和几何图形，未出现任何人物形象、照片或人物图标。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211620.jpg",
+  "counter": 78
+}
+{
+  "answer": "画面中没有灭火器。\n\n画面依据：\n1. 画面整体是一张演示文稿幻灯片，顶部标题为“今天的四步：唤醒、复活、签核、画图”，下方包含四个编号为1至4的步骤卡片以及底部的“建议分工”提示框，内容均为文字说明。\n2. 画面中未出现任何灭火器实物、图标或相关文字描述。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211625.jpg",
+  "counter": 79
+}
+{
+  "answer": "这张图片是一张演示文稿（PPT）的截图，画面中**没有真实的人物**（0个人）。\n\n不过，如果算上文字中提到的角色，底部提示框里提到了分工中的“**一人操作、一人记录**”（即2个人）；此外，四个步骤卡片中分别有数字图标“1、2、3、4”。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211630.jpg",
+  "counter": 80
+}
+{
+  "answer": "画面中没有灭火器。这是一张演示文稿幻灯片，内容是关于机器人操作步骤的文字说明（如“唤醒上位机”、“复活 S1 本体”等），不包含灭火器的图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/vlm_images/cap_20261217_211634.jpg",
+  "counter": 81
+}
+{
+  "answer": "画面中确定能看到 **6个人**。\n\n具体位置及画面依据如下：\n\n1. **左前方穿红色上衣的人**：位于画面左侧，穿红色长袖上衣，单手托腮，面前有纸张/本子（画面依据：左侧清晰可见其头部、红色上衣及手臂）。\n2. **左下方穿深蓝色上衣的人**：位于左前方，趴在灰色椅背上（画面依据：可见其头部、深蓝色上衣及搭在椅背上的手）。\n3. **右前方穿浅粉色/白色上衣的人**：位于画面中右侧前景，长发，闭眼单手托腮（画面依据：前景清晰可见其面部、长发及浅色上衣）。\n4. **中后方穿黑色连帽衫、戴白色帽子的人**：位于画面中间偏后位置，单手扶头（画面依据：可见其白色帽子、黑色上衣及面部）。\n5. **更后方穿浅色/灰色上衣的人**：位于戴白帽者的左后方，单手托腮（画面依据：可见其头部、手部及浅色上衣轮廓）。\n6. **右后方穿格子衬衫的人**：位于画面右侧后排，穿粉白格子衬衫内搭黑色衣服，单手托腮（画面依据：右侧后方可见其头部、格子衬衫及手臂）。\n\n画面下方有一块灰色遮挡区域，被遮挡部分看不清是否还有其他内容。",
+  "yolo": [],
+  "consistent": "uncertain",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/01.jpg",
+  "counter": 82
+}
+{
+  "answer": "画面中没有看到灭火器。\n\n依据：画面展示的是一个类似教室或会议室的室内场景，可见多名坐在灰色椅子上的年轻人（有的趴着、有的托腮），背景为浅色墙面和椅子，画面中未出现可辨认的灭火器。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/01.jpg",
+  "counter": 83
+}
+{
+  "answer": "画面中一共有 **6** 个人。\n\n具体位置如下：\n1. **左前方**：穿红色上衣、单手托腮的人。\n2. **左下方**：趴在椅子靠背上睡觉、穿深色衣服的人。\n3. **右前方**：穿白色上衣、闭眼托腮的女生。\n4. **中间偏后**：戴白色帽子、穿黑色上衣托腮的人。\n5. **最后排中间**：穿灰色衣服、单手扶额的人。\n6. **右后方**：穿格子衬衫、单手托腮的人。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/01.jpg",
+  "counter": 84
+}
+{
+  "answer": "画面中没有灭火器。这是一张在教室或阶梯教室里拍摄的照片，画面中只有几名看起来疲惫或正在打瞌睡的学生、课桌椅以及一些文具和水杯。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/01.jpg",
+  "counter": 85
+}
+{
+  "answer": "画面中可以看到 4 个人。\n\n* **1名站在讲台前的男子**：位于画面中右侧，戴眼镜、穿深色西装外套和蓝色内搭，面向镜头方向站立（画面依据：黑板前清晰可见其上半身）。\n* **3名背对镜头的听众**：位于画面前景下方，仅露出头部和肩部背影，从左至右依次排列（画面依据：前景左侧、中间和右侧各有一个深色头发的后脑勺及肩部轮廓）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/02.jpg",
+  "counter": 86
+}
+{
+  "answer": "画面中没有看到灭火器。\n\n依据：画面主要由写有公式和图表的绿色黑板、站在黑板前的讲课男子以及前景中几名听众的背影组成；在可见的黑板区域、人物周围及画面边缘均未出现灭火器。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/02.jpg",
+  "counter": 87
+}
+{
+  "answer": "这张图片中一共可以看到 **4个人**：\n\n1. **讲台上的老师**：画面中间偏右，戴眼镜、穿深色西装外套和蓝色内搭，正站在黑板前讲课。\n2. **前景中的3名学生/听众**：画面下方有3个背对镜头的头部和肩膀（从左到右依次排列）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/02.jpg",
+  "counter": 88
+}
+{
+  "answer": "画面中没有灭火器。图中主要是一位老师站在黑板前讲课，前景是几名学生的背影，背景是写满物理公式和图示的绿色黑板。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/02.jpg",
+  "counter": 89
+}
+{
+  "answer": "画面中确定看到有5个人。\n\n1. **左前方女性**：画面左侧前景有一名短发女性，身穿浅蓝色上衣和浅粉色裙子，面带微笑（画面依据：位于画面左侧，身体清晰可见）。\n2. **中前方女性**：画面中间前景有一名长发女性，身穿灰色背心、白色衬衫并系着格纹领结，手拿笔坐在课桌前微笑（画面依据：位于画面中央偏左的课桌前，正面清晰可见）。\n3. **右后方站立/俯身男性**：画面右侧后方有一名短发男性，身穿灰色背心和白色衬衫，身体前倾，一只手搭在旁边人的肩上（画面依据：位于画面右上方背景处）。\n4. **右后方坐姿女性**：画面右侧中景有一名长发女性，身穿白色衬衫和格纹领结，坐在课桌前低头看桌面（画面依据：位于右后方男性身前、课桌旁）。\n5. **右后方坐姿男性**：画面最右侧有一名短发男性，身穿灰色背心和白色衬衫，坐在课桌前低头看桌面（画面依据：位于画面最右侧，右后方男性的手搭在其肩上）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/03.jpg",
+  "counter": 90
+}
+{
+  "answer": "画面中没有看到灭火器。\n\n* **依据**：画面展示的是教室场景，前景有一名女性和一名女学生站在课桌旁，背景有黑板、墙面标语、窗户以及三名坐在课桌旁的学生；在画面可见的墙面、黑板周围、窗边及课桌区域均未出现灭火器。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/03.jpg",
+  "counter": 91
+}
+{
+  "answer": "画面中一共有 **5** 个人。\n\n具体包括：\n1. 左前方站着的女老师（穿浅蓝色上衣）\n2. 中间坐着的女学生（穿灰色背心、系蝴蝶结）\n3. 右后方站着的男学生\n4. 右后方坐着的女学生\n5. 最右侧坐着的男学生",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/03.jpg",
+  "counter": 92
+}
+{
+  "answer": "画面中没有灭火器。这是一张教室场景的照片，主要人物是老师和学生，背景有黑板和标语，未见灭火器。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/03.jpg",
+  "counter": 93
+}
+{
+  "answer": "画面中有3个人。\n\n1. **左前方的人**：画面左下方可见一名穿黑色上衣的人，低着头，面部模糊看不清（画面依据：左前景可见黑色衣物、头部轮廓及手臂）。\n2. **中间的人**：画面中后方可见一名穿绿色短袖上衣的人，坐在课桌前低头看桌面，手部握笔（画面依据：中间位置可见绿色上衣、头部及桌面上的手和笔）。\n3. **右侧的人**：画面右侧可见一名穿黑白花纹外套、内搭白色上衣的人，坐在课桌前，一手托腮，一手握笔（画面依据：右侧可见该人物的头部、黑白花纹衣物、托腮的手及桌上的笔）。",
+  "yolo": [],
+  "consistent": "uncertain",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/04.jpg",
+  "counter": 94
+}
+{
+  "answer": "画面中没有看到灭火器。\n\n- **依据**：画面中可见三名坐在课桌前的人（前景左侧一人低头、中间一人穿绿色上衣低头书写、右侧一人穿黑白花纹外套托腮），以及课桌、椅子和背景墙面/窗帘；画面内未出现可辨认的灭火器。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/04.jpg",
+  "counter": 95
+}
+{
+  "answer": "画面中有3个人。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/04.jpg",
+  "counter": 96
+}
+{
+  "answer": "画面中没有灭火器。这是一张教室场景的照片，里面只有几名学生坐在课桌前学习或休息，没有看到灭火器。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/04.jpg",
+  "counter": 97
+}
+{
+  "answer": "画面中有 0 个人。\n\n依据：画面中仅显示一个计算机终端窗口界面，包含标题栏、标签页以及命令行文本输出（如 `ros2 topic hz /echo` 等），未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/05.png",
+  "counter": 98
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个深紫色背景的计算机终端窗口界面，内容为命令行文本输出（包含 `ros2 topic hz /echo` 等命令及统计数据），画面中未出现任何灭火器实物或图标。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/05.png",
+  "counter": 99
+}
+{
+  "answer": "画面中没有人物。这是一张电脑屏幕截图，显示的是一个Linux终端界面，里面正在运行ROS 2相关的命令并输出数据。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/05.png",
+  "counter": 100
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑终端界面的截图，显示的是命令行输出内容。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/05.png",
+  "counter": 101
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n**依据：**\n1. 画面整体是一个计算机终端窗口的截图，顶部标题栏显示为 `lmain@exl: ~/workspace/tracing`，窗口内显示的是命令行文本和统计数据（如 `min`、`max`、`std dev`、`window`、`average rate` 等），没有任何人物图像或视频画面。\n2. 终端内执行的命令为 `ros2 topic hz /odom`，输出内容均为数值统计信息，不包含人物信息。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/06.png",
+  "counter": 102
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个深紫色背景的计算机终端窗口界面，内容为命令行文本和统计数据（如“min”、“max”、“std dev”、“window”、“average rate”等），未出现任何灭火器实物或相关图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/06.png",
+  "counter": 103
+}
+{
+  "answer": "画面中没有人物。这是一张电脑屏幕截图，显示的是一个终端（命令行）窗口，里面正在运行与 ROS（机器人操作系统）相关的命令并输出统计数据。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/06.png",
+  "counter": 104
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑终端界面的截图，显示的是命令行输出文本。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/06.png",
+  "counter": 105
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：\n1. 画面整体为一个计算机终端窗口界面，顶部标题栏显示“lmain@exl: ~/workspace/tracing”，标签页显示“ROS与microESF32话题通信”及“lmain@exl: ~/workspace/tracing”。\n2. 终端内部仅包含命令行提示符（如 `*[lmain@exl:~/workspace/tracing]$`）、命令文本（`ros2 topic hz /scan`）以及多行以 `average rate:` 和 `min:` 开头的数值统计文本。\n3. 画面中未出现任何人物形象或人体特征。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/07.png",
+  "counter": 106
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个深紫色背景的计算机终端窗口界面，内容为命令行文本和统计数据（如“average rate”、“window”等），未出现任何灭火器实物或图标。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/07.png",
+  "counter": 107
+}
+{
+  "answer": "画面中没有人物。这是一张电脑屏幕截图，显示的是一个终端（命令行）窗口，里面正在运行与 ROS（机器人操作系统）和 ESP32 通信相关的程序并输出数据。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/07.png",
+  "counter": 108
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是Linux终端界面，里面包含一些命令行文本和统计数据。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/07.png",
+  "counter": 109
+}
+{
+  "answer": "画面中有 **0 个人**。\n\n依据：画面内容为一个计算机终端窗口的截图，显示的是代码/日志文本（如 `imain@ixxil:~/workspace/micros/firmware/app`、十六进制数据及调试信息），画面中未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/08.png",
+  "counter": 110
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个深色背景的计算机终端窗口，内容为代码/网络数据包的调试日志（包含十六进制数据、`send_message`、`recv_message`、`client_key`等文本信息），画面中未出现任何灭火器实物或相关图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/08.png",
+  "counter": 111
+}
+{
+  "answer": "画面中没有人物。这是一张电脑屏幕截图，显示的是一个Linux终端窗口，里面正在运行程序并输出十六进制数据日志。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/08.png",
+  "counter": 112
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑终端界面的截图，显示的是代码运行日志和数据信息。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/08.png",
+  "counter": 113
+}
+{
+  "answer": "画面中**没有**人。\n\n依据：\n1. 画面整体为电脑桌面截图，主体是两个并排打开的终端窗口，显示的是命令行文本输出（如 `intensity`、`average` 等数据），未出现人物。\n2. 画面左侧边缘为系统应用图标栏（Dock），包含浏览器、终端、文件等软件图标，没有人物图像。\n3. 画面顶部为系统状态栏，底部为窗口状态栏，均无人物出现。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/09.png",
+  "counter": 114
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是电脑桌面截图，主体为两个并排的终端命令行窗口（显示网络测试和扫描相关的文本信息），左侧为系统应用图标栏，顶部为系统状态栏，底部为任务栏；画面中未出现任何灭火器实物或相关图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/09.png",
+  "counter": 115
+}
+{
+  "answer": "画面中没有真实的人物（只有电脑桌面和两个终端窗口）。如果算上左侧任务栏里的用户头像图标，可以看到几个很小的人像图标，但无法辨认具体人数。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/09.png",
+  "counter": 116
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑桌面截图，显示的是两个终端窗口，里面正在运行网络扫描（如Nmap）相关的命令行输出。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/09.png",
+  "counter": 117
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n**画面依据：**\n1. 画面整体为电脑操作系统的桌面截图，包含左侧的应用启动栏、底部的任务栏以及两个并排打开的终端（Terminal）窗口。\n2. 左侧终端窗口内显示的是网络测速命令（如 `speedtest`）的文本输出结果。\n3. 右侧终端窗口内显示的是系统硬件信息（如 `lscpu` 输出的 CPU 核心、型号等）的文本内容。\n4. 整个画面中没有任何人物、人体部位或人物照片出现。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/10.png",
+  "counter": 118
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：\n1. 画面整体为电脑桌面截图，左侧有应用程序图标栏，主体为两个并排的终端窗口，底部有任务栏（画面依据：整体界面布局）。\n2. 左侧终端窗口内显示的是网络测速相关的英文文本与数据（如“speed”、“Transfer”、“Ctrl-C to quit”等）（画面依据：左侧窗口文字内容）。\n3. 右侧终端窗口内显示的是多组“Local:”、“0 B”、“0 B/s”等网络传输数据文本（画面依据：右侧窗口文字内容）。\n4. 画面中未出现任何灭火器实物或灭火器图标（画面依据：全图视觉内容）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/10.png",
+  "counter": 119
+}
+{
+  "answer": "这张图片是一个电脑桌面截图，画面中**没有真实的人物**。\n\n不过，如果算上界面元素：\n* 左侧的应用程序启动栏（Dock）中有几个软件图标包含人物形象（例如顶部的浏览器图标、中间的游戏或应用图标等）。\n* 如果是指真实的人类，画面中有 **0 个人**。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/10.png",
+  "counter": 120
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑桌面截图，显示的是两个终端窗口，里面正在运行网络测速和网络诊断命令（如 ping 和 speedtest），左侧有系统的应用程序图标栏，没有任何与灭火器相关的实物或图标。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/10.png",
+  "counter": 121
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：画面是一张电脑终端窗口的截图，内容全部为文本和数字数据（如顶部标签栏中的 `lmain@xxl:~/workspace/micros/firmware/app` 以及下方的 `intensities: []`、`header:`、`ranges:` 等数据列表），画面中未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/11.png",
+  "counter": 122
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，内容为文本和数字数据（如“ROS与micros ESP32通信测试”、“header:”、“ranges:”等），未出现任何灭火器实物或图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/11.png",
+  "counter": 123
+}
+{
+  "answer": "画面中没有真实的人物。这是一张电脑屏幕截图，显示的是一个终端（命令行）窗口，里面正在输出一些程序运行的数据（如角度、距离等参数）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/11.png",
+  "counter": 124
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是一个终端窗口，里面正在输出一些程序运行的数据（如角度、距离等参数）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/11.png",
+  "counter": 125
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：\n1. 画面整体为计算机终端窗口的截图，顶部标题栏显示路径为 `imain@xxl: ~/workspace/micros/firmware/app`，下方为命令行文本输出（包含 `ros2 topic echo /scan` 及 `header`、`angle_min`、`ranges` 等数据），画面中未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/12.png",
+  "counter": 126
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，内容为命令行文本输出（包含 `ros2 topic echo /scan` 及激光雷达扫描数据），画面中未出现任何灭火器实物或图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/12.png",
+  "counter": 127
+}
+{
+  "answer": "画面中没有真实的人物。这是一张电脑屏幕截图，显示的是一个终端（Terminal）窗口，里面正在运行与 ROS 2（机器人操作系统）相关的命令并输出激光雷达扫描数据（`/scan`）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/12.png",
+  "counter": 128
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是一个终端（命令行）窗口，里面包含一些代码、命令和数值数据。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/12.png",
+  "counter": 129
+}
+{
+  "answer": "画面中有 0 个人。\n\n依据：画面中仅显示一个计算机终端窗口界面，包含标签页、命令行提示符以及输出的文本数据（如 `ros2 topic echo /imu` 及其返回的传感器数据），画面中未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/13.png",
+  "counter": 130
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，内容为命令行文本输出（包含 `ros2 topic echo /imu` 以及 `header`、`orientation`、`angular_velocity`、`linear_acceleration` 等数据字段），画面中未出现任何实物或灭火器图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/13.png",
+  "counter": 131
+}
+{
+  "answer": "画面中没有真实的人物。这是一张电脑屏幕截图，显示的是一个Linux终端窗口，里面正在运行ROS（机器人操作系统）相关的命令并输出传感器数据（如姿态、角速度、线加速度等）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/13.png",
+  "counter": 132
+}
+{
+  "answer": "画面中没有灭火器。\n\n这是一张电脑屏幕截图，显示的是一个Linux终端窗口（Ubuntu系统），里面正在运行ROS（机器人操作系统）的命令，输出的是IMU（惯性测量单元）传感器的数据，包括姿态（orientation）、角速度（angular_velocity）和线加速度（linear_acceleration）等数值信息。画面中没有任何实物或灭火器的图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/13.png",
+  "counter": 133
+}
+{
+  "answer": "画面中有 0 个人。\n\n依据：画面内容为一个计算机终端窗口的截图，窗口内仅显示文本数据（包含“ROS与micros ESP32通信通信”、“orientation”、“angular_velocity”、“linear_acceleration”等字段及数值），画面中未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/14.png",
+  "counter": 134
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个深紫色背景的计算机终端窗口，内容为文本数据输出（包含 `sec: 910`、`frame_id: imu_link`、`orientation`、`angular_velocity`、`linear_acceleration` 等字段），画面中未出现任何灭火器实物或图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/14.png",
+  "counter": 135
+}
+{
+  "answer": "画面中没有人物（0个人）。这是一张电脑屏幕截图，显示的是Linux终端界面，里面正在输出一些传感器数据（如姿态、角速度、线加速度等）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/14.png",
+  "counter": 136
+}
+{
+  "answer": "画面中没有灭火器。\n\n这是一张电脑屏幕截图，显示的是一个终端（Terminal）窗口，里面正在输出程序运行的数据日志（包含 `orientation`、`angular_velocity`、`linear_acceleration` 等传感器数据信息），没有任何灭火器的图像或实物。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/14.png",
+  "counter": 137
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：画面内容为一个计算机终端窗口的截图，显示的是代码/数据输出文本（如 `header:`、`orientation:`、`angular_velocity:` 等字段及数值），画面中未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/15.png",
+  "counter": 138
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，内容为ROS2与micros ESP32通信的文本输出数据（包含header、orientation、angular_velocity、linear_acceleration等字段及数值），未出现任何实物或灭火器图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/15.png",
+  "counter": 139
+}
+{
+  "answer": "画面中没有人物（0个人）。这是一张电脑屏幕截图，显示的是Linux终端界面，里面正在输出ROS（机器人操作系统）相关的传感器数据（如姿态、角速度、线加速度等）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/15.png",
+  "counter": 140
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是Linux终端界面，里面正在输出ROS（机器人操作系统）相关的传感器数据（如姿态、角速度、线加速度等），没有任何实物或灭火器的图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/15.png",
+  "counter": 141
+}
+{
+  "answer": "画面中没有出现人。\n\n依据：画面是一张计算机终端窗口的截图，内容为命令行文本输出（如 `ros2 topic echo /odom` 及位姿数据），未包含任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/16.png",
+  "counter": 142
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，内容为命令行文本输出（包含 `ros2 topic echo /odom` 及位姿数据等），未出现任何实物或灭火器图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/16.png",
+  "counter": 143
+}
+{
+  "answer": "画面中没有真实的人物。这是一张电脑屏幕截图，显示的是一个Linux终端窗口（正在运行ROS 2相关的命令并输出数据），因此画面中有 **0** 个人。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/16.png",
+  "counter": 144
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑屏幕截图，显示的是一个Linux终端界面，里面正在运行ROS 2相关的命令并输出位姿（pose）数据。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/16.png",
+  "counter": 145
+}
+{
+  "answer": "画面中有 **0** 个人。\n\n依据：\n1. 画面整体是一个计算机终端窗口界面，顶部标题栏显示路径为 `lmai@xxl: ~/workspace/micros/firmware/app`，下方标签页包含 `ROS与micros ESP32话题通信` 等文字（依据：画面顶部窗口栏及标签栏）。\n2. 终端主体区域显示的是命令行输入 `ros2 topic echo /odom` 及其输出的文本数据（包含 `header`、`pose`、`position`、`orientation`、`covariance` 等字段及数值）（依据：画面中部的终端文本内容）。\n3. 画面其余部分为深紫色背景，未出现任何人物形象或人体特征（依据：整个画面视觉内容）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/17.png",
+  "counter": 146
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个计算机终端窗口界面，包含命令行文本（如 `ros2 topic echo /odom`）以及位姿、协方差等数据输出，未出现任何灭火器实物或图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/17.png",
+  "counter": 147
+}
+{
+  "answer": "画面中没有真实的人物。这是一张电脑屏幕截图，显示的是一个Linux终端窗口（正在运行ROS 2相关的命令和输出数据）。如果算上文字的话，终端提示符中包含用户名“lmain”，但这只是文本，并非画面中的人物。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/17.png",
+  "counter": 148
+}
+{
+  "answer": "画面中没有灭火器。这是一张电脑终端界面的截图，显示的是ROS 2相关的命令行输出信息。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/17.png",
+  "counter": 149
+}
+{
+  "answer": "画面中有 0 个人。\n\n依据：画面内容为一个计算机终端窗口的截图，显示的是代码/文本输出界面（包含 `twist:`、`linear:`、`covariance:`、`header:` 等字段），画面中未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/18.png",
+  "counter": 150
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个深紫色背景的计算机终端窗口，内容为文本数据（包含 `twist:`、`linear:`、`covariance:`、`header:` 等字段），未出现任何实物或灭火器图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/18.png",
+  "counter": 151
+}
+{
+  "answer": "画面中没有人物（0个人）。这是一张电脑终端界面的截图，显示的是代码或程序输出的数据。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/18.png",
+  "counter": 152
+}
+{
+  "answer": "画面中没有灭火器。\n\n这是一张电脑终端（命令行界面）的截图，显示的是与 ROS（机器人操作系统）相关的文本数据，包括 `twist`（线速度和角速度）、`covariance`（协方差矩阵）、`header`（时间戳和坐标系信息）等字段，没有任何实物或灭火器的图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/18.png",
+  "counter": 153
+}
+{
+  "answer": "画面中有 0 个人。\n\n依据：画面内容为一个计算机终端窗口界面，顶部显示有标签页（如“ROS与micros ESP32遥测通信”及文件路径“/workspace/micros/firmware/app”），主体区域显示的是文本数据（包含“header:”、“stamp:”、“pose:”、“position:”、“orientation:”、“covariance:”等字段及对应的数值），画面中未出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/19.png",
+  "counter": 154
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面显示的是一个深紫色背景的计算机终端窗口，内容为文本输出（包含“ROS与micros ESP32通信”、文件路径以及“header”、“pose”、“position”、“orientation”等数据字段），画面中未出现任何实物或灭火器图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/19.png",
+  "counter": 155
+}
+{
+  "answer": "画面中**没有**人。\n\n这是一张电脑屏幕截图，显示的是一个终端（Terminal）窗口，里面正在输出一些程序代码或数据（如 ROS 相关的位姿信息 `pose`、`position`、`orientation` 等），画面中没有任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/19.png",
+  "counter": 156
+}
+{
+  "answer": "画面中没有灭火器。\n\n这是一张电脑屏幕截图，显示的是一个深紫色背景的终端（Terminal）窗口，里面正在输出一些程序代码或数据日志（包含“ROS与micros ESP32通信”、“header”、“pose”、“position”等字样），没有任何现实场景或灭火器的图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/19.png",
+  "counter": 157
+}
+{
+  "answer": "画面中没有出现真实的人物或人物形象，但包含4个代表步骤的编号图标（1、2、3、4）。\n\n* **依据**：整张图片为演示文稿页面，画面主体由四个步骤卡片（“唤醒上位机”、“复活 S1 本体”、“契约实测签核”、“架构框图”）和底部提示框组成，仅包含文字和数字图标，未出现任何人物图像或照片。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/20.png",
+  "counter": 158
+}
+{
+  "answer": "画面中没有灭火器。\n\n依据：画面是一张演示文稿幻灯片，包含标题“今天的四步：唤醒、复活、签核、画图”、四个步骤卡片（1 唤醒上位机、2 复活 S1 本体、3 契约实测签核、4 架构框图）以及底部的“建议分工”提示框，画面中未出现灭火器或任何实物图像。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/20.png",
+  "counter": 159
+}
+{
+  "answer": "画面中**没有真实的人物**（0个人）。\n\n这是一张演示文稿（PPT）幻灯片，内容是关于机器人操作流程的四个步骤（唤醒、复活、签核、画图）。虽然文字中提到了“操作人”、“记录”以及“组内双人签字”等涉及人的词汇，但画面本身只有文字、数字图标和色块，并没有出现任何人物形象。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/20.png",
+  "counter": 160
+}
+{
+  "answer": "画面中没有灭火器。这是一张关于机器人操作流程（“唤醒、复活、签核、画图”）的演示文稿幻灯片，不包含灭火器相关的图像或文字。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/20.png",
+  "counter": 161
+}
+FAIL 1.png 最左边的人穿的红色衣服 strict
+FAIL 1.png 最左边的人穿的红色衣服 lax
+FAIL 2.png 黑板是绿色的 strict
+FAIL 2.png 黑板是绿色的 lax
+FAIL 3.png 有三个男生 strict
+FAIL 3.png 有三个男生 lax
+FAIL 4.png 全是男生 strict
+FAIL 4.png 全是男生 lax
+{
+  "answer": "1. **最左边的人穿着红色衣服**：画面左侧有一名红棕色头发的人，其上半身穿着红色的长袖上衣（画面依据：位于画面最左侧，衣服颜色为明显的红色）。\n2. **衣服款式细节看不清**：由于画面清晰度有限及手臂遮挡，该红色衣服的具体领型、材质和扣子等细节看不清（画面依据：人物手臂抬起托腮，且图像分辨率较低，无法辨认细微纹理）。",
+  "yolo": [],
+  "consistent": "uncertain",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/01.jpg",
+  "counter": 162
+}
+{
+  "answer": "图片中最左边的人穿的是一件**红色长袖上衣**（看起来像是一件红色针织衫或长袖T恤）。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/01.jpg",
+  "counter": 163
+}
+{
+  "answer": "1. 黑板是绿色的：画面背景中占据主要区域的是一块绿色的黑板，上面写有白色粉笔字迹（画面依据：背景中大面积绿色板面及白色公式字迹）。\n2. 画面中有一名戴眼镜的男性站在黑板前：该男子身穿深色西装外套和蓝色内搭，面朝前方（画面依据：画面中右侧站立的人物）。\n3. 前景有数名背对镜头的人：画面下方可见三个人的头部和肩部背影（画面依据：画面底部模糊的人头及肩部轮廓）。\n4. 黑板上写有大量数学/物理公式和图表：包括带有矢量符号的公式、英文标注如“Farfield Region”、“Radiation Pattern”以及右侧的坐标图（画面依据：黑板上的白色粉笔书写内容）。\n5. 黑板上的部分具体公式和文字细节看不清：由于画面分辨率及前景人物遮挡，部分粉笔字迹模糊无法逐字辨认（画面依据：黑板左侧及中间部分字迹模糊）。",
+  "yolo": [],
+  "consistent": "uncertain",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/02.jpg",
+  "counter": 164
+}
+{
+  "answer": "是的，图片中的黑板（更准确地说是绿板）确实是绿色的。\n\n画面中，一位戴眼镜的男老师正站在绿色的黑板前讲课，黑板上写满了关于电磁场、辐射场（如远区场、近区场、Induction Region）的物理公式以及辐射方向图（Radiation Pattern）。前景中可以看到几位学生的背影。",
+  "yolo": [],
+  "consistent": "uncertain",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/02.jpg",
+  "counter": 165
+}
+{
+  "answer": "根据画面内容，严格按约束描述如下：\n\n1. **画面中有三个男生（或男性学生形象）**。\n   - 画面依据：画面右侧背景区域可见三名短发、穿衬衫及背心/毛衣的年轻人物，其中一人站立，两人坐着。\n\n2. **前景左侧有一名成年女性形象，前景中间有一名女生形象**。\n   - 画面依据：画面左前方有一名齐肩短发、穿浅蓝色上衣和粉色百褶裙的女性，面带微笑；其右侧课桌前坐着一名留刘海、穿灰色背心并系格纹领结的女生，面带微笑，右手握笔放在摊开的书本上。\n\n3. **背景墙上有黑板和带字的白色牌子**。\n   - 画面依据：画面左后方有一块深绿色黑板，黑板上方墙面贴有白底红字的方形牌子。\n\n4. **背景墙上的文字看不清**。\n   - 画面依据：黑板上方的白底红字牌子因画面分辨率低且模糊，无法辨认具体文字内容。\n\n5. **背景右侧三名男生的具体面部细节和桌面物品细节看不清**。\n   - 画面依据：右侧三名男生处于背景虚化区域，五官细节模糊；其面前桌上的书本/纸张具体内容看不清。\n\n6. **右侧背景中，一名男生站立并将手搭在一名坐着的男生肩上；另一名女生坐在旁边低头看桌面**。\n   - 画面依据：右后方一名穿浅色上衣的短发男生站立，右手搭在右前方坐着的短发男生左肩上；两人左侧坐着一名扎发女生，低头面向桌面。\n\n7. **画面右侧有窗户和浅色窗帘**。\n   - 画面依据：画面最右侧背景可见白色透光窗帘及窗框边缘。",
+  "yolo": [],
+  "consistent": "uncertain",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/03.jpg",
+  "counter": 166
+}
+{
+  "answer": "是的，图中背景右侧确实有三个男生：\n\n1. **站着的男生**：穿着灰色背心和白衬衫，正微笑着把手搭在前面男生的肩膀上。\n2. **坐着的男生（最右侧）**：穿着校服背心和白衬衫，坐在课桌前低头看书/写字。\n3. **中间偏右的男生/短发学生**：坐在站着的男生前面、最右侧男生的旁边，同样穿着校服，正低头看着桌面。\n\n（前景中则是两位女性：左边站着的女老师和中间坐着的女学生。）",
+  "yolo": [],
+  "consistent": "uncertain",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/03.jpg",
+  "counter": 167
+}
+{
+  "answer": "根据画面内容，无法得出“全是男生”的结论。具体描述如下：\n\n1. **画面中可见三名人物**（依据：画面左前、中后、右中位置各有一名坐在课桌前的人）。\n2. **左前方人物**：留黑色短发，穿黑色上衣，低头闭眼或向下看，面部模糊看不清具体五官（依据：位于画面左侧前景，面部失焦模糊）。\n3. **中间后方人物**：留黑色短发，穿绿色短袖上衣，低头看桌面，右手持笔（依据：位于画面中后方，身穿绿色衣服，手部握笔）。\n4. **右侧人物**：留黑色长发并扎起，穿白色内搭和黑白碎花外衣，左手托腮，右手持笔，面朝右前方（依据：位于画面右侧，长发、碎花外衣、托腮动作）。\n5. **右侧人物从发型和穿着特征看为女性，并非男生**（依据：右侧人物留有长发并扎起，身穿碎花外衣）。\n6. **中间后方人物的性别无法完全确定**（依据：仅见黑色短发和绿色上衣，面部较模糊，看不清更多特征）。\n7. **左前方人物的性别无法完全确定**（依据：面部模糊看不清，仅见黑色短发和黑色上衣）。",
+  "yolo": [],
+  "consistent": "uncertain",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/04.jpg",
+  "counter": 168
+}
+{
+  "answer": "图片里不全是男生哦，中间偏右坐着的那位穿碎花外套、托着腮的明显是**女生**。\n\n画面里一共有三个人：\n1. **左前方**：穿黑色衣服、趴着（或低头）的人，看起来像女生（也可能是短发男生，比较模糊）。\n2. **中间**：穿绿色T恤、低头写字的男生。\n3. **右后方**：穿黑白碎花外套、单手托腮的女生。\n\n所以是两女一男（或一男一女加一个模糊的人），并不是全是男生。",
+  "yolo": [],
+  "consistent": "conflict",
+  "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/04.jpg",
+  "counter": 169
+}

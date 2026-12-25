@@ -1,0 +1,75 @@
+{
+  "frame_id": "map",
+  "stamp": 1797500152.43,
+  "params": {
+    "conf_th": 0.5,
+    "r_assumed": 1.0,
+    "merge_radius": 1.0,
+    "fx": 554.3,
+    "cx": 320.0,
+    "pose_source": "fixed",
+    "note": "演示数据，非实测"
+  },
+  "objects": [
+    {
+      "label": "cup",
+      "x": 1.999,
+      "y": 2.038,
+      "conf": 0.9,
+      "last_seen": 1797500152.43,
+      "n_obs": 3,
+      "age_s": 0.0,
+      "mobility": "handheld",
+      "tau_s": 120.0,
+      "state": "fresh"
+    },
+    {
+      "label": "bottle",
+      "x": 1.94,
+      "y": 2.342,
+      "conf": 0.9,
+      "last_seen": 1797500152.43,
+      "n_obs": 2,
+      "age_s": 0.0,
+      "mobility": "handheld",
+      "tau_s": 120.0,
+      "state": "fresh"
+    },
+    {
+      "label": "backpack",
+      "x": 1.922,
+      "y": 1.612,
+      "conf": 0.9,
+      "last_seen": 1797500152.43,
+      "n_obs": 4,
+      "age_s": 0.0,
+      "mobility": "handheld",
+      "tau_s": 120.0,
+      "state": "fresh"
+    },
+    {
+      "label": "chair",
+      "x": 1.936,
+      "y": 1.649,
+      "conf": 0.9,
+      "last_seen": 1797500152.43,
+      "n_obs": 2,
+      "age_s": 0.0,
+      "mobility": "furniture",
+      "tau_s": 900.0,
+      "state": "fresh"
+    },
+    {
+      "label": "person",
+      "x": 1.992,
+      "y": 2.124,
+      "conf": 0.9,
+      "last_seen": 1797500152.43,
+      "n_obs": 1,
+      "age_s": 0.0,
+      "mobility": "mobile",
+      "tau_s": 30.0,
+      "state": "fresh"
+    }
+  ]
+}

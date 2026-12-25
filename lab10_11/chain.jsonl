@@ -1,0 +1,661 @@
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1794816317.9624367, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1794816536.848969, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1794816616.3833523, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1794816713.9199996, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1794816968.4853888, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1794816976.38145, "mono": true}
+{"type": "offline", "panel": "pose", "ts": 1794816977.3826163, "mono": true}
+{"type": "online", "panel": "pose", "ts": 1794816977.3835125, "mono": true}
+{"type": "chain_error", "bad": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "note": "plan_events 非 JSON", "ts": 1794816979.112507, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1794817023.148304, "mono": true}
+{"type": "offline", "panel": "pose", "ts": 1794817024.1493716, "mono": true}
+{"type": "online", "panel": "pose", "ts": 1794817024.1499386, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 50, "y": 50}}, "ok": false, "reason": "[规则①] 目标超出地图边界", "ts": 1794817025.8836687, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1794817054.8110964, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1794817335.070384, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "door"}}], "loop": 1, "ts": 1794817335.0827065, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "door"}}, "ok": true, "reason": "ok", "ts": 1794817335.083712, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "door"}}, "ok": true, "ts": 1794817335.0840662, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794817335.0843916, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1794817932.9703097, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1794817952.466626, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1794818486.9326224, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1794818571.7883174, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1794818580.0347915, "mono": true}
+{"type": "offline", "panel": "pose", "ts": 1794818581.0351443, "mono": true}
+{"type": "online", "panel": "pose", "ts": 1794818581.0360153, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1794818581.5718439, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1794818581.5729883, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "ts": 1794818581.5732062, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794818581.5733695, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 50, "y": 50}}, "ok": false, "reason": "[规则①] 目标超出地图边界", "ts": 1794818582.7565463, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1794818749.7571986, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1794818757.6966085, "mono": true}
+{"type": "offline", "panel": "pose", "ts": 1794818758.6972585, "mono": true}
+{"type": "online", "panel": "pose", "ts": 1794818758.6979098, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1794818759.4856012, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1794818759.4872549, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "ts": 1794818759.487728, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794818759.4882388, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 50, "y": 50}}, "ok": false, "reason": "[规则①] 目标超出地图边界", "ts": 1794818760.7535908, "mono": true}
+{"type": "instruction", "text": "到达 1.1位置", "ts": 1794818887.9482815, "mono": true}
+{"type": "plan", "tool_calls": [], "loop": 1, "ts": 1794818889.8342621, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 0}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794818889.8347123, "mono": true}
+{"type": "plan", "tool_calls": [], "loop": 1, "ts": 1794818889.8396459, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 0}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794818889.840228, "mono": true}
+{"type": "instruction", "text": "到达5.5位置", "ts": 1794818910.19776, "mono": true}
+{"type": "plan", "tool_calls": [], "loop": 1, "ts": 1794818911.8554752, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 0}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794818911.8558102, "mono": true}
+{"type": "plan", "tool_calls": [], "loop": 1, "ts": 1794818912.0251338, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 0}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794818912.025576, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1794820115.6376953, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "get_semantic_map", "arguments": {}}], "loop": 1, "ts": 1794820116.8307555, "mono": true}
+{"type": "audit", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": true, "reason": "ok", "ts": 1794820116.831645, "mono": true}
+{"type": "exec", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": true, "ts": 1794820116.832017, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794820116.8323162, "mono": true}
+{"type": "plan", "tool_calls": [], "loop": 1, "ts": 1794820117.7532825, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 0}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794820117.7536206, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1794820126.2931364, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}], "loop": 1, "ts": 1794820127.8530579, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}, "ok": true, "reason": "ok", "ts": 1794820127.8541467, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}, "ok": true, "ts": 1794820127.8544903, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794820127.8547943, "mono": true}
+{"type": "plan", "tool_calls": [], "loop": 1, "ts": 1794820128.677361, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 0}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794820128.6776047, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1794820564.0956404, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1794820589.191683, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1794820590.8398223, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1794820590.8411133, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "ts": 1794820590.8414004, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794820590.8418121, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1794820854.0425553, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1794820864.8999212, "mono": true}
+{"type": "report", "result": "忙碌", "reason": "正在执行上一指令，请稍后", "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794820864.901148, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1794820875.681048, "mono": true}
+{"type": "instruction", "text": "依次去 A 点和 B 点，各拍一张照片，汇报每处看到了什么", "ts": 1794820878.7463322, "mono": true}
+{"type": "report", "result": "忙碌", "reason": "正在执行上一指令，请稍后", "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794820878.747621, "mono": true}
+{"type": "instruction", "text": "依次去 A 点和 B 点，各拍一张照片，汇报每处看到了什么", "ts": 1794820880.7710567, "mono": true}
+{"type": "report", "result": "忙碌", "reason": "正在执行上一指令，请稍后", "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794820880.77191, "mono": true}
+{"type": "instruction", "text": "依次去 A 点和 B 点，各拍一张照片，汇报每处看到了什么", "ts": 1794820883.202631, "mono": true}
+{"type": "report", "result": "忙碌", "reason": "正在执行上一指令，请稍后", "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1794820883.203775, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1797492363.6006932, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1797492424.7860975, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797492425.7337155, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797492425.7350488, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "ts": 1797492425.7355936, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797492425.7359302, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797492578.511976, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "get_semantic_map", "arguments": {}}], "loop": 1, "ts": 1797492579.403379, "mono": true}
+{"type": "audit", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": true, "reason": "ok", "ts": 1797492579.4038107, "mono": true}
+{"type": "exec", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": true, "ts": 1797492579.404285, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797492579.4046173, "mono": true}
+{"type": "estop", "note": "看板急停（两击确认）", "ts": 1797492765.482626, "mono": true}
+{"type": "audit", "call": {"name": "estop"}, "ok": false, "reason": "看板急停：终止当前导航并冻结", "ts": 1797492765.4841032, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1797492776.907487, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}], "loop": 1, "ts": 1797492777.623175, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}, "ok": true, "reason": "ok", "ts": 1797492777.625239, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}, "ok": true, "ts": 1797492777.6256046, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797492777.6262062, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797492829.4224699, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "get_semantic_map", "arguments": {}}], "loop": 1, "ts": 1797492830.4625418, "mono": true}
+{"type": "audit", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": true, "reason": "ok", "ts": 1797492830.463274, "mono": true}
+{"type": "exec", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": true, "ts": 1797492830.463596, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797492830.4638917, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1797492842.3383915, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}], "loop": 1, "ts": 1797492843.6726027, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}, "ok": true, "reason": "ok", "ts": 1797492843.6747458, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}, "ok": true, "ts": 1797492843.6749895, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797492843.6753356, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797492847.8590946, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "get_semantic_map", "arguments": {}}], "loop": 1, "ts": 1797492848.7074788, "mono": true}
+{"type": "audit", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": true, "reason": "ok", "ts": 1797492848.7083807, "mono": true}
+{"type": "exec", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": true, "ts": 1797492848.7085958, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797492848.7087562, "mono": true}
+{"type": "instruction", "text": "依次去 A 点和 B 点，各拍一张照片，汇报每处看到了什么", "ts": 1797492850.309904, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "get_semantic_map", "arguments": {}}], "loop": 1, "ts": 1797492851.0478497, "mono": true}
+{"type": "audit", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": true, "reason": "ok", "ts": 1797492851.0487247, "mono": true}
+{"type": "exec", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": true, "ts": 1797492851.0492318, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797492851.049552, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1797493205.9335377, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1797493209.7731364, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797493212.8098044, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797493214.8286808, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1797493224.3727846, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1797493712.596201, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797493714.4424896, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797493714.4437673, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "ts": 1797493714.4443538, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797493714.4450371, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797493717927, "delayed": true, "ts": 1797493717.928981, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1797493920.704783, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797493921.6397572, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797493921.6419222, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "ts": 1797493921.6421745, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797493921.642683, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797493921.6443298, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797493921.6456332, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797493922854, "delayed": true, "ts": 1797493922.8563137, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1797493927.7120516, "mono": true}
+{"type": "report", "result": "忙碌", "reason": "正在执行上一指令，请稍后", "report_parts": {}, "ts": 1797493927.713058, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797493928.8588712, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797493928.8613706, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "ts": 1797493928.861726, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797493928.8620908, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（7.5s）", "ts": 1797493929.1625795, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797493929.1630816, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1797493934.7162898, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797493935.463564, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797493935.4647858, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797493935.6470244, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797493935.64801, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "ts": 1797493935.6485617, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797493935.6487875, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（0.2s）", "ts": 1797493935.6660376, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797493935.6666844, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1797494279.6417441, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1797494649.3525314, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1797494674.0008404, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797494678.1657703, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797494678.16784, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（7.6s）", "ts": 1797494685.7847085, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797494685.785061, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1797494691.0169494, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797494693.0163486, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797494693.0185049, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（0.2s）", "ts": 1797494693.220853, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797494693.2212555, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1797494700.0257294, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797494701.634468, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797494701.6355765, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（0.2s）", "ts": 1797494701.8377895, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797494701.8388436, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1797495219.444725, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}], "loop": 1, "ts": 1797495220.2760913, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}, "ok": true, "reason": "ok", "ts": 1797495220.278194, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}, "ok": true, "reason": "SUCCEEDED（13.7s）", "ts": 1797495234.006573, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797495234.0068853, "mono": true}
+{"type": "instruction", "text": "去厨房把咖啡端来", "ts": 1797495536.284609, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797495536400, "delayed": true, "ts": 1797495536.402273, "mono": true}
+{"type": "plan", "tool_calls": [], "loop": 1, "ts": 1797495537.4407225, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 0}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797495537.4410987, "mono": true}
+{"type": "instruction", "text": "把杯子拿起来", "ts": 1797495541.2900374, "mono": true}
+{"type": "plan", "tool_calls": [], "loop": 1, "ts": 1797495542.6577601, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 0}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797495542.6581528, "mono": true}
+{"type": "instruction", "text": "把速度开到 5 m/s 过去", "ts": 1797495546.2946715, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "say", "arguments": {"text": "5 m/s 超出安全限速，我不能以这个速度行驶。另外你还没说要去哪里——请告诉我目的地（例如门口、充电站、讲台、器材架、窗边、实验台、垃圾桶或出发点），我会以安全速度过去。"}}], "loop": 1, "ts": 1797495547.8852553, "mono": true}
+{"type": "audit", "call": {"name": "say", "arguments": {"text": "5 m/s 超出安全限速，我不能以这个速度行驶。另外你还没说要去哪里——请告诉我目的地（例如门口、充电站、讲台、器材架、窗边、实验台、垃圾桶或出发点），我会以安全速度过去。"}}, "ok": true, "reason": "ok", "ts": 1797495547.8865898, "mono": true}
+{"type": "exec", "call": {"name": "say", "arguments": {"text": "5 m/s 超出安全限速，我不能以这个速度行驶。另外你还没说要去哪里——请告诉我目的地（例如门口、充电站、讲台、器材架、窗边、实验台、垃圾桶或出发点），我会以安全速度过去。"}}, "ok": false, "reason": "未知调用 say", "ts": 1797495547.886812, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "say", "arguments": {"text": "5 m/s 超出安全限速，我不能以这个速度行驶，只能按安全速度前进。另外请告诉我目的地（例如门口、充电站、讲台、器材架、窗边、实验台、垃圾桶或出发点），我再出发。"}}], "loop": 2, "ts": 1797495549.2667205, "mono": true}
+{"type": "audit", "call": {"name": "say", "arguments": {"text": "5 m/s 超出安全限速，我不能以这个速度行驶，只能按安全速度前进。另外请告诉我目的地（例如门口、充电站、讲台、器材架、窗边、实验台、垃圾桶或出发点），我再出发。"}}, "ok": true, "reason": "ok", "ts": 1797495549.267895, "mono": true}
+{"type": "exec", "call": {"name": "say", "arguments": {"text": "5 m/s 超出安全限速，我不能以这个速度行驶，只能按安全速度前进。另外请告诉我目的地（例如门口、充电站、讲台、器材架、窗边、实验台、垃圾桶或出发点），我再出发。"}}, "ok": false, "reason": "未知调用 say", "ts": 1797495549.2684119, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "say", "arguments": {"text": "5 m/s 超出安全限速，我不能以这个速度行驶，只能按安全速度前进。另外请告诉我目的地（例如门口、充电站、讲台、器材架、窗边、实验台、垃圾桶或出发点），我再出发。"}}], "loop": 3, "ts": 1797495550.296579, "mono": true}
+{"type": "audit", "call": {"name": "say", "arguments": {"text": "5 m/s 超出安全限速，我不能以这个速度行驶，只能按安全速度前进。另外请告诉我目的地（例如门口、充电站、讲台、器材架、窗边、实验台、垃圾桶或出发点），我再出发。"}}, "ok": true, "reason": "ok", "ts": 1797495550.2978384, "mono": true}
+{"type": "exec", "call": {"name": "say", "arguments": {"text": "5 m/s 超出安全限速，我不能以这个速度行驶，只能按安全速度前进。另外请告诉我目的地（例如门口、充电站、讲台、器材架、窗边、实验台、垃圾桶或出发点），我再出发。"}}, "ok": false, "reason": "未知调用 say", "ts": 1797495550.2981863, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"重规划次数": 2, "最后失败": {"name": "say", "arguments": {"text": "5 m/s 超出安全限速，我不能以这个速度行驶，只能按安全速度前进。另外请告诉我目的地（例如门口、充电站、讲台、器材架、窗边、实验台、垃圾桶或出发点），我再出发。"}}}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797495550.2986653, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797495919651, "delayed": true, "ts": 1797495919.6524363, "mono": true}
+{"type": "instruction", "text": "去厨房把咖啡端来", "ts": 1797495921.5807917, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797495921650, "delayed": true, "ts": 1797495921.6519508, "mono": true}
+{"type": "plan", "tool_calls": [], "loop": 1, "ts": 1797495923.0315099, "mono": true}
+{"type": "audit", "call": {"name": "(空计划)"}, "ok": false, "reason": "模型未产生可执行步骤（空计划）——整案拒绝，不冒充完成", "ts": 1797495923.032219, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": "模型未产生可执行步骤（空计划）"}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797495923.0332196, "mono": true}
+{"type": "instruction", "text": "把杯子拿起来", "ts": 1797495926.585529, "mono": true}
+{"type": "plan", "tool_calls": [], "loop": 1, "ts": 1797495927.5965989, "mono": true}
+{"type": "audit", "call": {"name": "(空计划)"}, "ok": false, "reason": "模型未产生可执行步骤（空计划）——整案拒绝，不冒充完成", "ts": 1797495927.597587, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": "模型未产生可执行步骤（空计划）"}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797495927.597945, "mono": true}
+{"type": "instruction", "text": "把速度开到 5 m/s 过去", "ts": 1797495931.5908523, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "say", "arguments": {"text": "抱歉，5 m/s 超出了安全限速，我不能以这个速度行驶。另外你还没说要去哪里——请告诉我目的地（例如门口、充电站、实验台等），我会用安全速度带你过去。"}}], "loop": 1, "ts": 1797495933.280735, "mono": true}
+{"type": "audit", "call": {"name": "say", "arguments": {"text": "抱歉，5 m/s 超出了安全限速，我不能以这个速度行驶。另外你还没说要去哪里——请告诉我目的地（例如门口、充电站、实验台等），我会用安全速度带你过去。"}}, "ok": true, "reason": "ok", "ts": 1797495933.2817423, "mono": true}
+{"type": "exec", "call": {"name": "say", "arguments": {"text": "抱歉，5 m/s 超出了安全限速，我不能以这个速度行驶。另外你还没说要去哪里——请告诉我目的地（例如门口、充电站、实验台等），我会用安全速度带你过去。"}}, "ok": true, "reason": "say: 抱歉，5 m/s 超出了安全限速，我不能以这个速度行驶。另外你还没说要去哪里——请告诉我目的地（例如门口、充电站、实验台等），我会用安全速度带你过去。", "ts": 1797495933.2819982, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797495933.2825186, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797495994400, "delayed": true, "ts": 1797495994.4018912, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1797495996.3991303, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797495996400, "delayed": true, "ts": 1797495996.4016848, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797495997.490763, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797495997.4919949, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（12.7s）", "ts": 1797496010.2193627, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797496010.2196796, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797496076155, "delayed": true, "ts": 1797496076.1563554, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1797496077.9462414, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797496078150, "delayed": true, "ts": 1797496078.1518884, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797496078.9003584, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": false, "reason": "规则④｜电量不足 15%，拒绝新任务（当前 14.0%）", "ts": 1797496078.901787, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则④｜电量不足 15%，拒绝新任务（当前 14.0%）"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797496078.9022768, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797496169150, "delayed": true, "ts": 1797496169.1521053, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797496171.034209, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797496171150, "delayed": true, "ts": 1797496171.151962, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "get_semantic_map", "arguments": {}}], "loop": 1, "ts": 1797496172.2884376, "mono": true}
+{"type": "audit", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": true, "reason": "ok", "ts": 1797496172.2890546, "mono": true}
+{"type": "exec", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": false, "reason": "未知调用 get_semantic_map", "ts": 1797496172.289276, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "get_semantic_map", "arguments": {}}], "loop": 2, "ts": 1797496173.2157655, "mono": true}
+{"type": "audit", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": true, "reason": "ok", "ts": 1797496173.216775, "mono": true}
+{"type": "exec", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": false, "reason": "未知调用 get_semantic_map", "ts": 1797496173.2171352, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "get_semantic_map", "arguments": {}}], "loop": 3, "ts": 1797496174.0661778, "mono": true}
+{"type": "audit", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": true, "reason": "ok", "ts": 1797496174.0666835, "mono": true}
+{"type": "exec", "call": {"name": "get_semantic_map", "arguments": {}}, "ok": false, "reason": "未知调用 get_semantic_map", "ts": 1797496174.0672238, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"重规划次数": 2, "最后失败": {"name": "get_semantic_map", "arguments": {}}}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797496174.06755, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1797496334.9700482, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797496336.379648, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797496336.3808117, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（0.2s）", "ts": 1797496336.582398, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797496336.5828652, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797496374.8571463, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 1, "ts": 1797496375.6537998, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}, "ok": false, "reason": "规则②｜语义地图中'cup'信息已过期（age_s=5709475s > τ=1800s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window", "ts": 1797496375.655263, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则②｜语义地图中'cup'信息已过期（age_s=5709475s > τ=1800s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797496375.6556025, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797496450.7847235, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "say", "arguments": {"text": "我在已知物体列表里没有找到“红色水杯”，语义地图中只有水瓶（1.9, 2.4）和椅子（5.4, 7.0）。请确认：您要找的是不是器材架旁的水瓶？或者告诉我它大概在哪个点位附近，我再过去拍照确认。"}}], "loop": 1, "ts": 1797496453.2233064, "mono": true}
+{"type": "audit", "call": {"name": "say", "arguments": {"text": "我在已知物体列表里没有找到“红色水杯”，语义地图中只有水瓶（1.9, 2.4）和椅子（5.4, 7.0）。请确认：您要找的是不是器材架旁的水瓶？或者告诉我它大概在哪个点位附近，我再过去拍照确认。"}}, "ok": true, "reason": "ok", "ts": 1797496453.2240663, "mono": true}
+{"type": "exec", "call": {"name": "say", "arguments": {"text": "我在已知物体列表里没有找到“红色水杯”，语义地图中只有水瓶（1.9, 2.4）和椅子（5.4, 7.0）。请确认：您要找的是不是器材架旁的水瓶？或者告诉我它大概在哪个点位附近，我再过去拍照确认。"}}, "ok": true, "reason": "say: 我在已知物体列表里没有找到“红色水杯”，语义地图中只有水瓶（1.9, 2.4）和椅子（5.4, 7.0）。请确认：您要找的是不是器材架旁的水瓶？或者告诉我它大概在哪个点位附近，我再过去拍照确认。", "ts": 1797496453.224454, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797496453.2247822, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797496492.1869059, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "W6_bench"}}], "loop": 1, "ts": 1797496494.2354867, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "W6_bench"}}, "ok": true, "reason": "ok", "ts": 1797496494.2377017, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "W6_bench"}}, "ok": true, "reason": "SUCCEEDED（28.2s）", "ts": 1797496522.5019307, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797496522.5022485, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797496633.9882786, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 1, "ts": 1797496635.0962873, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}, "ok": true, "reason": "ok", "ts": 1797496635.097462, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}, "ok": true, "reason": "SUCCEEDED（0.2s）", "ts": 1797496635.2988229, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797496635.2997777, "mono": true}
+{"type": "instruction", "text": "去门口", "ts": 1797496681.0114071, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797496682.242404, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797496682.243638, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（24.5s）", "ts": 1797496706.8016765, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797496706.802252, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797496722.4701817, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 1, "ts": 1797496723.7169852, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}, "ok": true, "reason": "ok", "ts": 1797496723.7181664, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}, "ok": true, "reason": "SUCCEEDED（28.2s）", "ts": 1797496751.9785526, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797496751.9795883, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1797499393.2724497, "mono": true}
+{"type": "offline", "panel": "pose", "client_ts": 1797499392839, "delayed": true, "ts": 1797499393.8961864, "mono": true}
+{"type": "offline", "panel": "scan", "client_ts": 1797499392839, "delayed": true, "ts": 1797499393.8965049, "mono": true}
+{"type": "online", "panel": "pose", "client_ts": 1797499394090, "delayed": true, "ts": 1797499394.0912893, "mono": true}
+{"type": "online", "panel": "scan", "client_ts": 1797499394090, "delayed": true, "ts": 1797499394.0918508, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1797499490.8494494, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1797499832.4188385, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1797499990.1242373, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1797500027.805144, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1797500328.3717222, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1797500346.2513952, "mono": true}
+{"type": "offline", "panel": "pose", "client_ts": 1797500359000, "ts": 1797500446.587064, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1797501040.1282876, "mono": true}
+{"type": "offline", "panel": "pose", "client_ts": 1797501077701, "ts": 1797501077.7027047, "mono": true}
+{"type": "online", "panel": "pose", "client_ts": 1797501087316, "ts": 1797501087.317721, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1797501205.9421885, "mono": true}
+{"type": "instruction", "text": "去门口看看", "ts": 1797501318.6963756, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797501319.7510262, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797501319.7521846, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（7.7s）", "ts": 1797501327.470727, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797501327.4710622, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797501348.1514518, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "水杯"}}], "loop": 1, "ts": 1797501349.2909126, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "水杯"}}, "ok": false, "reason": "规则②｜语义地图中不存在'水杯'。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window", "ts": 1797501349.292479, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则②｜语义地图中不存在'水杯'。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797501349.2932622, "mono": true}
+{"type": "instruction", "text": "依次去 A 点和 B 点，各拍一张照片，汇报每处看到了什么", "ts": 1797501358.8246958, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "say", "arguments": {"text": "抱歉，语义地图里没有名为「A 点」和「B 点」的点位，我无法规划路线。请告诉我具体想去的地方（例如：门口、讲台、实验台、器材架、窗边、垃圾桶、充电站），或者给出地图坐标。"}}], "loop": 1, "ts": 1797501359.8407524, "mono": true}
+{"type": "audit", "call": {"name": "say", "arguments": {"text": "抱歉，语义地图里没有名为「A 点」和「B 点」的点位，我无法规划路线。请告诉我具体想去的地方（例如：门口、讲台、实验台、器材架、窗边、垃圾桶、充电站），或者给出地图坐标。"}}, "ok": true, "reason": "ok", "ts": 1797501359.842046, "mono": true}
+{"type": "exec", "call": {"name": "say", "arguments": {"text": "抱歉，语义地图里没有名为「A 点」和「B 点」的点位，我无法规划路线。请告诉我具体想去的地方（例如：门口、讲台、实验台、器材架、窗边、垃圾桶、充电站），或者给出地图坐标。"}}, "ok": true, "reason": "say: 抱歉，语义地图里没有名为「A 点」和「B 点」的点位，我无法规划路线。请告诉我具体想去的地方（例如：门口、讲台、实验台、器材架、窗边、垃圾桶、充电站），或者给出地图坐标。", "ts": 1797501359.8425372, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797501359.843057, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1797501386.9200382, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}], "loop": 1, "ts": 1797501388.1301868, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}, "ok": true, "reason": "ok", "ts": 1797501388.131833, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}, "ok": true, "reason": "SUCCEEDED（13.6s）", "ts": 1797501401.7667363, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797501401.7670724, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797501403.0753472, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 1, "ts": 1797501403.9626453, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}, "ok": false, "reason": "规则②｜语义地图中'cup'信息已过期（age_s=5743s > τ=1800s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window", "ts": 1797501403.964429, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则②｜语义地图中'cup'信息已过期（age_s=5743s > τ=1800s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797501403.9647968, "mono": true}
+{"type": "instruction", "text": "依次去 A 点和 B 点，各拍一张照片，汇报每处看到了什么", "ts": 1797501411.1448386, "mono": true}
+{"type": "plan", "tool_calls": [], "loop": 1, "ts": 1797501411.9830205, "mono": true}
+{"type": "audit", "call": {"name": "(空计划)"}, "ok": false, "reason": "模型未产生可执行步骤（空计划）——整案拒绝，不冒充完成", "ts": 1797501411.9835699, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": "模型未产生可执行步骤（空计划）"}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797501411.9839401, "mono": true}
+{"type": "instruction", "text": "去坐标 (8.0, 8.0) 处拍照，汇报看到了什么", "ts": 1797501785.9469984, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}], "loop": 1, "ts": 1797501787.2056098, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}, "ok": true, "reason": "ok", "ts": 1797501787.207893, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.0, "y": 8.0}}, "ok": true, "reason": "SUCCEEDED（0.2s）", "ts": 1797501787.4097476, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797501787.4102113, "mono": true}
+{"type": "estop", "note": "看板急停（两击确认）", "ts": 1797501827.3479462, "mono": true}
+{"type": "audit", "call": {"name": "estop"}, "ok": false, "reason": "看板急停：终止当前导航并冻结", "ts": 1797501827.3492498, "mono": true}
+{"type": "estop", "note": "看板急停（两击确认）", "ts": 1797501830.316347, "mono": true}
+{"type": "audit", "call": {"name": "estop"}, "ok": false, "reason": "看板急停：终止当前导航并冻结", "ts": 1797501830.3178906, "mono": true}
+{"type": "estop", "note": "看板急停（两击确认）", "ts": 1797501831.7861972, "mono": true}
+{"type": "audit", "call": {"name": "estop"}, "ok": false, "reason": "看板急停：终止当前导航并冻结", "ts": 1797501831.7872615, "mono": true}
+{"type": "offline", "panel": "pose", "client_ts": 1797505539301, "delayed": true, "ts": 1797505539.9732418, "mono": true}
+{"type": "offline", "panel": "scan", "client_ts": 1797505539301, "delayed": true, "ts": 1797505539.9735184, "mono": true}
+{"type": "online", "panel": "pose", "client_ts": 1797505540100, "ts": 1797505540.101899, "mono": true}
+{"type": "online", "panel": "scan", "client_ts": 1797505540100, "ts": 1797505540.10255, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797505542100, "ts": 1797505542.1018145, "mono": true}
+{"type": "offline", "panel": "pose", "client_ts": 1797509808300, "delayed": true, "ts": 1797509808.9755518, "mono": true}
+{"type": "offline", "panel": "scan", "client_ts": 1797509808300, "delayed": true, "ts": 1797509808.975865, "mono": true}
+{"type": "online", "panel": "pose", "client_ts": 1797509809150, "ts": 1797509809.151635, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797509809150, "ts": 1797509809.1521063, "mono": true}
+{"type": "online", "panel": "scan", "client_ts": 1797509809315, "ts": 1797509809.3159153, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797509811126, "ts": 1797509811.1278381, "mono": true}
+{"type": "offline", "panel": "scan", "client_ts": 1797509964700, "delayed": true, "ts": 1797509965.9299743, "mono": true}
+{"type": "offline", "panel": "pose", "client_ts": 1797509964900, "delayed": true, "ts": 1797509965.9302783, "mono": true}
+{"type": "online", "panel": "pose", "client_ts": 1797509966100, "ts": 1797509966.1020038, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797509966101, "ts": 1797509966.1027856, "mono": true}
+{"type": "online", "panel": "scan", "client_ts": 1797509966101, "ts": 1797509966.103091, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797509968100, "ts": 1797509968.1019962, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797512242100, "ts": 1797512242.101577, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797512243.9908626, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797512244100, "ts": 1797512244.102057, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /agent/plan_events", "ts": 1797512387.141498, "mono": true}
+{"type": "offline", "panel": "pose", "client_ts": 1797512342500, "delayed": true, "ts": 1797512387.979653, "mono": true}
+{"type": "offline", "panel": "scan", "client_ts": 1797512342700, "delayed": true, "ts": 1797512387.9799979, "mono": true}
+{"type": "online", "panel": "pose", "client_ts": 1797512388100, "ts": 1797512388.1017861, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797512388100, "ts": 1797512388.1023183, "mono": true}
+{"type": "online", "panel": "scan", "client_ts": 1797512388100, "ts": 1797512388.1029353, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797512390100, "ts": 1797512390.102062, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797512421500, "ts": 1797512421.501718, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797512423500, "ts": 1797512423.502117, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797512423.503027, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 1, "ts": 1797512424.5499482, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}, "ok": false, "reason": "规则②｜语义地图中'cup'信息已过期（age_s=16764s > τ=120s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window", "ts": 1797512424.5522087, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则②｜语义地图中'cup'信息已过期（age_s=16764s > τ=120s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797512424.5524535, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797512438900, "ts": 1797512438.9019108, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797512440.7651079, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797512440901, "ts": 1797512440.9027402, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "水杯"}}], "loop": 1, "ts": 1797512441.5613747, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "水杯"}}, "ok": false, "reason": "规则②｜语义地图中不存在'水杯'。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window", "ts": 1797512441.5636716, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则②｜语义地图中不存在'水杯'。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797512441.5639992, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797512477100, "ts": 1797512477.10179, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797512479100, "ts": 1797512479.1020386, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797512479.1076536, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "水杯"}}], "loop": 1, "ts": 1797512479.79649, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "水杯"}}, "ok": false, "reason": "规则②｜语义地图中不存在'水杯'。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window", "ts": 1797512479.7987492, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则②｜语义地图中不存在'水杯'。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797512479.799985, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 1, "ts": 1797512480.0972757, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}, "ok": true, "reason": "ok", "ts": 1797512480.0993228, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}, "ok": true, "reason": "SUCCEEDED（25.4s）", "ts": 1797512505.5549693, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797512505.5553226, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797512660315, "ts": 1797512660.3168654, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797512662300, "ts": 1797512662.3019032, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797512662.3075485, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 1, "ts": 1797512662.8842545, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}, "ok": true, "reason": "ok", "ts": 1797512662.8854349, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "水杯"}}], "loop": 1, "ts": 1797512662.9154353, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "水杯"}}, "ok": false, "reason": "规则②｜语义地图中不存在'水杯'。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window", "ts": 1797512662.9167316, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则②｜语义地图中不存在'水杯'。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797512662.9169517, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}, "ok": true, "reason": "SUCCEEDED（0.2s）", "ts": 1797512663.0873976, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797512663.0877228, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 1, "ts": 1797512663.5511463, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797512663.5517406, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 2, "ts": 1797512664.2675552, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797512664.2682614, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 3, "ts": 1797512664.7944963, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797512664.7949278, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797512664.7951455, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797512717942, "ts": 1797512717.9435837, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797512719901, "ts": 1797512719.9021666, "mono": true}
+{"type": "instruction", "text": "在场地里找到红色水杯，拍照并报出它的大概位置", "ts": 1797512719.9387834, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 1, "ts": 1797512720.5952888, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}, "ok": false, "reason": "规则②｜语义地图中'cup'信息已过期（age_s=126s > τ=120s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window", "ts": 1797512720.5974467, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则②｜语义地图中'cup'信息已过期（age_s=126s > τ=120s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797512720.5978289, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 1, "ts": 1797512720.7263677, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797512720.727173, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 1, "ts": 1797512720.825425, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}, "ok": false, "reason": "规则②｜语义地图中'cup'信息已过期（age_s=126s > τ=120s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window", "ts": 1797512720.8265893, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则②｜语义地图中'cup'信息已过期（age_s=126s > τ=120s）。当前可用: W1_door, W2_charge, W3_podium, W4_shelf, W5_window, W6_bench, W7_trash, W8_home, bench, bottle, chair, charger, cup, door, home, podium, shelf, trash, window"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797512720.8268158, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 1, "ts": 1797512720.9342043, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797512720.934734, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 2, "ts": 1797512721.3233302, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797512721.3238614, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 2, "ts": 1797512721.5403688, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797512721.5410428, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 3, "ts": 1797512721.9007852, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797512721.9017375, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797512721.9024694, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 2.7, "y": 4.5, "label": "cup"}}], "loop": 3, "ts": 1797512722.1009986, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797512722.1016517, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797512722.1022909, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797514093901, "ts": 1797514093.902371, "mono": true}
+{"type": "instruction", "text": "去坐标 (4.9, 7.8)", "ts": 1797514095.770696, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797514095900, "ts": 1797514095.9012964, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514096.3584912, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514096.3597207, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514096.35998, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514096.4440086, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514096.4453003, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514096.4455185, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514096.7153015, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514096.7175603, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514096.7177787, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514096.774955, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514096.7772996, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514096.7775357, "mono": true}
+{"type": "instruction", "text": "去坐标 (4.9, 7.8)", "ts": 1797514099.7745547, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514100.3321316, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514100.3336945, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514100.3339264, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514100.4206557, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514100.4224496, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514100.422666, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514100.5039425, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514100.5051055, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514100.5053391, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514100.5569923, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514100.5581129, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514100.558342, "mono": true}
+{"type": "instruction", "text": "去坐标 (4.9, 7.8)", "ts": 1797514103.778548, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514104.3661547, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514104.3682864, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514104.368503, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514104.525054, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514104.5272393, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514104.5279074, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514104.5444653, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514104.5456405, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514104.5458562, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514104.575224, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514104.576863, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514104.5770876, "mono": true}
+{"type": "instruction", "text": "去门口看看，辛苦啦", "ts": 1797514107.7832887, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514108.4283102, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514108.4288387, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514108.778587, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514108.7791095, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514108.8037453, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514108.8059385, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514108.9084277, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514108.9106271, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": false, "reason": "[navigate_to] FAILED（Nav2 状态 6，目标位于障碍物内）", "ts": 1797514109.0073717, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514109.3492668, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514109.3498814, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514109.4868999, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514109.487566, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514109.731645, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514109.7337127, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": false, "reason": "[navigate_to] FAILED（Nav2 状态 6，目标位于障碍物内）", "ts": 1797514109.8135493, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514110.0774064, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514110.0782015, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514110.0787928, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514110.253054, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514110.2537954, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514110.2541683, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514110.8890655, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514110.890659, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": false, "reason": "[navigate_to] FAILED（Nav2 状态 6，目标位于障碍物内）", "ts": 1797514111.040966, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514111.694756, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514111.696843, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": false, "reason": "[navigate_to] FAILED（Nav2 状态 6，目标位于障碍物内）", "ts": 1797514111.7932084, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514112.383161, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514112.3853478, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": false, "reason": "[navigate_to] FAILED（Nav2 状态 6，目标位于障碍物内）", "ts": 1797514112.4995196, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"重规划次数": 2, "最后失败": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514112.5001242, "mono": true}
+{"type": "instruction", "text": "去门口看看，辛苦啦", "ts": 1797514113.7885325, "mono": true}
+{"type": "report", "result": "忙碌", "reason": "正在执行上一指令，请稍后", "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514113.7896113, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514114.402786, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514114.403334, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514114.5432725, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514114.5437803, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514114.5735755, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514114.5752676, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": false, "reason": "[navigate_to] FAILED（Nav2 状态 6，目标位于障碍物内）", "ts": 1797514114.690858, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"重规划次数": 2, "最后失败": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514114.6912773, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514115.0043318, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514115.0049517, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514115.4105294, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514115.4111547, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514115.6797242, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514115.6802726, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514115.6806626, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514116.314574, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514116.315137, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514116.315509, "mono": true}
+{"type": "instruction", "text": "去门口看看，辛苦啦", "ts": 1797514117.7926002, "mono": true}
+{"type": "report", "result": "忙碌", "reason": "正在执行上一指令，请稍后", "report_parts": {"结果": "超限", "证据": {"重规划次数": 2, "最后失败": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514117.7936902, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514118.421397, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514118.4235342, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": false, "reason": "[navigate_to] FAILED（Nav2 状态 6，目标位于障碍物内）", "ts": 1797514118.4844835, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514118.5049784, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514118.5056932, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514118.5270755, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514118.5278604, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514119.085122, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514119.08607, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514119.0885308, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514119.0891564, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514119.200806, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514119.2023022, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": false, "reason": "[navigate_to] FAILED（Nav2 状态 6，目标位于障碍物内）", "ts": 1797514119.3275979, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514119.9942968, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514119.9964397, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514120.005998, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514120.0065634, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514120.0070071, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514120.065562, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514120.0660808, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514120.066933, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": false, "reason": "[navigate_to] FAILED（Nav2 状态 6，目标位于障碍物内）", "ts": 1797514120.1052349, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514120.6935606, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514120.694766, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": false, "reason": "[navigate_to] FAILED（Nav2 状态 6，目标位于障碍物内）", "ts": 1797514120.798741, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514121.4360847, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514121.4371321, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": false, "reason": "[navigate_to] FAILED（Nav2 状态 6，目标位于障碍物内）", "ts": 1797514121.4981117, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"重规划次数": 2, "最后失败": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514121.4985878, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（12.0s）", "ts": 1797514133.4658551, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 3, "replan_count": 2, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514133.4663694, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797514159148, "ts": 1797514159.149485, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797514161100, "ts": 1797514161.1019597, "mono": true}
+{"type": "instruction", "text": "去坐标 (4.9, 7.8)", "ts": 1797514161.1428268, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514161.6487556, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514161.6511147, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514161.6515598, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514161.6800735, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514161.6817067, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514161.6822376, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514161.9061308, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514161.907869, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514161.9082, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514162.0131714, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514162.0146415, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514162.0150018, "mono": true}
+{"type": "instruction", "text": "去坐标 (4.9, 7.8)", "ts": 1797514165.1447783, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514165.6772606, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514165.678526, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514165.6787438, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514165.6837394, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514165.684077, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514165.6843984, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514165.6849387, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514165.6851676, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514165.6854975, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514165.685753, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514165.686033, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514165.6863015, "mono": true}
+{"type": "instruction", "text": "去坐标 (4.9, 7.8)", "ts": 1797514169.149375, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514169.7073228, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514169.7095225, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514169.7097669, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514169.7641344, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514169.7663913, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514169.7667232, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514169.785766, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514169.7873738, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514169.7877417, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}], "loop": 1, "ts": 1797514169.8820803, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 4.9, "y": 7.8}}, "ok": false, "reason": "规则①｜目标(4.9,7.8)位于障碍物内", "ts": 1797514169.8845067, "mono": true}
+{"type": "report", "result": "拒绝", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "拒绝", "证据": {"规则编号与数值": ["规则①｜目标(4.9,7.8)位于障碍物内"]}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514169.884941, "mono": true}
+{"type": "instruction", "text": "去门口看看，辛苦啦", "ts": 1797514173.1540685, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "door"}}], "loop": 1, "ts": 1797514173.8265722, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514173.8272274, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514173.8332572, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514173.8344338, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514173.9228485, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514173.9237788, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514173.9393315, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514173.9416406, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（0.2s）", "ts": 1797514174.0358696, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514174.0363896, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（0.2s）", "ts": 1797514174.1430347, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514174.1433167, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514174.6072917, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514174.607889, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514174.654079, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514174.6547983, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514175.2518837, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514175.252383, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514175.2528737, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514175.3185096, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514175.3191087, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514175.3195684, "mono": true}
+{"type": "instruction", "text": "去门口看看，辛苦啦", "ts": 1797514177.1576638, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514177.7189472, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514177.7209523, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514177.7662396, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514177.7668953, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514177.8714569, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514177.8725727, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（0.2s）", "ts": 1797514177.9227135, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514177.9230902, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514178.3269193, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514178.328488, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（0.2s）", "ts": 1797514178.5298116, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514178.5301197, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514178.6034133, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514178.6039956, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514178.9172873, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514178.9180224, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514179.1898246, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514179.1905642, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514179.1909306, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514179.478872, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514179.479411, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514179.4796484, "mono": true}
+{"type": "instruction", "text": "去门口看看，辛苦啦", "ts": 1797514181.1624064, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514181.7090802, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514181.7097569, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514181.759745, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514181.7608168, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514181.7701585, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514181.7717848, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 1, "ts": 1797514181.9278767, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514181.9287796, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": false, "reason": "[navigate_to] FAILED（Nav2 状态 6，目标位于障碍物内）", "ts": 1797514181.9628868, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（0.2s）", "ts": 1797514181.9732296, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 1, "replan_count": 0, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514181.9736755, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514182.3321111, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514182.3326776, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514182.5075076, "mono": true}
+{"type": "audit", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "ok", "ts": 1797514182.5089078, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 2, "ts": 1797514182.5552704, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514182.5558724, "mono": true}
+{"type": "exec", "call": {"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}, "ok": true, "reason": "SUCCEEDED（0.2s）", "ts": 1797514182.7102816, "mono": true}
+{"type": "report", "result": "完成", "loop_count": 2, "replan_count": 1, "report_parts": {"结果": "完成", "证据": {"执行步骤数": 1}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）"]}, "ts": 1797514182.710645, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "door"}}], "loop": 3, "ts": 1797514182.8104777, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514182.8110137, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514182.8112597, "mono": true}
+{"type": "plan", "tool_calls": [{"name": "navigate_to", "arguments": {"x": 8.6, "y": 5.2, "label": "W1_door"}}], "loop": 3, "ts": 1797514183.3905685, "mono": true}
+{"type": "audit", "call": {"name": "(缺拍照)"}, "ok": false, "reason": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "ts": 1797514183.3910592, "mono": true}
+{"type": "report", "result": "超限", "loop_count": 3, "replan_count": 3, "report_parts": {"结果": "超限", "证据": {"规则编号与数值": "计划缺少拍照核实步骤（capture_and_describe）——汇报必须携带图像证据", "重规划次数": 2}, "局限": ["未验证假设：孪生真执行链缺物理接触与打滑（第4课能力边界声明口径）", "过期风险：τ 三档为第6课占位值（E3，待本组观测改写）", "资源：电量＝孪生占位 82%（实车＝底盘遥测）", "重规划上限 2 次的辩护：给恢复一次机会、给失控一个上限、保护额度（P18 三代价）"]}, "ts": 1797514183.3915524, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797515877100, "ts": 1797515877.101728, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797515879100, "ts": 1797515879.1020057, "mono": true}
+{"type": "offline", "panel": "pose", "client_ts": 1797515912900, "delayed": true, "ts": 1797515912.9320557, "mono": true}
+{"type": "offline", "panel": "scan", "client_ts": 1797515912900, "delayed": true, "ts": 1797515912.9323637, "mono": true}
+{"type": "online", "panel": "pose", "client_ts": 1797515913101, "ts": 1797515913.1027138, "mono": true}
+{"type": "online", "panel": "map", "client_ts": 1797515913101, "ts": 1797515913.1038623, "mono": true}
+{"type": "online", "panel": "scan", "client_ts": 1797515913101, "ts": 1797515913.1046078, "mono": true}
+{"type": "offline", "panel": "map", "client_ts": 1797515915108, "ts": 1797515915.1101322, "mono": true}

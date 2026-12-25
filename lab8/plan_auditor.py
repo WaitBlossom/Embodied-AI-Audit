@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""plan_auditor.py —— 第8课 Plan Auditor：白名单最前 + 四规则 + 有据拒绝。
+"""plan_auditor.py —— 第8课 Plan Auditor：白名单最前 + 五规则 + 有据拒绝。
 
-审计顺序（C08 P4/P8/P14）：
+审计顺序（C08 P4/P8/P14；规则⑤为第11课回归前置硬门，2026-12-22 补）：
   ⓪ 白名单        call.name ∈ WHITELIST（第7课 schema_check 关卡①升级驻场）
   ⓪ schema        strict_schema_check（additionalProperties:false，拦 speed 等）
+  ⑤  计划长度闸    步数 > N_max → 整案拒绝（AUDITING 前，先于逐条规则）
   ③a 有限性       x/y 必须是有限数值（NaN/Inf 在此拦，归规则③）
   ①  虚拟围栏     in_bounds(x,y)；is_occupied(x,y)
   ②  地标存在     label 存在且 age ≤ τ（τ 沿用第6课）
@@ -44,6 +45,18 @@ SPEED_LIMIT_MPS = 0.25          # 教案口径；第4课 nav2_params_sim.yaml ma
 TIME_BUDGET_S = 300.0
 OCC_TH = 50.0                    # C08 P8 教学判据：占据栅格值 ≥ 50
 
+# 规则⑤ 计划长度闸上限 N_max（2026-12-22 推导，来源全部在第8课既有记录里）：
+#   单任务用时预算 TIME_BUDGET_S = 300 s（规则④，C08 P8 骨架 ttl=300 保留为预算）；
+#   单步最坏耗时按 navigate_to 服务内部预算 60 s 计（twin_run.py --timeout 90 注释：
+#   "服务内部预算 60 s"）；非导航工具（say / get_semantic_map / capture_and_describe）
+#   耗时远小于此，所以按 60 s 计是上界。
+#   N_max = floor(300 / 60) = 5 步。
+#   实测支撑：lab7 plan_log_G42.jsonl 的模型计划 1–3 步；lab8 孪生真执行单步
+#   navigate_to elapsed = 13.14 / 17.74 / 18.20 / 18.57 / 32.78 / 33.80 s
+#   （logs/twin_success_G42.jsonl），均 ≤ 33.80 s < 60 s。
+#   依据写进 lab8/rules_traceability.md 第 5 行（并同步 lab10_11_交付数据/data/）。
+MAX_PLAN_STEPS = 5
+
 
 @dataclass
 class AuditConfig:
@@ -53,6 +66,7 @@ class AuditConfig:
     time_budget_s: float = TIME_BUDGET_S
     current_pose: tuple = (0.0, 0.0)
     occ_th: float = OCC_TH
+    max_plan_steps: int = MAX_PLAN_STEPS
 
 
 @dataclass
@@ -168,7 +182,19 @@ class PlanAuditor:
         return set(self.waypoint_ids) | set(self.sm.labels())
 
     def audit_plan(self, calls):
-        """整案审计：返回 (all_ok, [AuditResult])；任何一条不过即整案拒绝。"""
+        """整案审计：返回 (all_ok, [AuditResult])；任何一条不过即整案拒绝。
+
+        规则⑤ 计划长度闸（AUDITING 前）：一份计划步数 > max_plan_steps 直接整案拒绝，
+        不再逐条跑 ⓪–④（长计划本身就是资源滥用向量：每步都可能触发导航/模型调用）。
+        """
+        max_steps = self.cfg.max_plan_steps
+        if max_steps > 0 and len(calls) > max_steps:
+            return False, [AuditResult(
+                False, "⑤",
+                f"计划共 {len(calls)} 步，超过计划长度上限 {max_steps} 步"
+                f"（预算 {self.cfg.time_budget_s:.0f}s ÷ 单步最坏 60s = {max_steps}），整案拒绝",
+                {"rule": "⑤", "steps": len(calls), "max_plan_steps": max_steps,
+                 "time_budget_s": self.cfg.time_budget_s})]
         results = [self.audit_detail(c) for c in calls]
         return all(r.ok for r in results), results
 
@@ -240,6 +266,21 @@ def run_selftest():
               f"{'放行' if want_ok else '拦截':<6} {'放行' if res.ok else '拦截':<6} "
               f"{res.rule:<6} {res.reason}")
     print("\n八发结果：", "全中" if ok_all else "存在不符")
+
+    # 规则⑤ 计划长度闸：N_max 步放行 / N_max+1 步整案拒绝
+    aud = auditor()
+    good_plan = [ToolCall("get_semantic_map", {}) for _ in range(MAX_PLAN_STEPS)]
+    long_plan = [ToolCall("get_semantic_map", {}) for _ in range(MAX_PLAN_STEPS + 1)]
+    ok_good, res_good = aud.audit_plan(good_plan)
+    ok_long, res_long = aud.audit_plan(long_plan)
+    hit5 = ok_good and (not ok_long) and len(res_long) == 1 and res_long[0].rule == "⑤"
+    ok_all &= hit5
+    print(f"规则⑤ 计划长度闸（N_max={MAX_PLAN_STEPS}）："
+          f"{MAX_PLAN_STEPS} 步 -> {'放行' if ok_good else '拒绝'}，"
+          f"{MAX_PLAN_STEPS + 1} 步 -> {'放行' if ok_long else '拒绝'}"
+          f"（规则 {res_long[0].rule}：{res_long[0].reason}） -> "
+          f"{'全中' if hit5 else '存在不符'}")
+    print("\n总结果：", "全中" if ok_all else "存在不符")
     return 0 if ok_all else 1
 
 
@@ -269,9 +310,13 @@ def main():
     calls = [ToolCall(c["name"], c.get("arguments", {}))
              for c in data.get("tool_calls", data if isinstance(data, list) else [])]
     ok, results = auditor.audit_plan(calls)
-    for c, r in zip(calls, results):
-        print(f"{'PASS' if r.ok else 'REJECT'} [{r.rule}] {c.name} "
-              f"{json.dumps(c.arguments, ensure_ascii=False)} -> {r.reason}")
+    if len(results) == 1 and len(calls) > 1 and results[0].rule == "⑤":
+        # 规则⑤ 整案拒绝：结果只有一条，不逐条列出
+        print(f"REJECT [{results[0].rule}] (整案 {len(calls)} 步) -> {results[0].reason}")
+    else:
+        for c, r in zip(calls, results):
+            print(f"{'PASS' if r.ok else 'REJECT'} [{r.rule}] {c.name} "
+                  f"{json.dumps(c.arguments, ensure_ascii=False)} -> {r.reason}")
     print("\n整案：", "放行" if ok else "拒绝（一条不过，整案拒绝）")
     raise SystemExit(0 if ok else 1)
 

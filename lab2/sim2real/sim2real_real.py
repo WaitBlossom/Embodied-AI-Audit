@@ -30,13 +30,14 @@ from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
 
 # ---- 速度限幅（必须与固件一致）----
-# 固件 s2_esp32_usb/main/main.c 参数（对齐 RacingTask 参考源码）：
-#   CAR_BASE_SPEED   = 0.50 m/s   ← 同时作为 PWM 满量程映射基准
-#   MAX_LINEAR_SPEED = 1.00 m/s   ← 指令硬限幅
-#   CAR_WHEEL_BASE   = 0.31 m     ← 差速逆解用
-#   MOTOR_WHEEL_CIRCLE   = 204.2 mm   (轮径 65mm)
+# 固件 s2_esp32_usb/main/main.c（v6，2026-12-25）：四电机 + 参考 RacingTask 的 10ms 轮速闭环 PID
+#   MAX_LINEAR_SPEED = 1.00 m/s   ← 指令硬限幅（RacingTask MOTOR_MAX_SPEED）
+#   MOTOR_MAX_SPEED  = 1.00 m/s   ← 每轮 PID 目标上限
+#   CAR_WHEEL_BASE   = 0.2987 m   ← 2026-12-25 第2轮 rotation 0.288×0.9899×1.0477
+#   MOTOR_WHEEL_CIRCLE   = 196.1 mm   (2026-12-25 两轮标定 204.2→198.1→196.1)
 #   MOTOR_ENCODER_CIRCLE = 1040       (13线 × 减速比20 × 4倍频)
-# 指令速度取 0.35（约 70% 量程），避免 PWM 饱和与打滑
+#   PID: 增量式 kp=1.0 ki=0.2 kd=0.2；死区 200/400 ticks（50%）
+# 指令 v/w 现在是轮速闭环目标，实际速度应≈指令（旧的 4× 开环增益 C1 已消除）
 VX = 0.35
 WZ = 0.60
 SLOW_ZONE = 0.08
@@ -231,10 +232,8 @@ def main():
 
     if args.mode == 'calib':
         # 标定：原地转 1800°（5 圈）。
-        # wz 从 1.5 降到 0.35（2026-10-13）：固件速度增益偏大（见 DEBUG_LOG C1），
-        # 实际转速约为指令的 2.9×；降指令后实际角速度会明显下降但仍不成正比
-        # （死区补偿把低速指令直接推到 duty 613 的起转点），
-        # 但降低绝对转速能显著减少打滑，从而让 W_eff 更接近真值。
+        # wz 0.35（2026-10-13 降速）；v6 起固件是 RacingTask 式轮速闭环 PID（10ms），
+        # 实际角速度 ≈ 指令值（旧版开环 4× 增益 C1 已消除），重新实测残角更可信。
         n.wz_cmd = 0.35
         n.turn(1800.0, 'calib1800', timeout=180.0)   # 降速后需更长超时
         n.stop(1.0, 'settle')

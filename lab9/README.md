@@ -69,9 +69,10 @@ cd ~/ProjectLab/lab9
 python3 check_upload.py
 
 # 2) 配置密钥（只写本地，不入仓库）
-cp set_env_vlm.example.sh set_env_vlm.sh
-chmod 600 set_env_vlm.sh
-# 编辑 set_env_vlm.sh：VLM_BASE_URL / VLM_API_KEY / VLM_MODEL
+#    2026-12-22 已配好：VLM 用 DeepSeek（与 lab7 同平台同 key）
+#    VLM_BASE_URL=https://api.deepseek.com  VLM_MODEL=deepseek-v4-flash  （已实测支持图片输入；
+#    deepseek-v4-pro 对图片返回 Unsupported Image，勿用；key 在本地 set_env_vlm.sh，chmod 600）
+#    若需重建：cp set_env_vlm.example.sh set_env_vlm.sh 后填 key
 source set_env_vlm.sh
 
 # 3) 90 次调用（(20+20+5)×2；计数器上限 100 次/组）

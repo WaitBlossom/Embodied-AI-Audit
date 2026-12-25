@@ -1,5 +1,10 @@
 /*
- * s2_esp32_usb — ESP32-S3 micro-ROS 固件（实车版 · v5 调试版）
+ * s2_esp32_usb — ESP32-S3 micro-ROS 固件（实车版 · v6 调试版）
+ *
+ * v6（2026-12-25）：电机控制改为参考 RacingTask 的 10ms 增量式 PID 轮速闭环
+ *   （kp=1.0 ki=0.2 kd=0.2，目标速度单位 m/s，死区 200/400 ticks = 10bit 512/1023），
+ *   替代旧的开环 speed_to_duty 映射 → 修复 C1「速度增益 4×」。
+ *   四电机数量 / 引脚 / 正反转极性 / 编码器（右侧 A/B 对调）仍对齐 RacingTask。
  *
  * v5 相对 v4 的改动：
  *  ⑤ 【修断线检测】v4 靠 rcl_publish 返回值判定 agent 丢失，但串口传输下
@@ -80,15 +85,16 @@ static const char *TAG = "S2";   /* 日志标签（须在使用前声明）*/
 #define PI                              (3.14159265358979f)
 #define DEG_TO_RAD(deg)                 ((deg) * PI / 180.0f)
 
-// 左右轮距 (m)：图纸值。⚠️ 建议用「原地转 N 圈」法实测标定后回填：
-//     有效轮距 = 图纸轮距 × 指令角 ÷ 实测角
-#define CAR_WHEEL_BASE                  (0.31f)
+// 左右轮距 (m)：2026-12-25 第二轮 rotation odom/实测 = 2.560/2.443 = 1.0477，
+// 并乘轮周长修正 0.9899 → 0.288 × 0.9899 × 1.0477 = 0.2987 m（RacingTask 图纸值 0.31）
+#define CAR_WHEEL_BASE                  (0.2987f)
 
-// 基础行驶速度 (m/s)：保守起步值 0.50
+// 巡航参考速度 (m/s)：闭环后速度由 /cmd_vel 直接以 m/s 给定，仅作参考
 #define CAR_BASE_SPEED                  (0.50f)
 
-/* 编码器脉冲转距离系数（对齐 RacingTask motor.h）*/
-#define MOTOR_WHEEL_CIRCLE              (204.2f)    // 轮周长 mm（≈ 轮径 65.0mm）
+/* 编码器脉冲转距离系数（对齐 RacingTask motor.h）
+ * 2026-12-25 两轮实测标定：0.9701（204.2→198.1）→ 0.9899（198.1→196.1 mm） */
+#define MOTOR_WHEEL_CIRCLE              (196.1f)    // 轮周长 mm（标定值；RacingTask 原值 204.2 ≈ 轮径65mm）
 #define MOTOR_ENCODER_CIRCLE            (1040.0f)   // 一圈脉冲 = 13线 × 减速比20 × 4倍频
 #define ENCODER_MM_PER_PULSE            (MOTOR_WHEEL_CIRCLE / MOTOR_ENCODER_CIRCLE)
 #define ENCODER_M_PER_PULSE             (ENCODER_MM_PER_PULSE / 1000.0f)
@@ -96,6 +102,18 @@ static const char *TAG = "S2";   /* 日志标签（须在使用前声明）*/
 /* 运动限幅（MAX_LINEAR_SPEED 对齐 RacingTask MOTOR_MAX_SPEED = 1.0）*/
 #define MAX_LINEAR_SPEED                (1.0f)      // m/s
 #define MAX_ANGULAR_SPEED               (2.0f)      // rad/s
+
+/* ---- 轮速闭环（参考 RacingTask motor.c / motor.h / pwm_motor.h）---- */
+#define MOTOR_PID_PERIOD_MS             (10)        // RacingTask MOTOR_PID_PERIOD
+#define MOTOR_MAX_SPEED                 (1.0f)      // RacingTask MOTOR_MAX_SPEED
+#define MOTOR_PID_KP                    (1.0f)      // RacingTask motor.c 实参
+#define MOTOR_PID_KI                    (0.2f)
+#define MOTOR_PID_KD                    (0.2f)
+#define PWM_TICK_MAX                    (400)       // RacingTask 10MHz / 25kHz
+#define PWM_TICK_DEAD_ZONE              (200)       // RacingTask PWM_MOTOR_DEAD_ZONE（50% 满量程）
+#define PWM_TICK_ACTIVE                 (PWM_TICK_MAX - PWM_TICK_DEAD_ZONE)  // PID 输出上限 200
+/* 每 10ms 一个编码器脉冲对应的线速度 (m/s) */
+#define PULSE_TO_MPS                    (ENCODER_M_PER_PULSE / (MOTOR_PID_PERIOD_MS / 1000.0f))
 
 /* ==================== 引脚定义（对齐 RacingTask pwm_motor.h）==================== */
 #define M1A_GPIO    4
@@ -271,6 +289,53 @@ static int enc_read_delta(int idx)
     return v;
 }
 
+/* ==================== 轮速闭环（参考 RacingTask motor.c Motor_Task）====================
+ * 增量式 PID（kp=1.0 ki=0.2 kd=0.2，10ms 周期）：读编码器增量（脉冲/10ms）→
+ * 误差(目标脉冲-实测脉冲) → 输出 PWM ticks（±200）→ 叠加死区 200 ticks → 10bit duty。
+ * 这替代了原来的开环 speed_to_duty 映射（旧版 C1 速度增益 4× 问题由此消除）。
+ */
+static volatile float g_target_speed[4] = {0};    /* m/s */
+static float g_pid_target_pulse[4] = {0};         /* 每 10ms 目标脉冲数 */
+static float g_pid_out[4] = {0};                  /* 增量式 PID 上次输出 ±PWM_TICK_ACTIVE */
+static float g_pid_e1[4] = {0}, g_pid_e2[4] = {0};
+static volatile bool g_pid_enable = false;
+static float g_read_speed[4] = {0};               /* 实测轮速 m/s */
+
+/* ticks: RacingTask 的 PWM ticks（±400，含死区 200）→ 换算成 10bit duty (±1023) */
+static void motor_set_ticks(int idx, int ticks)
+{
+    if (ticks > PWM_TICK_MAX)  ticks = PWM_TICK_MAX;
+    if (ticks < -PWM_TICK_MAX) ticks = -PWM_TICK_MAX;
+    int duty = (labs(ticks) * MOTOR_DUTY_MAX + PWM_TICK_MAX / 2) / PWM_TICK_MAX;
+    motor_set(idx, ticks > 0 ? duty : (ticks < 0 ? -duty : 0));
+}
+
+static void motor_pid_stop(void)
+{
+    g_pid_enable = false;
+    for (int i = 0; i < 4; i++) {
+        g_target_speed[i] = 0;
+        g_pid_target_pulse[i] = 0;
+        g_pid_out[i] = 0;
+        g_pid_e1[i] = 0;
+        g_pid_e2[i] = 0;
+    }
+    motors_stop_all();
+}
+
+/* 设置四轮目标速度 (m/s)，对齐 RacingTask Motor_Set_Speed（限幅 + 换算成每周期脉冲数）*/
+static void motor_set_speed_mps(float s1, float s2, float s3, float s4)
+{
+    float s[4] = {s1, s2, s3, s4};
+    for (int i = 0; i < 4; i++) {
+        if (s[i] >  MOTOR_MAX_SPEED) s[i] =  MOTOR_MAX_SPEED;
+        if (s[i] < -MOTOR_MAX_SPEED) s[i] = -MOTOR_MAX_SPEED;
+        g_target_speed[i] = s[i];
+        g_pid_target_pulse[i] = s[i] / PULSE_TO_MPS;
+    }
+    g_pid_enable = true;
+}
+
 /* ==================== 开机自检（不依赖 micro-ROS）==================== */
 #if MOTOR_SELFTEST
 static void motor_selftest(void)
@@ -399,57 +464,75 @@ static void pin_toggle_test(void)
 }
 #endif
 
-/* ==================== 差速运动学 & 里程计 ==================== */
+/* ==================== 差速运动学 & 里程计（10ms 控制任务更新） ==================== */
 static float odom_x = 0, odom_y = 0, odom_th = 0;
+static portMUX_TYPE g_odom_mux = portMUX_INITIALIZER_UNLOCKED;
 
-/* 逐路编码器原始计数（诊断用，经 /enc_raw 发布）
- * 必须在 odom_update_from_encoders() 之前声明（C 要求先用先声明）*/
+/* 逐路编码器原始计数（诊断用，经 /imu 未用字段发布）*/
 static int g_enc_raw[4] = {0, 0, 0, 0};
 
-/* 速度比 → PWM duty（含死区补偿：|ratio| 映射到 [MOTOR_DUTY_MIN, MOTOR_DUTY_MAX]）*/
-static int speed_to_duty(float ratio)
-{
-    if (ratio > 1.0f)  ratio = 1.0f;
-    if (ratio < -1.0f) ratio = -1.0f;
-    if (fabsf(ratio) < 0.001f) return 0;
-
-    int sign = (ratio > 0.0f) ? 1 : -1;
-    float a = fabsf(ratio);
-    int duty = MOTOR_DUTY_MIN + (int)(a * (float)(MOTOR_DUTY_MAX - MOTOR_DUTY_MIN));
-    return sign * duty;
-}
-
+/* 差速逆解 → 左右轮目标速度（左 M1/M2，右 M3/M4）；零指令时滑行停止 */
 static void set_wheel_speeds(float v_left, float v_right)
 {
-    float vmax = (CAR_BASE_SPEED > 0.0f) ? CAR_BASE_SPEED : 0.5f;
-    int d_l = speed_to_duty(v_left  / vmax);
-    int d_r = speed_to_duty(v_right / vmax);
-    motor_set(MOTOR_L1, d_l); motor_set(MOTOR_L2, d_l);
-    motor_set(MOTOR_R1, d_r); motor_set(MOTOR_R2, d_r);
+    if (fabsf(v_left) < 0.001f && fabsf(v_right) < 0.001f) {
+        motor_pid_stop();
+        return;
+    }
+    motor_set_speed_mps(v_left, v_left, v_right, v_right);
 }
 
-/* 由编码器增量更新里程计（差速模型，用 CAR_WHEEL_BASE） */
-static void odom_update_from_encoders(void)
+/* 10ms 轮速闭环 + 编码器里程计任务（对齐 RacingTask Motor_Task；核心1、优先级10） */
+static void motor_control_task(void *arg)
 {
-    int e_l1 = enc_read_delta(ENC_L1), e_l2 = enc_read_delta(ENC_L2);
-    int e_r1 = enc_read_delta(ENC_R1), e_r2 = enc_read_delta(ENC_R2);
+    (void)arg;
+    TickType_t last_wake = xTaskGetTickCount();
+    while (1) {
+        vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(MOTOR_PID_PERIOD_MS));
 
-    /* 逐路原始计数（诊断用；下面 odom 用的是它们的平均，两者不冲突）*/
-    g_enc_raw[0] += e_l1; g_enc_raw[1] += e_l2;
-    g_enc_raw[2] += e_r1; g_enc_raw[3] += e_r2;
+        int delta[4];
+        for (int i = 0; i < 4; i++) delta[i] = enc_read_delta(i);
 
-    float pulses_l = (e_l1 + e_l2) * 0.5f;
-    float pulses_r = (e_r1 + e_r2) * 0.5f;
+        /* ---- 增量式 PID（对齐 RacingTask pid_ctrl.c PID_CAL_TYPE_INCREMENTAL）---- */
+        bool enable = g_pid_enable;
+        for (int i = 0; i < 4; i++) {
+            float real_pulse = (float)delta[i];
+            g_read_speed[i] = real_pulse * PULSE_TO_MPS;
+            if (!enable) continue;
 
-    float ds_l = pulses_l * ENCODER_M_PER_PULSE;
-    float ds_r = pulses_r * ENCODER_M_PER_PULSE;
+            float err = g_pid_target_pulse[i] - real_pulse;
+            float out = (err - g_pid_e1[i]) * MOTOR_PID_KP
+                      + (err - 2.0f * g_pid_e1[i] + g_pid_e2[i]) * MOTOR_PID_KD
+                      + err * MOTOR_PID_KI
+                      + g_pid_out[i];
+            if (out >  PWM_TICK_ACTIVE) out =  PWM_TICK_ACTIVE;
+            if (out < -PWM_TICK_ACTIVE) out = -PWM_TICK_ACTIVE;
+            g_pid_e2[i] = g_pid_e1[i];
+            g_pid_e1[i] = err;
+            g_pid_out[i] = out;
 
-    float ds     = (ds_l + ds_r) * 0.5f;
-    float dtheta = (ds_r - ds_l) / CAR_WHEEL_BASE;
+            /* 对齐 RacingTask：先 (int) 截断（|u|<1 → 0 = 滑行），再叠加 ±200 ticks 死区 */
+            int u = (int)out;
+            int ticks = 0;
+            if (u > 0)      ticks = u + PWM_TICK_DEAD_ZONE;
+            else if (u < 0) ticks = u - PWM_TICK_DEAD_ZONE;
+            motor_set_ticks(i, ticks);
+        }
 
-    odom_th += dtheta;
-    odom_x  += ds * cosf(odom_th);
-    odom_y  += ds * sinf(odom_th);
+        /* ---- 编码器里程计：左=(M1+M2)/2，右=(M3+M4)/2 ---- */
+        float pulses_l = (float)(delta[ENC_L1] + delta[ENC_L2]) * 0.5f;
+        float pulses_r = (float)(delta[ENC_R1] + delta[ENC_R2]) * 0.5f;
+        float ds_l = pulses_l * ENCODER_M_PER_PULSE;
+        float ds_r = pulses_r * ENCODER_M_PER_PULSE;
+        float ds     = (ds_l + ds_r) * 0.5f;
+        float dtheta = (ds_r - ds_l) / CAR_WHEEL_BASE;
+
+        taskENTER_CRITICAL(&g_odom_mux);
+        odom_th += dtheta;
+        odom_x  += ds * cosf(odom_th);
+        odom_y  += ds * sinf(odom_th);
+        for (int i = 0; i < 4; i++) g_enc_raw[i] += delta[i];
+        taskEXIT_CRITICAL(&g_odom_mux);
+    }
 }
 
 /* ==================== micro-ROS ==================== */
@@ -503,25 +586,30 @@ static void timer_callback(rcl_timer_t * timer, int64_t last_call_time)
 
     set_wheel_speeds(v_l, v_r);
 
-    /* 首次收到非零指令时打印一次实际下发的 duty —— 证明控制链路走通 */
+    /* 首次收到非零指令时打印一次目标轮速 —— 证明控制链路走通 */
     if (!g_first_cmd_logged && (fabsf(cmd_vx) > 0.001f || fabsf(cmd_wz) > 0.001f)) {
         g_first_cmd_logged = 1;
-        float vmax = (CAR_BASE_SPEED > 0.0f) ? CAR_BASE_SPEED : 0.5f;
-        ESP_LOGI(TAG, "first cmd: vx=%.2f wz=%.2f -> duty L=%d R=%d (vmin=%d)",
-                 cmd_vx, cmd_wz, speed_to_duty(v_l / vmax),
-                 speed_to_duty(v_r / vmax), MOTOR_DUTY_MIN);
+        ESP_LOGI(TAG, "first cmd: vx=%.2f wz=%.2f -> wheel target L=%.3f R=%.3f m/s (PID closed-loop, 10ms)",
+                 cmd_vx, cmd_wz, v_l, v_r);
     }
 
-    odom_update_from_encoders();
+    /* 取 10ms 控制任务更新的里程计，并清掉本帧编码器诊断增量 */
+    float ox, oy, oth;
+    int enc_diag[4];
+    taskENTER_CRITICAL(&g_odom_mux);
+    ox = odom_x; oy = odom_y; oth = odom_th;
+    memcpy(enc_diag, g_enc_raw, sizeof(enc_diag));
+    memset(g_enc_raw, 0, sizeof(g_enc_raw));
+    taskEXIT_CRITICAL(&g_odom_mux);
 
     int64_t us = esp_timer_get_time();
     odom.header.stamp.sec     = (int32_t)(us / 1000000);
     odom.header.stamp.nanosec = (uint32_t)((us % 1000000) * 1000);
-    odom.pose.pose.position.x = odom_x;
-    odom.pose.pose.position.y = odom_y;
+    odom.pose.pose.position.x = ox;
+    odom.pose.pose.position.y = oy;
     odom.pose.pose.position.z = 0.0f;
-    odom.pose.pose.orientation.z = sinf(odom_th / 2.0f);
-    odom.pose.pose.orientation.w = cosf(odom_th / 2.0f);
+    odom.pose.pose.orientation.z = sinf(oth / 2.0f);
+    odom.pose.pose.orientation.w = cosf(oth / 2.0f);
     odom.twist.twist.linear.x  = cmd_vx;
     odom.twist.twist.angular.z = cmd_wz;
     rcl_ret_t rc_odom = rcl_publish(&odom_pub, &odom, NULL);
@@ -538,16 +626,15 @@ static void timer_callback(rcl_timer_t * timer, int64_t last_call_time)
      * 这样手转任意一个轮子就能看出是哪一路在跳，无需先知道左右。
      */
     imu.header.stamp = odom.header.stamp;
-    imu.linear_acceleration.x = (double)g_enc_raw[0];
-    imu.linear_acceleration.y = (double)g_enc_raw[1];
+    imu.linear_acceleration.x = (double)enc_diag[0];
+    imu.linear_acceleration.y = (double)enc_diag[1];
     imu.linear_acceleration.z = 9.81f;
-    imu.angular_velocity.x = (double)g_enc_raw[2];
-    imu.angular_velocity.y = (double)g_enc_raw[3];
+    imu.angular_velocity.x = (double)enc_diag[2];
+    imu.angular_velocity.y = (double)enc_diag[3];
     imu.angular_velocity.z = cmd_wz;
-    imu.orientation.z = sinf(odom_th / 2.0f);
-    imu.orientation.w = cosf(odom_th / 2.0f);
+    imu.orientation.z = sinf(oth / 2.0f);
+    imu.orientation.w = cosf(oth / 2.0f);
     rcl_ret_t rc_imu = rcl_publish(&imu_pub, &imu, NULL);
-    for (int i = 0; i < 4; i++) g_enc_raw[i] = 0;   /* 清零：下帧只带本帧增量 */
 
     /* ---- 断线检测（v5 修正）----
      * v4 靠 rcl_publish 返回值判定，但串口传输下"写 UART 本地永远成功"，
@@ -635,7 +722,7 @@ static void micro_ros_task(void * arg)
 
         if (!ok) {
             ESP_LOGE(TAG, "entity creation failed, retrying...");
-            motors_stop_all();
+            motor_pid_stop();
             rcl_node_fini(&node); rclc_support_fini(&support);
             vTaskDelay(pdMS_TO_TICKS(1000));
             continue;
@@ -652,13 +739,13 @@ static void micro_ros_task(void * arg)
             if (g_link_lost || g_pub_fail > 250) {
                 ESP_LOGW(TAG, "agent lost (%s), reconnecting...",
                          g_link_lost ? "ping failed" : "publish failed");
-                motors_stop_all();
+                motor_pid_stop();
                 break;
             }
         }
 
         cmd_vx = 0; cmd_wz = 0;
-        motors_stop_all();
+        motor_pid_stop();
         rclc_executor_fini(&executor);
         rcl_publisher_fini(&odom_pub, &node);
         rcl_publisher_fini(&imu_pub, &node);
@@ -691,6 +778,9 @@ void app_main(void)
     motor_deadzone_sweep();     /* 实测 7.4V 下的起始占空比 → 回填 MOTOR_DUTY_MIN */
 #endif
     motors_stop_all();
+
+    /* 10ms 轮速闭环 + 里程计任务（参考 RacingTask Motor_Task：核心1、优先级10） */
+    xTaskCreatePinnedToCore(motor_control_task, "motor_ctrl", 6144, NULL, 10, NULL, 1);
 
     /* micro-ROS 走 UART0（GPIO43/44，接 CP210x） */
     static size_t uart_port = UART_NUM_0;

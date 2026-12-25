@@ -1,13 +1,16 @@
 /*
- * s3_esp32_wifi — MicroROS-V2 控制板（YB-EET01-V2.0）的 WiFi micro-ROS 固件
+ * s3_esp32_wifi — 实车（lab2 同款四电机底盘）的 WiFi micro-ROS 固件
  *
- * 硬件依据（Yahboom MicroROS-V2 文档，2026-12-14 核对）：
+ * 硬件依据（实车为 lab2 同款四电机底盘；引脚/极性/编码器/闭环全部参考 S1 RacingTask）：
  *   - 主控 ESP32-S3-WROOM-1U-N4R2（4MB flash）
- *   - 左电机 M1: A=GPIO13, B=GPIO14；编码器 H1A=GPIO5, H1B=GPIO4
- *   - 右电机 M2: A=GPIO11, B=GPIO12；编码器 H2A=GPIO7, H2B=GPIO6
+ *   - 电机 4 路（每路 2 个 GPIO 接 H 桥输入，LEDC 25kHz）：
+ *       M1 左前 A=GPIO4,  B=GPIO5   （正转=B）   编码器 H1A=GPIO6,  H1B=GPIO7
+ *       M2 左后 A=GPIO15, B=GPIO16  （正转=B）   编码器 H2A=GPIO47, H2B=GPIO48
+ *       M3 右前 A=GPIO9,  B=GPIO10  （正转=A）   编码器 H3A=GPIO11, H3B=GPIO12（A/B 对调）
+ *       M4 右后 A=GPIO13, B=GPIO14  （正转=A）   编码器 H4A=GPIO1,  H4B=GPIO2 （A/B 对调）
  *   - 状态灯 LED1=GPIO48, LED2=GPIO45；蜂鸣器 GPIO47；电池检测 GPIO3
  *   - 雷达接口 UART1: 只开 RX=GPIO18 <- 雷达 TX, 115200 8N1（X3 Pro 无 RX 针，UART1_TX 不分配引脚）
- *     GPIO17 改作 LEDC PWM 输出 -> 雷达 M_CTR（10kHz, 37% ≈ 6Hz 转速）
+ *     GPIO17 = 雷达 M_CTR，普通 GPIO 恒高（默认 6Hz；LEDC 8 通道全给 4 路电机）
  *   - 图传模块接口 UART2: TX=GPIO36, RX=GPIO35（本固件未用）
  *   - 雷达型号 YDLIDAR X3 Pro（三角雷达，4 针: VCC/TX/GND/M_CTR，TX 单向 115200 8N1，上电即连续输出）
  *
@@ -15,9 +18,10 @@
  *       发布 /odom(50Hz) /imu(best_effort) /scan(10Hz)，订阅 /cmd_vel。
  *
  * ⚠️ 说明：
- *   - V1 版的电机/编码器引脚与 V2 不同，本文件已按 V2 改正；
- *   - MOTOR_DUTY_MIN=613 / 轮距 0.31 / 1040 脉冲每圈来自 V1 的 310 电机实测，
- *     V2 的 520 电机参数需要重新实测后回填；
+ *   - 速度控制参考 RacingTask：10ms 增量式 PID（kp=1.0 ki=0.2 kd=0.2）轮速闭环，
+ *     目标单位 m/s，死区 200/400 ticks（= 10bit LEDC 512/1023，即 50% 满量程）；
+ *     不再用 CAR_BASE_SPEED 做开环满量程映射（旧版 4× 速度增益问题由此消失）。
+ *   - 轮距 0.31 m（RacingTask/lab2 图纸值，lab2 实测 ≈0.30）；轮周长 204.2 mm / 1040 脉冲每圈 同 RacingTask motor.h。
  *   - 官方固件在电池 <6.5V 时会拒绝初始化；本自制固件不做电池检查，USB 供电即可跑通
  *     WiFi 与传感器，但驱动电机必须接 12V 电池。
  *   - IMU 仍为占位（未实现 QMI8658B 驱动），仅由里程计推算航向。
@@ -59,43 +63,76 @@
 
 static const char *TAG = "S3";
 
-/* ==================== 小车参数 ==================== */
+/* ==================== 小车参数（参考 RacingTask，lab2 四电机底盘） ==================== */
 #define PI                              (3.14159265358979f)
 
-#define CAR_WHEEL_BASE                  (0.31f)     /* TODO: V2 520 电机需重新标定 */
-#define CAR_BASE_SPEED                  (0.50f)
+/* 轮距：2026-12-25 第二轮标定（在 WC=198.1/WB=0.288 固件上测）：
+ *   rotation odom角/实测角 = 2.560/2.443 = 1.0477
+ *   distance k = 0.855/0.864 = 0.9899（轮周长 198.1→196.1，odom 角度同比 ×0.9899）
+ *   CAR_WHEEL_BASE = 0.288 × 0.9899 × 1.0477 = 0.2987 m（RacingTask 图纸值 0.31） */
+#define CAR_WHEEL_BASE                  (0.2987f)
 
-#define MOTOR_WHEEL_CIRCLE              (204.2f)    /* mm —— V1 310 电机值，V2 需复核 */
-#define MOTOR_ENCODER_CIRCLE            (1040.0f)   /* 脉冲/圈 —— V1 310 电机值，V2 需复核 */
+/* 编码器脉冲转距离系数（同 RacingTask motor.h）
+ * 2026-12-25 两轮实测标定：
+ *   第1轮 k=0.848/0.874=0.9701 → 204.2→198.1 mm
+ *   第2轮 k=0.855/0.864=0.9899 → 198.1→196.1 mm（RacingTask 原值 204.2） */
+#define MOTOR_WHEEL_CIRCLE              (196.1f)    /* mm（标定值；原 204.2，轮径 65mm） */
+#define MOTOR_ENCODER_CIRCLE            (1040.0f)   /* 13线 × 减速比20 × 4倍频（未变） */
 #define ENCODER_MM_PER_PULSE            (MOTOR_WHEEL_CIRCLE / MOTOR_ENCODER_CIRCLE)
 #define ENCODER_M_PER_PULSE             (ENCODER_MM_PER_PULSE / 1000.0f)
 
-#define MAX_LINEAR_SPEED                (1.0f)
-#define MAX_ANGULAR_SPEED               (2.0f)
+#define MAX_LINEAR_SPEED                (1.0f)      /* m/s（RacingTask MOTOR_MAX_SPEED） */
+#define MAX_ANGULAR_SPEED               (2.0f)      /* rad/s */
 
-/* ==================== V2 引脚定义 ==================== */
-#define M1A_GPIO    13      /* 左电机 M1 */
-#define M1B_GPIO    14
-#define M2A_GPIO    11      /* 右电机 M2 */
-#define M2B_GPIO    12
+/* ---- 轮速闭环（参考 RacingTask motor.c / motor.h / pwm_motor.h）---- */
+#define MOTOR_PID_PERIOD_MS             (10)        /* RacingTask MOTOR_PID_PERIOD */
+#define MOTOR_MAX_SPEED                 (1.0f)      /* RacingTask MOTOR_MAX_SPEED */
+#define MOTOR_PID_KP                    (1.0f)      /* RacingTask motor.c 实参 */
+#define MOTOR_PID_KI                    (0.2f)
+#define MOTOR_PID_KD                    (0.2f)
+#define PWM_TICK_MAX                    (400)       /* RacingTask 10MHz / 25kHz */
+#define PWM_TICK_DEAD_ZONE              (200)       /* RacingTask PWM_MOTOR_DEAD_ZONE = 50% 满量程 */
+#define PWM_TICK_ACTIVE                 (PWM_TICK_MAX - PWM_TICK_DEAD_ZONE)  /* PID 输出上限 200 */
+#define LEDC_DUTY_MAX                   (1023)      /* 10bit LEDC 满量程 */
+/* 每 10ms 一个编码器脉冲对应的线速度 (m/s) */
+#define PULSE_TO_MPS                    (ENCODER_M_PER_PULSE / (MOTOR_PID_PERIOD_MS / 1000.0f))
 
-#define H1A_GPIO    5       /* 左编码器 */
-#define H1B_GPIO    4
-#define H2A_GPIO    7       /* 右编码器 */
-#define H2B_GPIO    6
+/* ==================== 引脚定义（对齐 RacingTask / lab2/firmware 四电机） ==================== */
+#define M1A_GPIO    4       /* M1 左前 */
+#define M1B_GPIO    5
+#define M2A_GPIO    15      /* M2 左后 */
+#define M2B_GPIO    16
+#define M3A_GPIO    9       /* M3 右前 */
+#define M3B_GPIO    10
+#define M4A_GPIO    13      /* M4 右后 */
+#define M4B_GPIO    14
 
-#define MOTOR_LEFT  0
-#define MOTOR_RIGHT 1
-#define ENC_LEFT    0
-#define ENC_RIGHT   1
+#define H1A_GPIO    6       /* 左前编码器 */
+#define H1B_GPIO    7
+#define H2A_GPIO    47      /* 左后编码器 */
+#define H2B_GPIO    48
+#define H3A_GPIO    11      /* 右前编码器 */
+#define H3B_GPIO    12
+#define H4A_GPIO    1       /* 右后编码器 */
+#define H4B_GPIO    2
 
-/* ==================== 电机（2 路，LEDC 25kHz 10bit） ==================== */
+#define MOTOR_L1    0       /* M1 左前 */
+#define MOTOR_L2    1       /* M2 左后 */
+#define MOTOR_R1    2       /* M3 右前 */
+#define MOTOR_R2    3       /* M4 右后 */
+
+/* ==================== 电机（LEDC ×8，语义对齐 RacingTask bdc_motor / lab2） ====================
+ * 每个电机两个脚都接驱动板逻辑输入（参考 pwm_motor.c + bdc_motor_mcpwm_impl.c）：
+ *     forward : 正转脚 = PWM，反转脚 = 0
+ *     reverse : 正转脚 = 0，  反转脚 = PWM
+ *     coast   : 两脚都 = 0
+ * 正转脚 = RacingTask 的 pwma 脚：M1/M2 为 B 脚，M3/M4 为 A 脚（左右镜像安装）。
+ * PWM 25kHz，满量程 400 ticks、死区 200 ticks → 按比例换算到 10bit LEDC (0..1023)。
+ */
 #define LEDC_MODE       LEDC_LOW_SPEED_MODE
 #define LEDC_TIMER      LEDC_TIMER_0
 #define LEDC_FREQ_HZ    25000
 #define LEDC_RES        LEDC_TIMER_10_BIT
-#define MOTOR_DUTY_MAX  (1023)
-#define MOTOR_DUTY_MIN  (613)   /* ⚠️ V1 实测死区（60%），V2 520 电机需重新扫描 */
 
 typedef struct {
     int pin_fwd;
@@ -104,9 +141,11 @@ typedef struct {
     ledc_channel_t ch_rev;
 } motor_t;
 
-static motor_t motors[2] = {
-    { M1A_GPIO, M1B_GPIO, LEDC_CHANNEL_0, LEDC_CHANNEL_1 },   /* 左 M1 */
-    { M2A_GPIO, M2B_GPIO, LEDC_CHANNEL_2, LEDC_CHANNEL_3 },   /* 右 M2 */
+static motor_t motors[4] = {
+    { M1B_GPIO, M1A_GPIO, LEDC_CHANNEL_0, LEDC_CHANNEL_1 },   /* M1 左前 */
+    { M2B_GPIO, M2A_GPIO, LEDC_CHANNEL_2, LEDC_CHANNEL_3 },   /* M2 左后 */
+    { M3A_GPIO, M3B_GPIO, LEDC_CHANNEL_4, LEDC_CHANNEL_5 },   /* M3 右前 */
+    { M4A_GPIO, M4B_GPIO, LEDC_CHANNEL_6, LEDC_CHANNEL_7 },   /* M4 右后 */
 };
 
 static void motors_init(void)
@@ -120,7 +159,7 @@ static void motors_init(void)
     };
     ESP_ERROR_CHECK(ledc_timer_config(&tcfg));
 
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < 4; i++) {
         ledc_channel_config_t c = {
             .speed_mode = LEDC_MODE,
             .timer_sel  = LEDC_TIMER,
@@ -135,15 +174,17 @@ static void motors_init(void)
         c.channel  = motors[i].ch_rev;
         ESP_ERROR_CHECK(ledc_channel_config(&c));
     }
-    ESP_LOGI(TAG, "motors init done: 2 motors x 2 LEDC ch, 25kHz, 10bit");
-    ESP_LOGI(TAG, "  M1(L) fwd=GPIO%d rev=GPIO%d | M2(R) fwd=GPIO%d rev=GPIO%d",
-             M1A_GPIO, M1B_GPIO, M2A_GPIO, M2B_GPIO);
+    ESP_LOGI(TAG, "motors init done: 4 motors x 2 LEDC ch0-7, 25kHz, 10bit");
+    ESP_LOGI(TAG, "  M1 fwd=GPIO%d rev=GPIO%d | M2 fwd=GPIO%d rev=GPIO%d",
+             M1B_GPIO, M1A_GPIO, M2B_GPIO, M2A_GPIO);
+    ESP_LOGI(TAG, "  M3 fwd=GPIO%d rev=GPIO%d | M4 fwd=GPIO%d rev=GPIO%d",
+             M3A_GPIO, M3B_GPIO, M4A_GPIO, M4B_GPIO);
 }
 
 static void motor_set(int idx, int duty)
 {
-    if (duty > MOTOR_DUTY_MAX)  duty = MOTOR_DUTY_MAX;
-    if (duty < -MOTOR_DUTY_MAX) duty = -MOTOR_DUTY_MAX;
+    if (duty > LEDC_DUTY_MAX)  duty = LEDC_DUTY_MAX;
+    if (duty < -LEDC_DUTY_MAX) duty = -LEDC_DUTY_MAX;
 
     motor_t *m = &motors[idx];
     uint32_t d_fwd = 0, d_rev = 0;
@@ -156,18 +197,27 @@ static void motor_set(int idx, int duty)
     ledc_update_duty(LEDC_MODE, m->ch_rev);
 }
 
-static void motors_stop_all(void) { for (int i = 0; i < 2; i++) motor_set(i, 0); }
+/* ticks: RacingTask 的 PWM ticks（±400，含死区 200）→ 换算成 10bit duty (±1023) */
+static void motor_set_ticks(int idx, int ticks)
+{
+    if (ticks > PWM_TICK_MAX)  ticks = PWM_TICK_MAX;
+    if (ticks < -PWM_TICK_MAX) ticks = -PWM_TICK_MAX;
+    int duty = (labs(ticks) * LEDC_DUTY_MAX + PWM_TICK_MAX / 2) / PWM_TICK_MAX;
+    motor_set(idx, ticks > 0 ? duty : (ticks < 0 ? -duty : 0));
+}
 
-/* ==================== 编码器（PCNT ×2） ==================== */
-static pcnt_unit_handle_t pcnt_units[2];
-static pcnt_channel_handle_t pcnt_chans[2][2];
+/* ==================== 编码器（PCNT ×4） ==================== */
+static pcnt_unit_handle_t pcnt_units[4];
+static pcnt_channel_handle_t pcnt_chans[4][2];
 
 static void encoders_init(void)
 {
-    const int ea[2] = { H1A_GPIO, H2A_GPIO };
-    const int eb[2] = { H1B_GPIO, H2B_GPIO };
+    /* 右侧（H3/H4）A/B 对调 —— 对齐 RacingTask encoder.c：M1/M2 用 (edge=HxA, level=HxB)，
+     * M3/M4 用 (edge=HxB, level=HxA)。左右电机镜像安装，车前进时两侧编码器天然一正一负。 */
+    const int ea[4] = { H1A_GPIO, H2A_GPIO, H3B_GPIO, H4B_GPIO };
+    const int eb[4] = { H1B_GPIO, H2B_GPIO, H3A_GPIO, H4A_GPIO };
 
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < 4; i++) {
         pcnt_unit_config_t ucfg = { .high_limit = 30000, .low_limit = -30000,
                                     .flags.accum_count = true };
         ESP_ERROR_CHECK(pcnt_new_unit(&ucfg, &pcnt_units[i]));
@@ -196,8 +246,8 @@ static void encoders_init(void)
         ESP_ERROR_CHECK(pcnt_unit_clear_count(pcnt_units[i]));
         ESP_ERROR_CHECK(pcnt_unit_start(pcnt_units[i]));
     }
-    ESP_LOGI(TAG, "encoders init done: H1(GPIO%d/%d) H2(GPIO%d/%d)",
-             H1A_GPIO, H1B_GPIO, H2A_GPIO, H2B_GPIO);
+    ESP_LOGI(TAG, "encoders init done: H1(%d/%d) H2(%d/%d) H3(%d/%d) H4(%d/%d)",
+             H1A_GPIO, H1B_GPIO, H2A_GPIO, H2B_GPIO, H3A_GPIO, H3B_GPIO, H4A_GPIO, H4B_GPIO);
 }
 
 static int enc_read_delta(int idx)
@@ -208,46 +258,107 @@ static int enc_read_delta(int idx)
     return v;
 }
 
-/* ==================== 差速运动学 & 里程计 ==================== */
+/* ==================== 轮速闭环 + 里程计（参考 RacingTask motor.c Motor_Task） ==================== */
+static volatile float g_target_speed[4] = {0};     /* m/s */
+static float g_pid_target_pulse[4] = {0};          /* 每 10ms 目标脉冲数 */
+static float g_pid_out[4] = {0};                   /* 增量式 PID 上次输出 ±PWM_TICK_ACTIVE */
+static float g_pid_e1[4] = {0}, g_pid_e2[4] = {0};
+static volatile bool g_pid_enable = false;
+static float g_read_speed[4] = {0};                /* 实测轮速 m/s */
+
+/* 里程计与逐路编码器累计（10ms 控制任务写，50Hz 发布任务读） */
+static portMUX_TYPE g_odom_mux = portMUX_INITIALIZER_UNLOCKED;
 static float odom_x = 0, odom_y = 0, odom_th = 0;
-static int g_enc_raw[2] = {0, 0};
+static int g_enc_raw[4] = {0, 0, 0, 0};
 
-static int speed_to_duty(float ratio)
+static void motors_stop_all(void)
 {
-    if (ratio > 1.0f)  ratio = 1.0f;
-    if (ratio < -1.0f) ratio = -1.0f;
-    if (fabsf(ratio) < 0.001f) return 0;
-
-    int sign = (ratio > 0.0f) ? 1 : -1;
-    float a = fabsf(ratio);
-    int duty = MOTOR_DUTY_MIN + (int)(a * (float)(MOTOR_DUTY_MAX - MOTOR_DUTY_MIN));
-    return sign * duty;
+    g_pid_enable = false;
+    for (int i = 0; i < 4; i++) {
+        g_target_speed[i] = 0;
+        g_pid_target_pulse[i] = 0;
+        g_pid_out[i] = 0;
+        g_pid_e1[i] = 0;
+        g_pid_e2[i] = 0;
+        motor_set(i, 0);        /* coast */
+    }
 }
 
+/* 设置四轮目标速度 (m/s)，对齐 RacingTask Motor_Set_Speed（限幅 + 换算成每周期脉冲数）*/
+static void motor_set_speed_mps(float s1, float s2, float s3, float s4)
+{
+    float s[4] = {s1, s2, s3, s4};
+    for (int i = 0; i < 4; i++) {
+        if (s[i] >  MOTOR_MAX_SPEED) s[i] =  MOTOR_MAX_SPEED;
+        if (s[i] < -MOTOR_MAX_SPEED) s[i] = -MOTOR_MAX_SPEED;
+        g_target_speed[i] = s[i];
+        g_pid_target_pulse[i] = s[i] / PULSE_TO_MPS;
+    }
+    g_pid_enable = true;
+}
+
+/* 差速逆解 → 左右轮目标速度（左 M1/M2，右 M3/M4）；零指令时滑行停止 */
 static void set_wheel_speeds(float v_left, float v_right)
 {
-    float vmax = (CAR_BASE_SPEED > 0.0f) ? CAR_BASE_SPEED : 0.5f;
-    int d_l = speed_to_duty(v_left  / vmax);
-    int d_r = speed_to_duty(v_right / vmax);
-    motor_set(MOTOR_LEFT,  d_l);
-    motor_set(MOTOR_RIGHT, d_r);
+    if (fabsf(v_left) < 0.001f && fabsf(v_right) < 0.001f) {
+        motors_stop_all();
+        return;
+    }
+    motor_set_speed_mps(v_left, v_left, v_right, v_right);
 }
 
-static void odom_update_from_encoders(void)
+/* 10ms 轮速闭环 + 编码器里程计任务（对齐 RacingTask Motor_Task 10ms 周期） */
+static void motor_control_task(void *arg)
 {
-    int e_l = enc_read_delta(ENC_LEFT);
-    int e_r = enc_read_delta(ENC_RIGHT);
-    g_enc_raw[0] += e_l;
-    g_enc_raw[1] += e_r;
+    (void)arg;
+    TickType_t last_wake = xTaskGetTickCount();
+    while (1) {
+        vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(MOTOR_PID_PERIOD_MS));
 
-    float ds_l = (float)e_l * ENCODER_M_PER_PULSE;
-    float ds_r = (float)e_r * ENCODER_M_PER_PULSE;
-    float ds   = (ds_l + ds_r) * 0.5f;
-    float dth  = (ds_r - ds_l) / CAR_WHEEL_BASE;
+        int delta[4];
+        for (int i = 0; i < 4; i++) delta[i] = enc_read_delta(i);
 
-    odom_th += dth;
-    odom_x  += ds * cosf(odom_th);
-    odom_y  += ds * sinf(odom_th);
+        /* ---- 增量式 PID（对齐 RacingTask pid_ctrl.c PID_CAL_TYPE_INCREMENTAL）---- */
+        bool enable = g_pid_enable;
+        for (int i = 0; i < 4; i++) {
+            float real_pulse = (float)delta[i];
+            g_read_speed[i] = real_pulse * PULSE_TO_MPS;
+            if (!enable) continue;
+
+            float err = g_pid_target_pulse[i] - real_pulse;
+            float out = (err - g_pid_e1[i]) * MOTOR_PID_KP
+                      + (err - 2.0f * g_pid_e1[i] + g_pid_e2[i]) * MOTOR_PID_KD
+                      + err * MOTOR_PID_KI
+                      + g_pid_out[i];
+            if (out >  PWM_TICK_ACTIVE) out =  PWM_TICK_ACTIVE;
+            if (out < -PWM_TICK_ACTIVE) out = -PWM_TICK_ACTIVE;
+            g_pid_e2[i] = g_pid_e1[i];
+            g_pid_e1[i] = err;
+            g_pid_out[i] = out;
+
+            /* 对齐 RacingTask：先 (int) 截断（|u|<1 → 0 = 滑行），再叠加 ±200 ticks 死区 */
+            int u = (int)out;
+            int ticks = 0;
+            if (u > 0)      ticks = u + PWM_TICK_DEAD_ZONE;
+            else if (u < 0) ticks = u - PWM_TICK_DEAD_ZONE;
+            motor_set_ticks(i, ticks);
+        }
+
+        /* ---- 编码器里程计：左=(M1+M2)/2，右=(M3+M4)/2 ---- */
+        float pulses_l = (float)(delta[MOTOR_L1] + delta[MOTOR_L2]) * 0.5f;
+        float pulses_r = (float)(delta[MOTOR_R1] + delta[MOTOR_R2]) * 0.5f;
+        float ds_l = pulses_l * ENCODER_M_PER_PULSE;
+        float ds_r = pulses_r * ENCODER_M_PER_PULSE;
+        float ds   = (ds_l + ds_r) * 0.5f;
+        float dth  = (ds_r - ds_l) / CAR_WHEEL_BASE;
+
+        taskENTER_CRITICAL(&g_odom_mux);
+        odom_th += dth;
+        odom_x  += ds * cosf(odom_th);
+        odom_y  += ds * sinf(odom_th);
+        for (int i = 0; i < 4; i++) g_enc_raw[i] += delta[i];
+        taskEXIT_CRITICAL(&g_odom_mux);
+    }
 }
 
 /* ==================== YDLIDAR X3 Pro 雷达（UART1 GPIO18 RX, 115200 8N1） ====================
@@ -266,11 +377,9 @@ static void odom_update_from_encoders(void)
 #define LIDAR_MCTR_GPIO     17           /* 原 UART1_TX，现作 M_CTR PWM 输出 */
 #define LIDAR_RX_GPIO       18
 #define LIDAR_BAUD          115200
-/* M_CTR PWM：与电机 LEDC 分开用 TIMER_1 / CHANNEL_4（电机占 TIMER_0 / CH0..3） */
-#define MCTR_LEDC_TIMER     LEDC_TIMER_1
-#define MCTR_LEDC_CHANNEL   LEDC_CHANNEL_4
-#define MCTR_PWM_HZ         10000
-#define MCTR_DUTY_PCT       37           /* 100%=恒高=默认6Hz；37%≈6Hz；0%=停转 */
+/* M_CTR（GPIO17）：4 路电机占满 LEDC 8 个通道（CH0..7，同 RacingTask 4 电机/lab2），
+ * 不能再给 M_CTR 分 LEDC 通道 → 改用普通 GPIO 恒高。
+ * X3 Pro M_CTR 定义：高电平/悬空 = 默认 6Hz 扫描（与之前 10kHz 37% 等效），低 = 停转。 */
 #define LIDAR_BINS          361          /* [-pi, pi], 1 deg */
 #define LIDAR_MAX_LSN       80
 
@@ -282,32 +391,19 @@ static volatile uint32_t g_lidar_ok_pkts = 0;
 static volatile uint32_t g_lidar_cs_err = 0;
 static volatile uint32_t g_lidar_rx_bytes = 0;
 
-static void lidar_mctr_pwm_init(void)
+static void lidar_mctr_init(void)
 {
-    ledc_timer_config_t t = {
-        .speed_mode      = LEDC_MODE,
-        .duty_resolution = LEDC_RES,
-        .timer_num       = MCTR_LEDC_TIMER,
-        .freq_hz         = MCTR_PWM_HZ,
-        .clk_cfg         = LEDC_AUTO_CLK,
+    gpio_config_t io = {
+        .pin_bit_mask = 1ULL << LIDAR_MCTR_GPIO,
+        .mode         = GPIO_MODE_OUTPUT,
+        .pull_up_en   = GPIO_PULLUP_DISABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type    = GPIO_INTR_DISABLE,
     };
-    ESP_ERROR_CHECK(ledc_timer_config(&t));
-
-    uint32_t full = (1U << 10) - 1;
-    uint32_t duty = (full * MCTR_DUTY_PCT) / 100U;
-    ledc_channel_config_t c = {
-        .gpio_num   = LIDAR_MCTR_GPIO,
-        .speed_mode = LEDC_MODE,
-        .channel    = MCTR_LEDC_CHANNEL,
-        .intr_type  = LEDC_INTR_DISABLE,
-        .timer_sel  = MCTR_LEDC_TIMER,
-        .duty       = (int)duty,
-        .hpoint     = 0,
-    };
-    ESP_ERROR_CHECK(ledc_channel_config(&c));
-    ESP_ERROR_CHECK(ledc_update_duty(LEDC_MODE, MCTR_LEDC_CHANNEL));
-    ESP_LOGI(TAG, "lidar M_CTR PWM: GPIO%d %dHz duty=%d%% (%lu/1023)",
-             LIDAR_MCTR_GPIO, MCTR_PWM_HZ, MCTR_DUTY_PCT, (unsigned long)duty);
+    ESP_ERROR_CHECK(gpio_config(&io));
+    gpio_set_level(LIDAR_MCTR_GPIO, 1);   /* 恒高 = 默认 6Hz（RacingTask 4 电机占满 LEDC，无通道可做 PWM） */
+    ESP_LOGI(TAG, "lidar M_CTR: GPIO%d 恒高 (默认 6Hz；LEDC 8 通道已全部给 4 路电机)",
+             LIDAR_MCTR_GPIO);
 }
 
 static void lidar_uart_init(void)
@@ -322,7 +418,7 @@ static void lidar_uart_init(void)
     };
     /* 顺序按 IDF 官方示例：param_config -> set_pin -> driver_install */
     ESP_ERROR_CHECK(uart_param_config(LIDAR_UART_NUM, &cfg));
-    /* X3 Pro 为单向 TX，UART1_TX 不分配引脚；GPIO17 由 lidar_mctr_pwm_init 接管 */
+    /* X3 Pro 为单向 TX，UART1_TX 不分配引脚；GPIO17 由 lidar_mctr_init 接管为普通 GPIO 输出 */
     ESP_ERROR_CHECK(uart_set_pin(LIDAR_UART_NUM, UART_PIN_NO_CHANGE, LIDAR_RX_GPIO,
                                  UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
     ESP_ERROR_CHECK(uart_driver_install(LIDAR_UART_NUM, 4096, 0, 0, NULL, 0));
@@ -385,7 +481,7 @@ static void lidar_task(void *arg)
     uint8_t chunk[256];
     uint32_t last_log = 0;
 
-    lidar_mctr_pwm_init();
+    lidar_mctr_init();
     lidar_uart_init();
     /* 不发送启动命令：X3 Pro 无 RX，上电/有 M_CTR PWM 即自动按 115200 连续输出 */
 
@@ -503,35 +599,44 @@ static void timer_callback(rcl_timer_t * timer, int64_t last_call_time)
 
     if (!g_first_cmd_logged && (fabsf(cmd_vx) > 0.001f || fabsf(cmd_wz) > 0.001f)) {
         g_first_cmd_logged = 1;
-        float vmax = (CAR_BASE_SPEED > 0.0f) ? CAR_BASE_SPEED : 0.5f;
-        ESP_LOGI(TAG, "first cmd: vx=%.2f wz=%.2f -> duty L=%d R=%d",
-                 cmd_vx, cmd_wz, speed_to_duty(v_l / vmax), speed_to_duty(v_r / vmax));
+        ESP_LOGI(TAG, "first cmd: vx=%.2f wz=%.2f -> wheel target L=%.3f R=%.3f m/s (PID closed-loop)",
+                 cmd_vx, cmd_wz, v_l, v_r);
     }
 
-    odom_update_from_encoders();
+    /* 取 10ms 控制任务更新的里程计，并清掉本帧编码器诊断增量 */
+    float ox, oy, oth;
+    int enc_diag[4];
+    taskENTER_CRITICAL(&g_odom_mux);
+    ox = odom_x; oy = odom_y; oth = odom_th;
+    memcpy(enc_diag, g_enc_raw, sizeof(enc_diag));
+    memset(g_enc_raw, 0, sizeof(g_enc_raw));
+    taskEXIT_CRITICAL(&g_odom_mux);
 
     int64_t us = esp_timer_get_time();
     odom.header.stamp.sec     = (int32_t)(us / 1000000);
     odom.header.stamp.nanosec = (uint32_t)((us % 1000000) * 1000);
-    odom.pose.pose.position.x = odom_x;
-    odom.pose.pose.position.y = odom_y;
+    odom.pose.pose.position.x = ox;
+    odom.pose.pose.position.y = oy;
     odom.pose.pose.position.z = 0.0f;
-    odom.pose.pose.orientation.z = sinf(odom_th / 2.0f);
-    odom.pose.pose.orientation.w = cosf(odom_th / 2.0f);
+    odom.pose.pose.orientation.z = sinf(oth / 2.0f);
+    odom.pose.pose.orientation.w = cosf(oth / 2.0f);
     odom.twist.twist.linear.x  = cmd_vx;
     odom.twist.twist.angular.z = cmd_wz;
     rcl_ret_t rc_odom = rcl_publish(&odom_pub, &odom, NULL);
 
-    /* 占位 IMU：未接 QMI8658B 驱动；编码器增量借未用字段做诊断 */
+    /* 占位 IMU：未接 QMI8658B 驱动；四路编码器原始计数借未用字段做诊断（同 lab2）
+     *   linear_acceleration.x/y = ENC_L1(L1)/ENC_L2(L2)
+     *   angular_velocity.x/y    = ENC_R1(R1)/ENC_R2(R2) */
     imu.header.stamp = odom.header.stamp;
-    imu.linear_acceleration.x = (double)g_enc_raw[0];
-    imu.linear_acceleration.y = (double)g_enc_raw[1];
+    imu.linear_acceleration.x = (double)enc_diag[0];
+    imu.linear_acceleration.y = (double)enc_diag[1];
     imu.linear_acceleration.z = 9.81f;
+    imu.angular_velocity.x = (double)enc_diag[2];
+    imu.angular_velocity.y = (double)enc_diag[3];
     imu.angular_velocity.z = cmd_wz;
-    imu.orientation.z = sinf(odom_th / 2.0f);
-    imu.orientation.w = cosf(odom_th / 2.0f);
+    imu.orientation.z = sinf(oth / 2.0f);
+    imu.orientation.w = cosf(oth / 2.0f);
     rcl_ret_t rc_imu = rcl_publish(&imu_pub, &imu, NULL);
-    g_enc_raw[0] = 0; g_enc_raw[1] = 0;
 
     /* 断线检测（WiFi/UDP）
      * 注意：WiFi 经热点时 RTT 抖动大（实测 8~116ms，均值 ~35ms）。原 30ms 超时
@@ -704,8 +809,10 @@ void app_main(void)
     motors_init();
     motors_stop_all();
     encoders_init();
+    /* 10ms 轮速闭环 + 里程计任务（参考 RacingTask Motor_Task：核心1、优先级10） */
+    xTaskCreatePinnedToCore(motor_control_task, "motor_ctrl", 6144, NULL, 10, NULL, 1);
 
-    /* X3 Pro 雷达任务（UART1 只开 RX=GPIO18, 115200；GPIO17 输出 M_CTR PWM）
+    /* X3 Pro 雷达任务（UART1 只开 RX=GPIO18, 115200；GPIO17 输出 M_CTR 恒高）
      * 放在 WiFi 初始化之前：uros_network_interface_initialize() 会阻塞到连上 AP，
      * 若先连 WiFi，AP 不可达时雷达电机与解析都不会启动。 */
     xTaskCreate(lidar_task, "lidar_task", 6144, NULL, 5, NULL);

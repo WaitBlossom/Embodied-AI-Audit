@@ -25,12 +25,12 @@ from cv_bridge import CvBridge
 
 
 class Capture(Node):
-    def __init__(self, src, out, n):
+    def __init__(self, src, out, n, start=1):
         super().__init__("capture_scenarios")
         self.bridge = CvBridge()
         self.out, self.n = out, n
         self.last_frame = None
-        self.idx = 0
+        self.idx = start - 1
         os.makedirs(out, exist_ok=True)
         qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                          history=HistoryPolicy.KEEP_LAST)
@@ -70,12 +70,14 @@ def main():
     ap.add_argument("--src", choices=["compressed", "raw"], default="compressed")
     ap.add_argument("--out", default="scenarios")
     ap.add_argument("--n", type=int, default=20)
+    ap.add_argument("--start", type=int, default=1,
+                    help="起始编号（续拍用：--start 16 从 16.jpg 开始，不覆盖前 15 张）")
     ap.add_argument("--interval", type=float, default=0.0,
                     help=">0 自动每隔 N 秒拍一张；0=回车触发")
     a = ap.parse_args()
 
     rclpy.init()
-    node = Capture(a.src, a.out, a.n)
+    node = Capture(a.src, a.out, a.n, a.start)
 
     t = threading.Thread(target=rclpy.spin, args=(node,), daemon=True)
     t.start()
