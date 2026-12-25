@@ -9,7 +9,8 @@ cd "$(dirname "$0")"
 source /opt/ros/humble/setup.bash
 export ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-20}
 [ -f ../lab7/set_env.sh ] && source ../lab7/set_env.sh
-[ -f ./set_env_vlm.sh ] && source ./set_env_vlm.sh
+if [ -f ./set_env_vlm.sh ]; then source ./set_env_vlm.sh
+elif [ -f ../lab9/set_env_vlm.sh ]; then source ../lab9/set_env_vlm.sh; fi   # VLM=DeepSeek 口径
 PY=.venv/bin/python
 if [ ! -x "$PY" ] || ! $PY -c "import flask, flask_socketio, werkzeug" 2>/dev/null; then
   echo "[run_dashboard] .venv 不可用/缺依赖 → 运行 bash setup_venv.sh ..."

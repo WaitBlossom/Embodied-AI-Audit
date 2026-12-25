@@ -14,9 +14,9 @@
     python3 vlm_client.py --question "…" --config strict --source http://<教师栈IP>:8080/snapshot?topic=/image_raw   # T11 J2 实车通路
     python3 vlm_client.py --question "…" --no-call    # 干检查：跑通拍照/缩放/编码/YOLO，不发 API
 
-VLM 口径（G42 第9课，2026-12-17 组员交付包）：
-    模型 VLM_MODEL=qwen-vl-max；端点 VLM_BASE_URL 为 OpenAI 兼容地址（组员 set_env_vlm.sh 内，
-    模板为占位——真实地址/密钥须向组员要；未设置时本脚本兼容 LLM_*）。
+VLM 口径（G42，2026-12-25 组内确认）：
+    VLM 用 DeepSeek（与第7课 LLM 同平台/同 key）：VLM_BASE_URL=https://api.deepseek.com，
+    VLM_MODEL=deepseek-v4-flash（支持图片输入）；配置见 lab9/set_env_vlm.sh；未设置时兼容 LLM_*。
     strict 三句约束已替换为第9课冻结版原文（CONSTRAINTS）。
 本机三坑已内置：socks 代理剔除、Accept-Encoding: identity、密钥文件 ~/.llm_key_t7.txt。
 """
@@ -58,22 +58,17 @@ def sanitize_proxies():
             os.environ.pop(k)
 
 
-# 千问（Qwen-VL）默认端点：DashScope OpenAI 兼容模式；可用 VLM_BASE_URL/VLM_MODEL 覆盖
-QWEN_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-QWEN_MODEL = "qwen-vl-max"
-
-
 def resolve_env():
-    """密钥/端点/模型：VLM_API_KEY / VLM_BASE_URL / VLM_MODEL（source lab10_11/set_env_vlm.sh）。
-    VLM_API_KEY 缺省时读 ~/.llm_key_t7.txt；端点/模型缺省 = 千问 DashScope qwen-vl-max。
-    （不再回退 LLM_* 的 DeepSeek 配置——按组内口径 VLM 统一用千问。）"""
+    """密钥：优先 VLM_API_KEY/VLM_BASE_URL/VLM_MODEL，缺省读 ~/.llm_key_t7.txt（本机坑①）。
+    VLM 口径＝DeepSeek（与第7课 LLM 同平台，deepseek-v4-flash 支持图片输入）；
+    VLM_* 未设置时兼容 LLM_*。配置见 lab9/set_env_vlm.sh（lab10_11/set_env_vlm.sh 同源）。"""
     key = os.environ.get("VLM_API_KEY")
     if not key:
         kf = Path.home() / ".llm_key_t7.txt"
         if kf.exists():
             key = kf.read_text().strip()
-    base_url = os.environ.get("VLM_BASE_URL") or QWEN_BASE_URL
-    model = os.environ.get("VLM_MODEL") or QWEN_MODEL
+    base_url = os.environ.get("VLM_BASE_URL") or os.environ.get("LLM_BASE_URL", "https://api.deepseek.com")
+    model = os.environ.get("VLM_MODEL") or os.environ.get("LLM_MODEL", "deepseek-v4-flash")
     return key, base_url, model
 
 

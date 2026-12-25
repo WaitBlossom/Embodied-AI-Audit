@@ -31,3 +31,4 @@ s3_esp32_wifi/components/micro_ros_espidf_component/
 待交付数据.png
 带交付数据.png
 *.Zone.Identifier
+lab10_11/logs/*.out

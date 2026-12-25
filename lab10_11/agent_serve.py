@@ -12,7 +12,7 @@
   - 状态机：lab8/state_machine.py 的 StateMachine（Plan / ExecResult / PlanAuditor）
   - 执行器：本文件自带 Nav2 动作客户端（/navigate_to_pose + /map_server/map 预检）；
     say / stop / get_semantic_map / capture_and_describe 走本地实现
-  - VLM：lab10_11/vlm_client.py（千问 qwen-vl-max，DashScope OpenAI 兼容端点）；
+  - VLM：lab10_11/vlm_client.py（DeepSeek deepseek-v4-flash，OpenAI 兼容端点；同 lab9 口径）；
     默认图源 = 本机摄像头页 http://127.0.0.1:8080/snapshot（cam_mjpeg_server.py）
   - 事件：/agent/plan_events 扁平格式（与 dashboard.html 卡片流对应）：
     plan{tool_calls,loop} / audit{call,ok,reason} / exec{call,ok,reason,...} /
@@ -26,7 +26,7 @@
 
 环境变量：
   LLM_API_KEY/LLM_BASE_URL/LLM_MODEL   第7课环境（source lab7/set_env.sh）
-  VLM_API_KEY/VLM_BASE_URL/VLM_MODEL   千问环境（source lab10_11/set_env_vlm.sh）
+  VLM_API_KEY/VLM_BASE_URL/VLM_MODEL   DeepSeek VLM 环境（source lab9/set_env_vlm.sh 或 lab10_11/set_env_vlm.sh）
   VLM_CMD="python3 /path/vlm_client.py --question {q}"（缺省用本目录 vlm_client.py）
   VLM_SOURCE=http://127.0.0.1:8080/snapshot（VLM 拍照图源）
   NAV_TIMEOUT=60  BATTERY_PERCENT=60  MAP_PATH / SEMANTIC_MAP_PATH / WAYPOINTS_PATH
@@ -208,7 +208,7 @@ def _parse_vlm_stdout(out):
 
 
 def capture_executor(call):
-    """capture_and_describe → VLM_CMD 子进程（第9课三件套口径，千问）。未配置＝如实 FAILED。"""
+    """capture_and_describe → VLM_CMD 子进程（第9课三件套口径，DeepSeek）。未配置＝如实 FAILED。"""
     if call.get("name") != "capture_and_describe":
         return {"ok": False, "reason": f"未知调用 {call.get('name')}"}
     q = call.get("arguments", {}).get("question", "")

@@ -660,3 +660,4 @@
 {"type": "online", "panel": "scan", "client_ts": 1797515913101, "ts": 1797515913.1046078, "mono": true}
 {"type": "offline", "panel": "map", "client_ts": 1797515915108, "ts": 1797515915.1101322, "mono": true}
 {"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /detections /agent/plan_events", "ts": 1798179435.928953, "mono": true}
+{"type": "bridge", "note": "起 /amcl_pose|/odom /map /scan /image_raw /detections /agent/plan_events", "ts": 1798180102.791485, "mono": true}

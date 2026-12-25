@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
-# lab10_11 VLM 环境变量模板：千问 Qwen-VL（DashScope OpenAI 兼容端点）
+# lab10_11 VLM 环境变量模板：DeepSeek（与第7课 LLM 同平台/同 key）
 #
 # 用法：
 #   cp set_env_vlm.example.sh set_env_vlm.sh
 #   chmod 600 set_env_vlm.sh
-#   # 编辑 set_env_vlm.sh 填入真实 DASHSCOPE_API_KEY；不要提交该文件（.gitignore 已排除）
+#   # 编辑 set_env_vlm.sh 填入真实 DeepSeek key（或直接 source ../lab9/set_env_vlm.sh）
 #   source set_env_vlm.sh
 #   [ -n "$VLM_API_KEY" ] && echo 已设置
 #
-# vlm_client.py 默认即千问：VLM_MODEL=qwen-vl-max
-# VLM_BASE_URL=dashscope compatible-mode；仅验证存在，不打印值。
+# VLM 口径：VLM_MODEL=deepseek-v4-flash（已验证支持图片输入；v4-pro 不支持图片，不要用）；
+# 端点 https://api.deepseek.com（OpenAI 兼容）；未设置 VLM_* 时 vlm_client 兼容 LLM_*。
+# 仅验证存在，不打印值；本文件不入库（.gitignore 已排除 set_env_vlm.sh）。
 
-export VLM_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
+export VLM_BASE_URL="https://api.deepseek.com"
 export VLM_API_KEY="sk-REPLACE_ME"
-export VLM_MODEL="qwen-vl-max"
+export VLM_MODEL="deepseek-v4-flash"
