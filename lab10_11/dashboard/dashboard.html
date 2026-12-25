@@ -271,15 +271,15 @@ footer b{font-weight:500}
 </div>
 <footer>
   <span id="monoChk">✓ 单调校验：等待事件</span>
-  <span>看板 v8（12-24 实车检测）· 冻结阈值溯源：位姿 10Hz→1000ms · 地图低频→2000ms · 雷达 10Hz→1000ms · 图像 ~10Hz→2000ms · 检测 5FPS→2000ms</span>
+  <span>看板 v8（12-24 实车检测）· 冻结阈值溯源：位姿 10Hz→1000ms · 地图低频(5s)→10000ms · 雷达 10Hz→1000ms · 图像 ~10Hz→2000ms · 检测 5FPS→2000ms</span>
   <span>证据链文件：<b>/chain.jsonl</b>（桥侧落盘，看板只读）</span>
 </footer>
 <script src="socket.io.min.js"></script>
 <script>
 "use strict";
 const SIM_MODE = false;          // 孪生联调时改 true（显示黄色 SIM 带）
-const GROUP = "G14";
-const STALE = {pose:1000, map:2000, scan:1000, image:2000, detections:2000};
+const GROUP = "G42";
+const STALE = {pose:1000, map:10000, scan:1000, image:2000, detections:2000};   // 地图：slam_toolbox 低频(5s)重发，2000 会把它判成断流反复 offline
 document.getElementById("grpChip").textContent = GROUP;
 if (SIM_MODE) document.getElementById("simChip").hidden = false;
 
@@ -409,7 +409,7 @@ function computeStale(){
   return {
     stale: {
       pose: lastMs.pose > 0 && age("pose") > 1000,
-      map: streamCount.map >= 2 && now - lastMs.map > 2000,
+      map: streamCount.map >= 2 && now - lastMs.map > 10000,
       scan: lastMs.scan > 0 && age("scan") > 1000,
       image: lastMs.image > 0 && age("image") > 2000,
       detections: lastMs.detections > 0 && age("detections") > 2000,
@@ -436,7 +436,7 @@ function compute(){
   return {
     stale: {
       pose: lastMs.pose > 0 && age("pose") > 1000,
-      map: streamCount.map >= 2 && now - lastMs.map > 2000,
+      map: streamCount.map >= 2 && now - lastMs.map > 10000,
       scan: lastMs.scan > 0 && age("scan") > 1000,
       image: lastMs.image > 0 && age("image") > 2000,
       detections: lastMs.detections > 0 && age("detections") > 2000,
