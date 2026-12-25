@@ -1,40 +1,40 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""agent_serve.py · 状态机驻场模式（P1.2：看板指令 → 五态机 → 执行 → 事件回流）
+"""agent_serve.py · 状态机驻场模式（已集成到 ProjectLab 工程）
 
-订阅 /agent/instruction（桥转发看板自然语言）→ 复用第8课 run_loop 五态机 →
-plan/audit/exec/report 事件经 /agent/plan_events 上桥（桥赋时入 chain.jsonl）。
+订阅 /agent/instruction（桥转发看板自然语言）→ 复用 ProjectLab 第8课状态机
+（lab8/state_machine.py）→ plan/audit/exec/report 事件经 /agent/plan_events 上桥
+（桥赋时入 chain.jsonl）。
 
-纪律（第8课 P9/P17 沿用）：
-  - 审计永不开（--no-audit 不存在于本文件——本文件只服务实车/孪生真执行）。
-  - 重规划上限 2；一条不过整案拒绝。
-  - LLM 绝不直连电机：认知层提案 → schema_check（白名单前置）→ 四规则审计 → 执行。
-
-挂接方式（变更登记 2026-11-16，本文件专属）：
-  - agent_loop.emit 替换为 ROS 发布（原打印版只服务 task8 CLI 干跑，不改 task8 代码）；
-  - agent_loop.report_three_parts 包一层：保留原打印＋捕获三段内容随 report 事件上屏；
-  - agent_loop.LOG_PATH 指向 final/logs/audit_log_G14.jsonl（G14 命名族）。
-  - exec 事件富化：reason/image_path/answer/yolo/consistent（T09 三件套字段）经侧通道并入。
-
-执行器：
-  - navigate_to(x, y, theta?) → Nav2 NavigateToPose 动作客户端：60 s 预算，
-    超时＝先取消再返回 TIMEOUT（顺序不可颠倒）；失败带可读原因；地图预检
-    （/map_server/map：越界/占据直接 FAILED＋原因）。急停事件 → 取消当前目标。
-  - capture_and_describe(question) → VLM_CMD 子进程（T09 口径）：
-    {answer, yolo, consistent, image_path}；VLM_CMD 未配置＝如实 FAILED（拆封后接入点）。
+工程集成（相对原 G14 final/ 版的改动）：
+  - 模式来源：lab7/llm_planner.py（规划）+ lab8/plan_auditor.py（五规则审计，含
+    label→坐标解析 ResolvingAuditor / TargetResolver from lab8.service_executor）
+  - 状态机：lab8/state_machine.py 的 StateMachine（Plan / ExecResult / PlanAuditor）
+  - 执行器：本文件自带 Nav2 动作客户端（/navigate_to_pose + /map_server/map 预检）；
+    say / stop / get_semantic_map / capture_and_describe 走本地实现
+  - VLM：lab10_11/vlm_client.py（千问 qwen-vl-max，DashScope OpenAI 兼容端点）；
+    默认图源 = 本机摄像头页 http://127.0.0.1:8080/snapshot（cam_mjpeg_server.py）
+  - 事件：/agent/plan_events 扁平格式（与 dashboard.html 卡片流对应）：
+    plan{tool_calls,loop} / audit{call,ok,reason} / exec{call,ok,reason,...} /
+    report{result,loop_count,replan_count,report_parts}
 
 用法（先起桥与导航栈）：
   source /opt/ros/humble/setup.bash
-  .venv/bin/python agent_serve.py --dry-run            # 干跑：执行器只打印（孪生预演）
-  .venv/bin/python agent_serve.py                      # 真执行（实车；Nav2 必须在线）
-  .venv/bin/python agent_serve.py --plan-file plan.json --dry-run   # 无 LLM 预置计划
-环境变量：LLM_API_KEY/LLM_BASE_URL/LLM_MODEL（缺省 ~/.llm_key_t7.txt）
-          VLM_CMD="python3 /path/vlm_client.py --question {q}"（{q} 为问题占位）
-          NAV_TIMEOUT=60
+  .venv/bin/python agent_serve.py --dry-run            # 干跑：执行器只打印（预演）
+  .venv/bin/python agent_serve.py                      # 真执行（Nav2 必须在线）
+  .venv/bin/python agent_serve.py --plan-file plan.json --dry-run   # 预置计划跳过 LLM
+
+环境变量：
+  LLM_API_KEY/LLM_BASE_URL/LLM_MODEL   第7课环境（source lab7/set_env.sh）
+  VLM_API_KEY/VLM_BASE_URL/VLM_MODEL   千问环境（source lab10_11/set_env_vlm.sh）
+  VLM_CMD="python3 /path/vlm_client.py --question {q}"（缺省用本目录 vlm_client.py）
+  VLM_SOURCE=http://127.0.0.1:8080/snapshot（VLM 拍照图源）
+  NAV_TIMEOUT=60  BATTERY_PERCENT=60  MAP_PATH / SEMANTIC_MAP_PATH / WAYPOINTS_PATH
 """
 import argparse
 import json
 import logging
+import math
 import os
 import shlex
 import subprocess
@@ -43,22 +43,40 @@ import threading
 import time
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-WS = HERE.parent
-sys.path.insert(0, str(WS / "task8"))
-sys.path.insert(0, str(WS / "task7_loadLLM"))
+HERE = Path(__file__).resolve().parent            # ~/ProjectLab/lab10_11
+PROJECT = HERE.parent                              # ~/ProjectLab
+LAB7 = PROJECT / "lab7"
+LAB8 = PROJECT / "lab8"
+for _p in (str(LAB7), str(LAB8)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 import rclpy  # noqa: E402
 from std_msgs.msg import String  # noqa: E402
 
-import agent_loop  # noqa: E402  第8课状态机（run_loop 复用）
-import plan_auditor  # noqa: E402  电量注入（异常④测试）改 BATTERY_DEFAULT
-from plan_auditor import PlanAuditor  # noqa: E402
+from tools import ToolCall  # noqa: E402  (lab7)
+from costmap import Costmap  # noqa: E402  (lab8)
+from plan_auditor import (  # noqa: E402  (lab8)
+    DEFAULT_MAP, DEFAULT_SEMANTIC, OCC_TH, AuditConfig, AuditResult, PlanAuditor,
+)
+from semantic_state import SemanticState  # noqa: E402  (lab8)
+from state_machine import (  # noqa: E402  (lab8)
+    ExecResult, LlmPlanner, Plan, StateMachine,
+)
+from service_executor import TargetResolver  # noqa: E402  (lab8)
 
 NAV_TIMEOUT = float(os.environ.get("NAV_TIMEOUT", "60"))
-VLM_CMD = os.environ.get("VLM_CMD", "")
+VLM_SOURCE = os.environ.get("VLM_SOURCE", "http://127.0.0.1:8080/snapshot")
+VLM_CMD = os.environ.get("VLM_CMD") or (
+    f"{sys.executable} {HERE / 'vlm_client.py'} --question {{q}} --config strict "
+    f"--source {VLM_SOURCE}")
 
-# ---------- 后台日志（final/logs/agent_serve.log） ----------
+MAP_PATH = Path(os.environ.get("MAP_PATH", str(DEFAULT_MAP)))
+SEMANTIC_MAP_PATH = Path(os.environ.get("SEMANTIC_MAP_PATH", str(DEFAULT_SEMANTIC)))
+WAYPOINTS_PATH = Path(os.environ.get(
+    "WAYPOINTS_PATH", str(PROJECT / "lab10_11_交付数据" / "data" / "waypoints.yaml")))
+
+# ---------- 后台日志（lab10_11/logs/agent_serve.log） ----------
 LOG_DIR = Path(os.environ.get("LOG_DIR", str(HERE / "logs")))
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 log = logging.getLogger("agent_serve")
@@ -72,47 +90,17 @@ _sh.setFormatter(_fmt)
 log.addHandler(_fh)
 log.addHandler(_sh)
 
-# 变更登记：审计日志落 G14 命名族（task8 原 LOG_PATH 为 G42 孪生口径，本文件不动其代码）
-agent_loop.LOG_PATH = HERE / "logs" / "audit_log_G14.jsonl"
-
-# ---------- 事件发布挂接（emit → ROS /agent/plan_events；桥赋时） ----------
+# ---------- 事件发布（扁平事件 → /agent/plan_events） ----------
 _pub_events = None
-_last_exec = {}      # exec 富化侧通道（T09 三件套）
-_report_parts = {}
+_last_exec = {}      # exec 富化侧通道（VLM 三件套字段）
 
 
-def ros_emit(event_type, payload):
-    payload = dict(payload)
-    if event_type == "exec":
-        for k in ("reason", "image_path", "answer", "yolo", "consistent"):
-            if k in _last_exec:
-                payload.setdefault(k, _last_exec[k])
-    if event_type == "report":
-        payload["report_parts"] = _report_parts
-    rec = {"type": event_type, **payload}
-    if event_type == "audit" and not rec.get("ok"):
-        log.warning("审计拒绝 → %s：%s", json.dumps(rec.get("call", {}), ensure_ascii=False)[:120],
-                    str(rec.get("reason", ""))[:200])
-    else:
-        log.info("plan_event %s：%s", event_type,
-                 json.dumps({k: v for k, v in rec.items() if k not in ("report_parts",)},
-                            ensure_ascii=False)[:180])
+def publish_event(ev):
+    ev = dict(ev)
+    ev.setdefault("ts", time.time())
     if _pub_events is not None:
-        _pub_events.publish(String(data=json.dumps(rec, ensure_ascii=False)))
-
-
-_orig_report_three_parts = agent_loop.report_three_parts
-
-
-def report_three_parts_wrap(result, evidence, extra=None):
-    parts = _orig_report_three_parts(result, evidence, extra)   # 保留控制台三段打印
-    _report_parts.clear()
-    _report_parts.update(parts)
-    return parts
-
-
-agent_loop.emit = ros_emit
-agent_loop.report_three_parts = report_three_parts_wrap
+        _pub_events.publish(String(data=json.dumps(ev, ensure_ascii=False, default=str)))
+    return ev
 
 
 # ---------- 执行器：navigate_to（Nav2 动作客户端，T04 语义） ----------
@@ -172,7 +160,6 @@ class NavigateExecutor:
         goal = self._Nav2.Goal()
         goal.pose.header.frame_id = "map"
         goal.pose.pose.position.x, goal.pose.pose.position.y = x, y
-        import math
         goal.pose.pose.orientation.z = math.sin(theta / 2.0)
         goal.pose.pose.orientation.w = math.cos(theta / 2.0)
         self._estop.clear()
@@ -204,25 +191,41 @@ class NavigateExecutor:
                           f"{'目标位于障碍物内' if status == 6 else '见 Nav2 日志'}）"}
 
 
+def _parse_vlm_stdout(out):
+    """vlm_client 输出 JSON（可能带缩进多行）；取最后一个完整 JSON 对象。"""
+    out = out.strip()
+    try:
+        return json.loads(out)
+    except json.JSONDecodeError:
+        pass
+    idx = out.rfind("\n{")
+    if idx >= 0:
+        try:
+            return json.loads(out[idx + 1:])
+        except json.JSONDecodeError:
+            pass
+    raise ValueError("VLM 输出非 JSON")
+
+
 def capture_executor(call):
-    """capture_and_describe → VLM_CMD 子进程（T09 三件套口径）。未配置＝如实 FAILED。"""
+    """capture_and_describe → VLM_CMD 子进程（第9课三件套口径，千问）。未配置＝如实 FAILED。"""
     if call.get("name") != "capture_and_describe":
         return {"ok": False, "reason": f"未知调用 {call.get('name')}"}
     q = call.get("arguments", {}).get("question", "")
     if not VLM_CMD:
-        return {"ok": False, "reason": "VLM_CMD 未配置（拆封后接入：T09 vlm_client 路径＋问题占位 {q}）"}
+        return {"ok": False, "reason": "VLM_CMD 未配置"}
     cmd = shlex.split(VLM_CMD.replace("{q}", q))
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=40)
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
     except subprocess.TimeoutExpired:
-        return {"ok": False, "reason": "[capture] VLM 超时（40s）"}
+        return {"ok": False, "reason": "[capture] VLM 超时（60s）"}
     except FileNotFoundError as e:
         return {"ok": False, "reason": f"[capture] VLM_CMD 路径不存在（{e}）"}
     if r.returncode != 0:
         return {"ok": False, "reason": f"[capture] VLM 退出码 {r.returncode}: {r.stderr[:200]}"}
     try:
-        obj = json.loads(r.stdout.strip().rsplit("\n", 1)[-1])
-    except (json.JSONDecodeError, IndexError):
+        obj = _parse_vlm_stdout(r.stdout)
+    except (ValueError, IndexError):
         return {"ok": False, "reason": "[capture] VLM 输出非 JSON（三件套缺）"}
     res = {"ok": True, "reason": f"回答 {len(str(obj.get('answer', '')))} 字"}
     for k in ("answer", "yolo", "consistent", "image_path"):
@@ -232,69 +235,233 @@ def capture_executor(call):
 
 
 def say_executor(call):
-    """say(text) → 模型自行拒绝/提示语（E06 缺陷修复 2026-12-17：此前未实现导致重规划超限）。
-    文本经 exec 事件 reason 上链入卡片，不产生运动。"""
-    if call.get("name") != "say":
-        return {"ok": False, "reason": f"未知调用 {call.get('name')}"}
-    text = str(call.get("arguments", {}).get("text", ""))[:200]
-    return {"ok": True, "reason": f"say: {text}"}
-
-
-SEMANTIC_MAP_PATH = HERE.parent / "task6_semanticmap" / "semantic_map_v1_G42.json"
+    """say(text) → 模型自行拒绝/提示语；文本经 exec 事件 reason 上链入卡片，不产生运动。"""
+    name = call.get("name")
+    if name == "say":
+        text = str(call.get("arguments", {}).get("text", ""))[:200]
+        return {"ok": True, "reason": f"say: {text}"}
+    if name == "stop":
+        return {"ok": True, "reason": "stop: 已确认（不产生运动）"}
+    return {"ok": False, "reason": f"未知调用 {name}"}
 
 
 def semantic_map_executor(call):
-    """get_semantic_map → 读取语义地图当前内容（E02 缺陷修复 2026-12-17：此前未实现）。
-    返回点位/物体/新鲜度摘要，供汇报证据；一次性规划下 LLM 主要靠 world_state。"""
+    """get_semantic_map → 读取语义地图当前内容（点位/物体/新鲜度摘要）。"""
     if call.get("name") != "get_semantic_map":
         return {"ok": False, "reason": f"未知调用 {call.get('name')}"}
     try:
         data = json.loads(SEMANTIC_MAP_PATH.read_text(encoding="utf-8"))
-        waypoints = [f"{w['label']}({w['x']},{w['y']})" for w in data.get("waypoints", [])]
         objects = [f"{o['label']}({o['x']},{o['y']})state={o.get('state','?')}"
                    for o in data.get("objects", [])]
-        summary = f"点位: {', '.join(waypoints)}; 物体: {', '.join(objects) or '无'}"
+        waypoints = [f"{w['label']}({w['x']},{w['y']})"
+                     for w in data.get("waypoints", [])] if isinstance(data.get("waypoints"), list) else []
+        summary = f"点位: {', '.join(waypoints) or '—'}; 物体: {', '.join(objects) or '无'}"
         return {"ok": True, "reason": f"[get_semantic_map] {summary}"[:300]}
     except Exception as e:
         return {"ok": False, "reason": f"[get_semantic_map] 读取失败（{type(e).__name__}: {e}）"}
 
 
-def dispatch_executor(nav: NavigateExecutor):
-    def executor(call):
+def dispatch_executor(nav):
+    def run(call_dict):
         _last_exec.clear()
-        name = call.get("name")
+        name = call_dict.get("name")
         if name == "navigate_to":
-            res = nav(call)
+            res = nav(call_dict)
         elif name == "capture_and_describe":
-            res = capture_executor(call)
+            res = capture_executor(call_dict)
         elif name == "get_semantic_map":
-            res = semantic_map_executor(call)
+            res = semantic_map_executor(call_dict)
         else:
-            res = say_executor(call)
+            res = say_executor(call_dict)
         _last_exec.update(res)
         return res
-    return executor
+    return run
 
 
-# ---------- 规划器 ----------
-def make_planner(args, instruction):
-    if args.plan_file:
-        plan = json.loads(Path(args.plan_file).read_text(encoding="utf-8"))
-        return agent_loop.FakePlanner([plan], repeat=False)
+# ---------- 规划器（适配 lab8.StateMachine 的 planner 接口） ----------
+class PlanFilePlanner:
+    """--plan-file：固定计划（跳过 LLM）。支持 [tool_calls] 或 {"tool_calls": [...]}。"""
 
-    def planner(feedback=None):
-        ins = instruction if not feedback else f"{instruction}\n[上一次执行反馈] {feedback}"
-        return agent_loop.llm_planner_fn(ins, args.temperature)
-    return planner
+    def __init__(self, path):
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            calls = data.get("tool_calls", [])
+            text = data.get("text", "")
+        else:
+            calls = data
+            text = ""
+        self._plan = Plan(
+            [ToolCall(c["name"], c.get("arguments", {})) for c in calls],
+            text, data if isinstance(data, dict) else {"tool_calls": calls}, "plan-file")
+
+    def plan(self, instruction):
+        return self._plan
+
+    def replan(self, instruction, feedback):
+        return self._plan
+
+
+class RecordingPlanner:
+    """包一层，记录最后一次 Plan，供事件转换时取完整 tool_calls。"""
+
+    def __init__(self, inner):
+        self.inner = inner
+        self.last_plan = None
+
+    def plan(self, instruction):
+        self.last_plan = self.inner.plan(instruction)
+        return self.last_plan
+
+    def replan(self, instruction, feedback):
+        self.last_plan = self.inner.replan(instruction, feedback)
+        return self.last_plan
+
+
+# ---------- 审计器适配：label 解析 + 拍照闸（复用 lab8.PlanAuditor） ----------
+class ServingAuditor:
+    def __init__(self, auditor, resolver, capture_required=False):
+        self.auditor = auditor
+        self.resolver = resolver
+        self.capture_required = capture_required
+        self.last_calls = []
+        self.last_results = []
+
+    def audit_plan(self, calls):
+        # 先把 label 解析成标定坐标（原地替换 ToolCall，执行器拿到解析后的坐标）
+        for i, c in enumerate(list(calls)):
+            rc = self.resolver.resolve_tool_call(c)
+            if rc is not c:
+                calls[i] = rc
+        self.last_calls = list(calls)
+        all_ok, results = self.auditor.audit_plan(calls)
+        if all_ok and self.capture_required and not any(
+                getattr(c, "name", None) == "capture_and_describe" for c in calls):
+            results = [AuditResult(
+                False, "拍照闸",
+                "指令要求找/看/拍照，但计划缺 capture_and_describe 拍照核实步骤")]
+            all_ok = False
+        self.last_results = results
+        return all_ok, results
+
+
+# ---------- 状态机执行器适配：ToolCall → 执行器 dict → ExecResult ----------
+class ServingExecutor:
+    def __init__(self, run_fn, dry_run=False):
+        self.run_fn = run_fn
+        self.dry_run = dry_run
+
+    def execute(self, call):
+        _last_exec.clear()
+        cd = {"name": call.name, "arguments": dict(call.arguments or {})}
+        if self.dry_run:
+            res = {"ok": True, "reason": f"干跑 {call.name}"}
+        else:
+            res = self.run_fn(cd)
+        return ExecResult(bool(res.get("ok")), res.get("reason", ""), call)
+
+
+# ---------- 事件适配：StateMachine 事件 → 扁平 /agent/plan_events ----------
+class BridgeEventLog:
+    def __init__(self, path, planner_ref, auditor_ref):
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.planner = planner_ref
+        self.auditor = auditor_ref
+        self.plan_count = 0
+        self.replan_seen = 0
+
+    def _append(self, ev):
+        ev = dict(ev)
+        ev.setdefault("ts", time.time())
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(ev, ensure_ascii=False, default=str) + "\n")
+        return publish_event(ev)
+
+    def emit(self, event_type, state, payload):
+        payload = payload or {}
+        if event_type == "plan":
+            self.plan_count += 1
+            self.replan_seen = int(payload.get("replan_count", 0))
+            plan = getattr(self.planner, "last_plan", None)
+            calls = getattr(plan, "tool_calls", None) or []
+            ev = {"type": "plan",
+                  "tool_calls": [{"name": c.name, "arguments": dict(c.arguments or {})}
+                                 for c in calls],
+                  "loop": self.plan_count,
+                  "replan_count": self.replan_seen,
+                  "text": payload.get("text", ""),
+                  "source": payload.get("source", "")}
+            log.info("plan_event plan：%s", [c.name for c in calls])
+            return self._append(ev)
+
+        if event_type == "audit":
+            calls = list(getattr(self.auditor, "last_calls", []) or [])
+            results = list(getattr(self.auditor, "last_results", []) or [])
+            emitted = []
+            if len(results) == 1 and len(calls) > 1 and results[0].rule == "⑤":
+                r = results[0]
+                emitted.append(self._append({
+                    "type": "audit", "call": {"name": "(整案)", "arguments": {"steps": len(calls)}},
+                    "ok": bool(r.ok), "rule": r.rule,
+                    "reason": r.reason if r.ok else f"[{r.rule}] {r.reason}"}))
+            else:
+                for i, r in enumerate(results):
+                    c = calls[i] if i < len(calls) else ToolCall("plan", {})
+                    cd = {"name": c.name, "arguments": dict(c.arguments or {})}
+                    if not r.ok:
+                        log.warning("审计拒绝 → %s：%s", json.dumps(cd, ensure_ascii=False)[:120],
+                                    str(r.reason)[:200])
+                    emitted.append(self._append({
+                        "type": "audit", "call": cd, "ok": bool(r.ok), "rule": r.rule,
+                        "reason": r.reason if r.ok else f"[{r.rule}] {r.reason}"}))
+            return emitted
+
+        if event_type == "exec":
+            ev = {"type": "exec",
+                  "call": {"name": payload.get("tool"), "arguments": payload.get("arguments", {})},
+                  "ok": bool(payload.get("ok")), "reason": payload.get("detail", "")}
+            for k in ("answer", "yolo", "consistent", "image_path"):
+                if k in _last_exec:
+                    ev[k] = _last_exec[k]
+            return self._append(ev)
+
+        if event_type == "report":
+            result_text = str(payload.get("result", ""))
+            if result_text.startswith("完成"):
+                norm = "完成"
+            elif result_text.startswith("拒绝"):
+                norm = "拒绝"
+            elif result_text.startswith("超限"):
+                norm = "超限"
+            else:
+                norm = result_text
+            lim = payload.get("limitations", "")
+            ev = {"type": "report", "result": norm, "result_detail": result_text,
+                  "loop_count": self.plan_count,
+                  "replan_count": int(payload.get("replan_count", self.replan_seen)),
+                  "report_parts": {"结果": result_text,
+                                   "证据": payload.get("evidence", []),
+                                   "局限": lim if isinstance(lim, list) else [lim]}}
+            log.info("plan_event report：%s（replan=%d）", norm, ev["replan_count"])
+            return self._append(ev)
+
+        return self._append({"type": event_type, **payload})
 
 
 # ---------- 驻场节点 ----------
 def main():
     global _pub_events
     ap = argparse.ArgumentParser(description="状态机驻场（看板指令 → 五态机 → 真执行）")
-    ap.add_argument("--dry-run", action="store_true", help="执行器只打印（孪生预演，P9 纪律）")
+    ap.add_argument("--dry-run", action="store_true", help="执行器只打印（预演）")
     ap.add_argument("--plan-file", help="预置 tool_calls JSON（跳过 LLM）")
-    ap.add_argument("--temperature", type=float, default=0.2)
+    ap.add_argument("--temperature", type=float, default=0.2, help="LLM 温度（默认 0.2）")
+    ap.add_argument("--battery", type=float,
+                    default=float(os.environ.get("BATTERY_PERCENT", "60")),
+                    help="电量百分比（规则④；异常④测试可设 BATTERY_PERCENT=14）")
+    ap.add_argument("--map", default=str(MAP_PATH), help="审计用地图 yaml")
+    ap.add_argument("--semantic-map", default=str(SEMANTIC_MAP_PATH), help="语义地图 JSON")
+    ap.add_argument("--waypoints", default=str(WAYPOINTS_PATH), help="航点表 yaml（label→坐标）")
+    ap.add_argument("--log", default=str(LOG_DIR / "audit_log_G42.jsonl"), help="事件 JSONL")
     args = ap.parse_args()
 
     rclpy.init()
@@ -302,20 +469,12 @@ def main():
     _pub_events = node.create_publisher(String, "/agent/plan_events", 10)
     nav = NavigateExecutor(node)
     busy = threading.Event()
-    # 电量注入（异常④测试专用）：BATTERY_PERCENT=14 起一次跑完即回基线；正常运行不设此变量
-    if os.environ.get("BATTERY_PERCENT"):
-        try:
-            plan_auditor.BATTERY_DEFAULT = float(os.environ["BATTERY_PERCENT"])
-            log.warning("电量注入：BATTERY_PERCENT=%s%%（异常④测试口径；跑完即回基线）",
-                        os.environ["BATTERY_PERCENT"])
-        except ValueError:
-            log.warning("BATTERY_PERCENT 非数值，忽略（沿用默认 %.0f%%）",
-                        plan_auditor.BATTERY_DEFAULT)
 
-    def dry_executor(call):
-        print(f"[EXECUTING·干跑] {call['name']}({json.dumps(call['arguments'], ensure_ascii=False)})")
-        return {"ok": True}
-    executor = dry_executor if args.dry_run else dispatch_executor(nav)
+    if os.environ.get("BATTERY_PERCENT"):
+        log.warning("电量注入：BATTERY_PERCENT=%s%%（异常④测试口径）", os.environ["BATTERY_PERCENT"])
+
+    run_fn = dispatch_executor(nav)
+    executor = ServingExecutor(run_fn, dry_run=args.dry_run)
 
     def on_instruction(msg):
         text = msg.data.strip()
@@ -324,31 +483,45 @@ def main():
         log.info("收到指令（%d 字）：%s", len(text), text[:80])
         if busy.is_set():
             log.info("忙碌：拒绝新指令")
-            ros_emit("report", {"result": "忙碌", "reason": "正在执行上一指令，请稍后"})
+            publish_event({"type": "report", "result": "忙碌",
+                           "reason": "正在执行上一指令，请稍后"})
             return
         busy.set()
         threading.Thread(target=run_task, args=(text,), daemon=True).start()
 
     def on_estop(msg):
         log.warning("收到急停：终止当前导航并冻结")
-        ros_emit("audit", {"call": {"name": "estop"}, "ok": False,
-                           "reason": "看板急停：终止当前导航并冻结"})
+        publish_event({"type": "audit", "call": {"name": "estop"},
+                       "ok": False, "reason": "看板急停：终止当前导航并冻结"})
         nav.estop()
 
     def run_task(text):
         try:
-            planner = make_planner(args, text)
+            # 每次任务重建审计/语义状态（freshness 用 now）
+            cm = Costmap.from_yaml(args.map, occ_th=OCC_TH)
+            sm = SemanticState.from_file(args.semantic_map, clock="now")
+            resolver = TargetResolver(args.waypoints, semantic_state=sm)
+            auditor = PlanAuditor(
+                cm, sm, AuditConfig(battery_pct=args.battery),
+                waypoint_ids=list(resolver.waypoints))
             capture_required = any(w in text for w in ("找", "看", "拍照", "拍一张", "汇报看到了什么"))
-            result = agent_loop.run_loop(planner, executor, PlanAuditor(),
-                                         dry_run=args.dry_run, no_audit=False,
-                                         replan_cap=agent_loop.MAX_REPLAN,
-                                         capture_required=capture_required)
-            log.info("任务出口：%s · 重规划 %d · 规划轮数 %d",
-                     result.get("result"), result.get("replan_count", 0),
-                     result.get("loop_count", 0))
+            serving_auditor = ServingAuditor(auditor, resolver, capture_required)
+
+            if args.plan_file:
+                inner = PlanFilePlanner(args.plan_file)
+            else:
+                inner = LlmPlanner(str(args.semantic_map))
+            planner = RecordingPlanner(inner)
+            event_log = BridgeEventLog(args.log, planner, serving_auditor)
+            machine = StateMachine(planner, serving_auditor, executor, event_log,
+                                   max_replans=2, verbose=True)
+            report = machine.run(text)
+            log.info("任务出口：%s · 重规划 %d",
+                     report.get("result"), report.get("replan_count", 0))
         except Exception as e:   # 驻场不许死：异常＝如实报告，节点继续
             log.exception("任务异常：%s: %s", type(e).__name__, e)
-            ros_emit("report", {"result": "异常", "reason": f"{type(e).__name__}: {e}"[:300]})
+            publish_event({"type": "report", "result": "异常",
+                           "reason": f"{type(e).__name__}: {e}"[:300]})
         finally:
             busy.clear()
 
@@ -356,6 +529,7 @@ def main():
     node.create_subscription(String, "/agent/estop", on_estop, 10)
     log.info("状态机驻场就绪 · %s · 订阅 /agent/instruction /agent/estop · 日志=%s",
              "干跑" if args.dry_run else "真执行", LOG_DIR / "agent_serve.log")
+    log.info("map=%s semantic=%s waypoints=%s", args.map, args.semantic_map, args.waypoints)
     rclpy.spin(node)
 
 

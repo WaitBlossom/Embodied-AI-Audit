@@ -58,16 +58,22 @@ def sanitize_proxies():
             os.environ.pop(k)
 
 
+# 千问（Qwen-VL）默认端点：DashScope OpenAI 兼容模式；可用 VLM_BASE_URL/VLM_MODEL 覆盖
+QWEN_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+QWEN_MODEL = "qwen-vl-max"
+
+
 def resolve_env():
-    """密钥：优先 VLM_API_KEY/VLM_BASE_URL/VLM_MODEL，缺省读 ~/.llm_key_t7.txt（本机坑①）。"""
+    """密钥/端点/模型：VLM_API_KEY / VLM_BASE_URL / VLM_MODEL（source lab10_11/set_env_vlm.sh）。
+    VLM_API_KEY 缺省时读 ~/.llm_key_t7.txt；端点/模型缺省 = 千问 DashScope qwen-vl-max。
+    （不再回退 LLM_* 的 DeepSeek 配置——按组内口径 VLM 统一用千问。）"""
     key = os.environ.get("VLM_API_KEY")
     if not key:
         kf = Path.home() / ".llm_key_t7.txt"
         if kf.exists():
             key = kf.read_text().strip()
-    # VLM_* 优先；未设置时兼容 LLM_*（G42 第9课口径——2026-12-17 实测本组 DeepSeek key 支持视觉）
-    base_url = os.environ.get("VLM_BASE_URL") or os.environ.get("LLM_BASE_URL", "")
-    model = os.environ.get("VLM_MODEL") or os.environ.get("LLM_MODEL", "")
+    base_url = os.environ.get("VLM_BASE_URL") or QWEN_BASE_URL
+    model = os.environ.get("VLM_MODEL") or QWEN_MODEL
     return key, base_url, model
 
 

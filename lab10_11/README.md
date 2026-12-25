@@ -1,8 +1,38 @@
-# final/ · 期末审计网页与驻场状态机（G14 · 通道A）
+# lab10_11/ · 期末审计网页与驻场状态机（已集成到 ProjectLab · G42）
 
 本目录＝期末演示的「云控看板三件套＋chain.jsonl」落地件。已在本机孪生平台端到端验证（2026-11-16）：
 看板指令 → 桥 → /agent/instruction → 状态机五态 → plan/audit/exec/report → 桥赋时入链 → 看板卡片流。
-2026-12-24 起网页三件套（桥＋看板＋socket.io 客户端）整理在 `dashboard/` 子目录；证据链与日志仍在 final/ 顶层。
+2026-12-24 起网页三件套（桥＋看板＋socket.io 客户端）整理在 `dashboard/` 子目录；证据链与日志在 `lab10_11/` 顶层。
+
+## ProjectLab 集成说明（2026-12-25）
+
+原版取自另一仓库的 `stage3/final/`（依赖 `task8/agent_loop.py` 等，本仓库没有）。现已接入本仓库：
+
+| 原依赖 | 现接入本仓库 | 说明 |
+|---|---|---|
+| `task8/agent_loop.py`（run_loop 等） | `~/ProjectLab/lab8/state_machine.py` | `agent_serve.py` 改用 `StateMachine`（五态机），事件转成看板扁平格式 |
+| `task8/plan_auditor.py` | `~/ProjectLab/lab8/plan_auditor.py` | 五规则审计 + 规则⑤计划长度闸；label 解析用 `lab8/service_executor.py` 的 `TargetResolver` |
+| `task7_loadLLM/llm_planner.py` | `~/ProjectLab/lab7/llm_planner.py` | `StateMachine` 的 `LlmPlanner` 封装（`source lab7/set_env.sh` 配 LLM） |
+| `task6_semanticmap/semantic_map_v1_G42.json` | `~/ProjectLab/lab8/semantic_map_v1_G42.json` | 语义地图（可用 `SEMANTIC_MAP_PATH` 覆盖） |
+| `vlm_client.py`（DeepSeek 口径） | `lab10_11/vlm_client.py` | **千问 `qwen-vl-max`**（DashScope OpenAI 兼容）；默认图源 `VLM_SOURCE=http://127.0.0.1:8080/snapshot` |
+| 解释器 `final/.venv/bin/python` | `lab10_11/.venv/bin/python` | 由 `bash setup_venv.sh` 重建（复用系统 rclpy/cv2/openai + 装 flask/flask-socketio） |
+| 组号 G14 命名 | G42 | `logs/audit_log_G42.jsonl`（旧 G14 归档文件保留） |
+
+快速起（实车/孪生通用，ProjectLab 路径）：
+
+```bash
+cd ~/ProjectLab/lab10_11
+bash setup_venv.sh                 # 首次：重建 .venv（flask/flask-socketio/werkzeug）
+cp set_env_vlm.example.sh set_env_vlm.sh && chmod 600 set_env_vlm.sh   # 填 DashScope Key
+# 编辑 set_env_vlm.sh 的 VLM_API_KEY 后：
+bash run_dashboard.sh --dry-run    # 起 桥(:5000) + agent_serve（干跑）；真执行去掉 --dry-run
+# 浏览器打开 http://127.0.0.1:5000/
+```
+
+- VLM：`vlm_client.py` 默认千问端点/模型，密钥放在本地 `set_env_vlm.sh`（不入库）。照片来源默认本仓库
+  `cam_mjpeg_server.py` 的 `http://127.0.0.1:8080/snapshot`（可用 `VLM_SOURCE` 改）。
+- 预演/回归：`agent_serve.py --plan-file plan.json --dry-run`（不调 LLM、不动底盘）。
+- 其它历史文档（`文档/`、`task_plan.md` 等）仍保留原文 `final/` / `stage3/` 口径，按上表对照即可。
 
 ## 文件
 
@@ -30,18 +60,21 @@
 | `文档/gpt00环境补全.md`、`文档/gpt00审查意见.md` | gpt_00 清单的实测答复与审查 |
 | `文档/综III期末课_成果交付与收尾.pptx`、`文档/student-manual.pdf` | 课程资料 |
 
-## 快速起（孪生联调，本机实测通过）
+## 快速起（ProjectLab：桥 + 状态机）
 
 ```bash
-cd ~/workspace/zongshe_sum/stage3
-bash 实验手册/run_all.sh up                  # 平台+桥接+导航栈（/odom /scan /map）
-cd final && source /opt/ros/humble/setup.bash
+cd ~/ProjectLab/lab10_11
+bash setup_venv.sh
+source /opt/ros/humble/setup.bash
+source ../lab7/set_env.sh        # 第7课 LLM（可选：--plan-file 时不需要）
+source ./set_env_vlm.sh          # 千问 VLM（拍照/寻物时需要）
 .venv/bin/python dashboard/web_bridge.py &   # 看板桥 :5000
 .venv/bin/python agent_serve.py --dry-run &  # 状态机干跑（执行器只打印）
 # 浏览器开 http://127.0.0.1:5000/ → 输入框发「去门口看看」→ 看卡片流与证据链
 ```
 
-真执行（实车/孪生 Nav2）：去掉 `--dry-run`；VLM 拍照需配 `VLM_CMD`（见下）。
+真执行（实车/孪生 Nav2）：去掉 `--dry-run`（需要 Nav2 `/navigate_to_pose` 动作服务在线）；
+VLM 缺省即本目录 `vlm_client.py`（千问）+ `VLM_SOURCE` 图源；也可用 `VLM_CMD` 覆盖。
 
 ## 实车部署（两机拓扑）
 
@@ -76,8 +109,11 @@ cd final && source /opt/ros/humble/setup.bash
 | `POSE_TOPIC` | /amcl_pose | 自动回退 /odom（AMCL 在位则优先） |
 | `SCAN_TOPIC` / `IMAGE_TOPIC` | /scan / /image_raw | 雷达 / 相机 |
 | `DETECTIONS_TOPIC` | /detections | 检测（vision_msgs/Detection2DArray；需 ros-humble-vision-msgs） |
-| `VLM_CMD` | 空 | 拍照执行器：`"python3 /path/vlm_client.py --question {q}"`；空＝如实 FAILED（拆封后接入点） |
+| `VLM_CMD` | 本目录 `vlm_client.py`（千问）+ `--source $VLM_SOURCE` | 拍照执行器覆盖：`"python3 /path/vlm_client.py --question {q}"` |
+| `VLM_SOURCE` | `http://127.0.0.1:8080/snapshot` | VLM 图源（cam_mjpeg_server / T11 J2 实车通路） |
+| `VLM_BASE_URL`/`VLM_API_KEY`/`VLM_MODEL` | DashScope 兼容端点 / 本地 `set_env_vlm.sh` / `qwen-vl-max` | 千问三件（`set_env_vlm.sh`，不入库） |
 | `NAV_TIMEOUT` | 60 | navigate_to 超时预算（先取消再返回 TIMEOUT） |
+| `MAP_PATH`/`SEMANTIC_MAP_PATH`/`WAYPOINTS_PATH` | lab3 仿真图 / lab8 语义图 / 交付数据 waypoints.yaml | 审计与 label 解析的数据源 |
 | `LLM_API_KEY` 等 | ~/.llm_key_t7.txt | 第7课三坑口径（代理剔除 socks、Accept-Encoding: identity） |
 
 ## 实测坑（已登记，见 task_plan.md 变更登记）
