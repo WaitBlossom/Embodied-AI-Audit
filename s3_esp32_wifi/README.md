@@ -22,7 +22,7 @@
 | 编码器 H4 右后 | A=GPIO1，B=GPIO2（A/B 对调） |
 | 状态灯/蜂鸣器 | LED1=GPIO45/48 等（RGB 灯）；蜂鸣器 GPIO47；电池检测 GPIO3 |
 | 雷达 X3 Pro | UART1 只开 RX：GPIO18 ← 雷达 Tx，**115200** 8N1（UART1_TX 不占引脚，无启动命令） |
-| 雷达电机 M_CTR | GPIO17（原 UART1_TX）普通 GPIO **恒高** = 默认 6Hz（LEDC 8 通道全给四电机） |
+| 雷达电机 M_CTR | GPIO17（原 UART1_TX）**MCPWM** 10kHz PWM 调速（`LIDAR_MCTR_DUTY_PCT=12` ≈ 6.2Hz；LEDC 8 通道全给四电机）。2026-12-25 降速：默认恒高 ~9.9Hz 抖动大 → 12% 约 6.2Hz；`/scan` 改 20ms 轮询新帧（原 100ms 与雷达帧率拍频，std 0.053s→0.023s） |
 | 图传模块接口 | UART2：TX=GPIO36，RX=GPIO35（本固件未用） |
 | 调试/烧录串口 | UART0 GPIO43/44（Type-C，115200 日志） |
 

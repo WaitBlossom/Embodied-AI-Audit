@@ -10,7 +10,7 @@
  *       M4 右后 A=GPIO13, B=GPIO14  （正转=A）   编码器 H4A=GPIO1,  H4B=GPIO2 （A/B 对调）
  *   - 状态灯 LED1=GPIO48, LED2=GPIO45；蜂鸣器 GPIO47；电池检测 GPIO3
  *   - 雷达接口 UART1: 只开 RX=GPIO18 <- 雷达 TX, 115200 8N1（X3 Pro 无 RX 针，UART1_TX 不分配引脚）
- *     GPIO17 = 雷达 M_CTR，普通 GPIO 恒高（默认 6Hz；LEDC 8 通道全给 4 路电机）
+ *     GPIO17 = 雷达 M_CTR，MCPWM 10kHz PWM 调速（LIDAR_MCTR_DUTY_PCT，默认 20% 降转速）
  *   - 图传模块接口 UART2: TX=GPIO36, RX=GPIO35（本固件未用）
  *   - 雷达型号 YDLIDAR X3 Pro（三角雷达，4 针: VCC/TX/GND/M_CTR，TX 单向 115200 8N1，上电即连续输出）
  *
@@ -43,6 +43,7 @@
 #include "driver/ledc.h"
 #include "driver/pulse_cnt.h"
 #include "driver/gpio.h"
+#include "driver/mcpwm_prelude.h"
 
 #include "esp_wifi.h"
 #include "esp_event.h"
@@ -377,9 +378,12 @@ static void motor_control_task(void *arg)
 #define LIDAR_MCTR_GPIO     17           /* 原 UART1_TX，现作 M_CTR PWM 输出 */
 #define LIDAR_RX_GPIO       18
 #define LIDAR_BAUD          115200
-/* M_CTR（GPIO17）：4 路电机占满 LEDC 8 个通道（CH0..7，同 RacingTask 4 电机/lab2），
- * 不能再给 M_CTR 分 LEDC 通道 → 改用普通 GPIO 恒高。
- * X3 Pro M_CTR 定义：高电平/悬空 = 默认 6Hz 扫描（与之前 10kHz 37% 等效），低 = 停转。 */
+/* M_CTR（GPIO17）雷达转速控制：4 路电机占满 LEDC 8 个通道（CH0..7），
+ * 改用空闲的 MCPWM 外设输出 10kHz PWM 调雷达转速（占空比越大越快，低=停转）。
+ * 2026-12-25：用户反馈默认 6Hz 抖动太大 → 降占空比降转速（目标 ~3-4Hz）。
+ * 若速度不合适，直接改 LIDAR_MCTR_DUTY_PCT 重新烧录。 */
+#define LIDAR_MCTR_PWM_HZ   10000        /* M_CTR PWM 频率 */
+#define LIDAR_MCTR_DUTY_PCT 12           /* 占空比 %：越小越慢；100=默认~10Hz；0=停转 */
 #define LIDAR_BINS          361          /* [-pi, pi], 1 deg */
 #define LIDAR_MAX_LSN       80
 
@@ -393,17 +397,41 @@ static volatile uint32_t g_lidar_rx_bytes = 0;
 
 static void lidar_mctr_init(void)
 {
-    gpio_config_t io = {
-        .pin_bit_mask = 1ULL << LIDAR_MCTR_GPIO,
-        .mode         = GPIO_MODE_OUTPUT,
-        .pull_up_en   = GPIO_PULLUP_DISABLE,
-        .pull_down_en = GPIO_PULLDOWN_DISABLE,
-        .intr_type    = GPIO_INTR_DISABLE,
+    /* MCPWM 输出 10kHz PWM 到 GPIO17（M_CTR）调速：占空比↑转速↑ */
+    mcpwm_timer_handle_t timer = NULL;
+    mcpwm_oper_handle_t oper = NULL;
+    mcpwm_cmpr_handle_t cmpr = NULL;
+    mcpwm_gen_handle_t gen = NULL;
+    const uint32_t res_hz = 1000000;                          /* 1MHz 计数 */
+    const uint32_t period = res_hz / LIDAR_MCTR_PWM_HZ;       /* 10kHz → 100 ticks */
+
+    mcpwm_timer_config_t tcfg = {
+        .group_id = 0,
+        .clk_src = MCPWM_TIMER_CLK_SRC_DEFAULT,
+        .resolution_hz = res_hz,
+        .count_mode = MCPWM_TIMER_COUNT_MODE_UP,
+        .period_ticks = period,
     };
-    ESP_ERROR_CHECK(gpio_config(&io));
-    gpio_set_level(LIDAR_MCTR_GPIO, 1);   /* 恒高 = 默认 6Hz（RacingTask 4 电机占满 LEDC，无通道可做 PWM） */
-    ESP_LOGI(TAG, "lidar M_CTR: GPIO%d 恒高 (默认 6Hz；LEDC 8 通道已全部给 4 路电机)",
-             LIDAR_MCTR_GPIO);
+    ESP_ERROR_CHECK(mcpwm_new_timer(&tcfg, &timer));
+    mcpwm_operator_config_t ocfg = { .group_id = 0 };
+    ESP_ERROR_CHECK(mcpwm_new_operator(&ocfg, &oper));
+    ESP_ERROR_CHECK(mcpwm_operator_connect_timer(oper, timer));
+    mcpwm_comparator_config_t ccfg = { .flags.update_cmp_on_tez = true };
+    ESP_ERROR_CHECK(mcpwm_new_comparator(oper, &ccfg, &cmpr));
+    mcpwm_generator_config_t gcfg = { .gen_gpio_num = LIDAR_MCTR_GPIO };
+    ESP_ERROR_CHECK(mcpwm_new_generator(oper, &gcfg, &gen));
+    ESP_ERROR_CHECK(mcpwm_generator_set_action_on_timer_event(gen,
+        MCPWM_GEN_TIMER_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, MCPWM_TIMER_EVENT_EMPTY,
+                                     MCPWM_GEN_ACTION_HIGH)));
+    ESP_ERROR_CHECK(mcpwm_generator_set_action_on_compare_event(gen,
+        MCPWM_GEN_COMPARE_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, cmpr, MCPWM_GEN_ACTION_LOW)));
+    uint32_t cmp_ticks = period * LIDAR_MCTR_DUTY_PCT / 100;
+    ESP_ERROR_CHECK(mcpwm_comparator_set_compare_value(cmpr, cmp_ticks));
+    ESP_ERROR_CHECK(mcpwm_timer_enable(timer));
+    ESP_ERROR_CHECK(mcpwm_timer_start_stop(timer, MCPWM_TIMER_START_NO_STOP));
+    ESP_LOGI(TAG, "lidar M_CTR PWM(MCPWM): GPIO%d %dHz duty=%d%% (%lu/%lu ticks)",
+             LIDAR_MCTR_GPIO, LIDAR_MCTR_PWM_HZ, LIDAR_MCTR_DUTY_PCT,
+             (unsigned long)cmp_ticks, (unsigned long)period);
 }
 
 static void lidar_uart_init(void)
@@ -750,7 +778,9 @@ static void micro_ros_task(void * arg)
         rcl_timer_t timer;
         rcl_timer_t scan_timer;
         ok &= (rclc_timer_init_default(&timer, &support, RCL_MS_TO_NS(20), timer_callback) == RCL_RET_OK);
-        ok &= (rclc_timer_init_default(&scan_timer, &support, RCL_MS_TO_NS(100), scan_timer_callback) == RCL_RET_OK);
+        /* /scan 用 20ms 轮询「是否有新完成帧」再发布（原 100ms 会与雷达帧率拍频，
+         * 发布间隔被量化成 100/200/300ms → 频率抖动大）；仅新帧才发，不制造重复帧 */
+        ok &= (rclc_timer_init_default(&scan_timer, &support, RCL_MS_TO_NS(20), scan_timer_callback) == RCL_RET_OK);
 
         rclc_executor_t executor;
         ok &= (rclc_executor_init(&executor, &support.context, 3, &allocator) == RCL_RET_OK);
