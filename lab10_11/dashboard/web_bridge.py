@@ -235,12 +235,21 @@ class Bridge:
         self.vers["pose"] = self.vers.get("pose", 0) + 1
 
     @staticmethod
-    def _pose_pack(msg, src="amcl"):
+    def _ros_stamp(hdr_stamp):
+        """把消息时间戳统一成 Unix 时间（看门狗按 stamp 年龄判断流）。
+        实车固件 /odom /scan /imu 用 esp_timer 上电秒数打戳（< 1e9，不是 Unix 时间），
+        直接乘 1000 与 Date.now() 比会永远「超时」→ 看板误报位姿断流冻结。
+        这类非 Unix 戳改用桥的收到时刻（与 realcar/clock_bridge.py 同口径）。"""
+        s = hdr_stamp.sec + hdr_stamp.nanosec * 1e-9
+        return s if s >= 1_000_000_000 else time.time()
+
+    @classmethod
+    def _pose_pack(cls, msg, src="amcl"):
         q = msg.pose.pose.orientation
         return {"x": msg.pose.pose.position.x, "y": msg.pose.pose.position.y,
                 "theta": 2.0 * math.atan2(q.z, q.w),
                 "cov": float(msg.pose.covariance[0]), "src": src,
-                "stamp": msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9}
+                "stamp": cls._ros_stamp(msg.header.stamp)}
 
     def on_map(self, msg):
         if self._first["map"]:
@@ -264,7 +273,7 @@ class Bridge:
         self.latest["scan"] = {
             "angle_min": float(msg.angle_min), "angle_increment": float(msg.angle_increment),
             "range_max": float(msg.range_max), "ranges": list(msg.ranges),
-            "stamp": msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9}
+            "stamp": self._ros_stamp(msg.header.stamp)}
         self.counters["scan"] = self.counters.get("scan", 0) + 1
         self.vers["scan"] = self.vers.get("scan", 0) + 1
 
@@ -296,7 +305,7 @@ class Bridge:
                     "h": float(d.bbox.size_y)})
         self.latest["detections"] = {
             "boxes": boxes,
-            "stamp": msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9}
+            "stamp": self._ros_stamp(msg.header.stamp)}
         self.counters["detections"] = self.counters.get("detections", 0) + 1
         self.vers["detections"] = self.vers.get("detections", 0) + 1
 
@@ -369,8 +378,7 @@ class Bridge:
                                            base64.b64encode(buf.tobytes()).decode(),
                                     "w": frame.shape[1], "h": frame.shape[0],
                                     "orig_w": raw.width, "orig_h": raw.height,
-                                    "stamp_sec": raw.header.stamp.sec +
-                                                 raw.header.stamp.nanosec * 1e-9})
+                                    "stamp_sec": self._ros_stamp(raw.header.stamp)})
                     except Exception as e:  # 编码失败只留痕，不崩桥
                         chain_append({"type": "chain_error", "bad": str(e)[:200],
                                       "note": "image 编码失败"})
