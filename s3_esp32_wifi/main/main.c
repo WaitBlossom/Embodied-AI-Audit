@@ -386,6 +386,11 @@ static void motor_control_task(void *arg)
 #define LIDAR_MCTR_DUTY_PCT 12           /* 占空比 %：越小越慢；100=默认~10Hz；0=停转 */
 #define LIDAR_BINS          361          /* [-pi, pi], 1 deg */
 #define LIDAR_MAX_LSN       80
+/* 噪点过滤（实车跑动时的孤立跳点）：一个点若在 ±2 格(±2°) 邻域内找不到距离相近的点，
+ * 判为噪点并从 /scan 中去掉（串口日志里仍会打印 raw 的 noise 计数）。0=关闭过滤 */
+#define LIDAR_NOISE_FILTER  1
+#define LIDAR_NOISE_GAP     2            /* 邻域半径（格） */
+#define LIDAR_NOISE_TOL(r)  (0.40f + 0.08f * (r))   /* 邻点距离容差 (m) */
 
 static float g_lidar_bins[LIDAR_BINS];
 static float g_lidar_ready[LIDAR_BINS];
@@ -490,6 +495,36 @@ static void lidar_handle_packet(const uint8_t *pkt, int count)
     }
 
     if (zero) {
+        /* ---- 串口监听：每帧扫描统计（含原始噪点计数，过滤前统计）---- */
+        static uint32_t scan_seq = 0;
+        uint8_t iso[LIDAR_BINS];
+        int valid = 0, noise = 0;
+        float rmin = 999.0f, rmax = 0.0f;
+        for (int i = 0; i < LIDAR_BINS; i++) {
+            iso[i] = 0;
+            float ri = g_lidar_bins[i];
+            if (ri <= 0.0f) continue;
+            valid++;
+            if (ri < rmin) rmin = ri;
+            if (ri > rmax) rmax = ri;
+            bool support = false;
+            for (int d = -LIDAR_NOISE_GAP; d <= LIDAR_NOISE_GAP && !support; d++) {
+                if (d == 0) continue;
+                int j = (i + d + LIDAR_BINS) % LIDAR_BINS;
+                float rj = g_lidar_bins[j];
+                if (rj > 0.0f && fabsf(rj - ri) <= LIDAR_NOISE_TOL(ri)) support = true;
+            }
+            if (!support) { iso[i] = 1; noise++; }
+        }
+        scan_seq++;
+        ESP_LOGI(TAG, "scan#%lu valid=%d noise=%d min=%.2f max=%.2f ok=%lu bad=%lu",
+                 (unsigned long)scan_seq, valid, noise, valid ? rmin : 0.0f, rmax,
+                 (unsigned long)g_lidar_ok_pkts, (unsigned long)g_lidar_cs_err);
+#if LIDAR_NOISE_FILTER
+        for (int i = 0; i < LIDAR_BINS; i++) {
+            if (iso[i]) g_lidar_bins[i] = 0.0f;     /* 去掉孤立噪点 */
+        }
+#endif
         taskENTER_CRITICAL(&g_lidar_mux);
         memcpy(g_lidar_ready, g_lidar_bins, sizeof(g_lidar_ready));
         memset(g_lidar_bins, 0, sizeof(g_lidar_bins));
