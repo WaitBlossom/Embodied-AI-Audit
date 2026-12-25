@@ -21,7 +21,7 @@ slam_toolbox:
     map_update_interval: 1.0        # 原 5.0：小场地地图更新更快
     resolution: 0.05
     min_laser_range: 0.12           # 原未设(0.0) → 启动告警；X3 Pro 最小 0.1m
-    max_laser_range: 4.0            # 原 12.0：远距射线制造大量噪声/星状条纹，裁到 4m
+    max_laser_range: 2.5            # 160cm 场地建图：墙在 ~0.8m，2.5m 足够且把场外远距射线裁掉
     minimum_time_interval: 0.15     # 原 0.5：每 0.5s 只用一帧，小场地慢了约束不够
     transform_timeout: 0.5          # 原 0.2：UDP 抖动下放宽 TF 等待
     tf_buffer_duration: 30.0
