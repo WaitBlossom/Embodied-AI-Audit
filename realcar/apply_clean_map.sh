@@ -6,7 +6,7 @@ export ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-20}
 export DISPLAY=:0
 cd ~/ProjectLab/realcar
 rm -f maps/realcar_map_clean_m0.* maps/realcar_map_clean_m1.*
-python3 build_map_from_history.py --in-pgm maps/realcar_map_latest.pgm --out-pgm maps/realcar_map_clean.pgm | tail -12
+python3 build_map_from_history.py --in-pgm maps/realcar_map.pgm --out-pgm maps/realcar_map_clean.pgm | tail -12
 python3 - <<'EOF'
 from PIL import Image
 import numpy as np

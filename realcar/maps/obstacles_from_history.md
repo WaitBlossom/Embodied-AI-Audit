@@ -1,6 +1,6 @@
 # 根据建图历史确定的障碍物（位置 / 大小）
 
-- 输入快照：`realcar_map_latest.pgm`（164×121 @ 0.05 m, origin=(-4.32,-2.97)）
+- 输入快照：`realcar_map.pgm`（164×121 @ 0.05 m, origin=(-4.32,-2.97)）
 - 合并半径 0px≈0.00m，丢弃 <3px 噪点；原始 occupied 418px → 障碍物 34 个（359px）
 - 输出地图：`realcar_map_clean.pgm` / `realcar_map_clean.yaml`；明细 `obstacles_from_history.csv`
 

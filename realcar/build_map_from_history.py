@@ -69,7 +69,7 @@ def components(mask):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--in-pgm", default="maps/realcar_map_latest.pgm")
+    ap.add_argument("--in-pgm", default="maps/realcar_map.pgm")
     ap.add_argument("--out-pgm", default="maps/realcar_map_clean.pgm")
     ap.add_argument("--merge-px", type=int, default=0, help="相邻像素合并半径（px）；0=按 8 邻域分块（物体级）")
     ap.add_argument("--min-px", type=int, default=3, help="小于此像素数的簇视为噪点")
