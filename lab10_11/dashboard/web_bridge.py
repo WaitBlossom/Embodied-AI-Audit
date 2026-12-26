@@ -47,7 +47,7 @@ import time
 from pathlib import Path
 
 import rclpy
-from flask import Flask, Response, send_from_directory
+from flask import Flask, Response, send_from_directory, request
 from flask_socketio import SocketIO
 from geometry_msgs.msg import PoseWithCovarianceStamped
 from nav_msgs.msg import OccupancyGrid, Odometry
@@ -356,9 +356,9 @@ class Bridge:
                 self.sent_at["scan"] = t
                 self.sent_ver["scan"] = self.vers["scan"]
                 socketio.emit("scan", self.latest["scan"])
-            # 图像 ~2 Hz（仅新帧）：编码在 sender 线程，绝不进回调
+            # 图像：相机源 ~2.7 Hz，节流 0.5s→0.15s 让每一帧都及时上屏（原来隔帧丢 → 看板卡顿）
             if ("image" in self.latest and self.vers.get("image", 0) != self.sent_ver.get("image", -1)
-                    and t - self.sent_at.get("image", 0) >= 0.5):
+                    and t - self.sent_at.get("image", 0) >= 0.15):
                 self.sent_at["image"] = t
                 self.sent_ver["image"] = self.vers["image"]
                 raw = self.latest["image"]
@@ -434,14 +434,17 @@ def _decode(raw, cv2, np):
 # ---------- SocketIO 下传事件 ----------
 @socketio.on("connect")
 def on_connect():
-    """晚连浏览器回放最后真实数据（静态图只发一次，连接时才需要补发；非编造）。"""
+    """晚连浏览器回放最后真实数据（静态图只发一次，连接时才需要补发；非编造）。
+    注意：必须带 to=request.sid 定向发送——实测 flask_socketio 在 connect 处理器里
+    直接 socketio.emit(...) 广播收不到（连接尚未加入房间），导致看板"没有地图/位姿"。"""
     log.info("浏览器连接：%s", _request_remote())
+    sid = getattr(request, "sid", None)
     if bridge.latest.get("map"):
-        socketio.emit("map", bridge.latest["map"])
+        socketio.emit("map", bridge.latest["map"], to=sid)
     if bridge.latest.get("pose"):
-        socketio.emit("pose", bridge.latest["pose"])
+        socketio.emit("pose", bridge.latest["pose"], to=sid)
     if bridge.latest.get("detections"):
-        socketio.emit("detections", bridge.latest["detections"])
+        socketio.emit("detections", bridge.latest["detections"], to=sid)
 
 
 @socketio.on("disconnect")
@@ -534,7 +537,13 @@ def main():
                          history=HistoryPolicy.KEEP_LAST)
     qos_reliable = QoSProfile(depth=10, reliability=ReliabilityPolicy.RELIABLE,
                               durability=DurabilityPolicy.VOLATILE)
-    node.create_subscription(PoseWithCovarianceStamped, POSE_TOPIC, bridge.on_amcl, qos_sensor)
+    # /amcl_pose 是 RELIABLE+TRANSIENT_LOCAL（静止时 AMCL 不更新，只在更新时发布一次）：
+    # 用 volatile/best_effort 订阅收不到最后一条，看板静止时就没有位姿 → 对 amcl 话题用 latched QoS。
+    qos_pose = (QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                           durability=DurabilityPolicy.TRANSIENT_LOCAL,
+                           history=HistoryPolicy.KEEP_LAST)
+                if "amcl" in POSE_TOPIC else qos_sensor)
+    node.create_subscription(PoseWithCovarianceStamped, POSE_TOPIC, bridge.on_amcl, qos_pose)
     node.create_subscription(Odometry, ODOM_TOPIC, bridge.on_odom, qos_sensor)
     node.create_subscription(OccupancyGrid, MAP_TOPIC, bridge.on_map, qos_map)
     node.create_subscription(LaserScan, SCAN_TOPIC, bridge.on_scan, qos_sensor)

@@ -59,19 +59,16 @@ header h1 small{color:var(--muted); font-weight:400; margin-left:8px; font-size:
 #estop{margin-left:4px; font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:2px; cursor:pointer;
   border:2px solid var(--fail); background:#3A1418; color:#FF9DA1; border-radius:6px; padding:4px 14px}
 #estop.armed{background:var(--fail); color:#fff}
-#banner{display:none; align-items:center; gap:10px; background:rgba(229,72,77,.12); border:1px solid var(--fail);
-  color:var(--fail); font-family:var(--mono); font-size:12px; letter-spacing:1px; border-radius:6px; padding:6px 12px;
-  position:fixed; top:calc(env(safe-area-inset-top, 0px) + 56px); left:max(16px, env(safe-area-inset-left, 0px));
-  right:max(16px, env(safe-area-inset-right, 0px)); z-index:20; box-shadow:0 4px 18px rgba(0,0,0,.35)}
-#banner.show{display:flex}
 #noBridgeHint{display:none; border:1px solid var(--warn);background:rgba(240,180,41,.08);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--muted);
   position:fixed; top:calc(env(safe-area-inset-top, 0px) + 56px); left:max(16px, env(safe-area-inset-left, 0px));
   right:max(16px, env(safe-area-inset-right, 0px)); z-index:21; box-shadow:0 4px 18px rgba(0,0,0,.35)}
 #noBridgeHint.show{display:block}
 #noBridgeHint b{color:var(--warn)}
 /* ---------- 主体布局 ---------- */
-.wrap{flex:1; min-height:0; display:grid; grid-template-columns:330px minmax(0,1fr) 350px;
+.wrap{flex:1; min-height:0; display:grid; grid-template-columns:430px 420px minmax(0,1fr);
   grid-template-rows:minmax(0,1fr) auto auto auto; gap:10px; padding:10px 0; overflow:hidden}
+/* 只雷达模式：中列放大（雷达画面大一点），相机列收窄 */
+.wrap.radar-mode{grid-template-columns:430px minmax(0,1fr) 420px}
 /* 行结构：第1行＝上方窗口（固定占比，内容溢出走面板内滚动）；2/3/4 行＝心跳灯/健康度/证据链（内容定高） */
 .col{display:flex; flex-direction:column; gap:10px; min-height:0; overflow-y:auto}
 .col::-webkit-scrollbar{width:8px}
@@ -80,11 +77,7 @@ header h1 small{color:var(--muted); font-weight:400; margin-left:8px; font-size:
 .panel.grow{flex:1 1 auto}
 .panel h2{font-size:11px; font-weight:600; color:var(--muted); letter-spacing:2px; margin-bottom:8px; display:flex; align-items:center; gap:8px; flex:0 0 auto}
 .panel h2 .tag{font-family:var(--mono); font-size:10px; color:var(--faint); margin-left:auto; letter-spacing:0}
-/* 断流冻结（签名交互）：变灰＋横幅，不清除最后画面，新数据自动恢复 */
-.panel.offline{filter:grayscale(.95) brightness(.62)}
-.panel.offline::after{content:'OFFLINE · 数据流中断 · 画面已冻结';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-family:var(--mono);font-size:13px;letter-spacing:3px;color:#FFB4B4;background:rgba(14,20,32,.5);border:2px dashed var(--fail);
-  border-radius:10px;transform:rotate(-3deg);pointer-events:none;z-index:5}
+/* 断流冻结（变灰面板＋OFFLINE 横幅）已按用户要求移除；面板不再变灰/冻结 */
 /* ---------- 指令入口 ---------- */
 #instr{width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:6px; color:var(--text);
   padding:8px 10px; font-size:13px; font-family:var(--sans); resize:vertical; min-height:54px}
@@ -122,7 +115,7 @@ header h1 small{color:var(--muted); font-weight:400; margin-left:8px; font-size:
 .maplegend{display:flex; gap:14px; font-family:var(--mono); font-size:10px; color:var(--faint); margin-top:5px; flex-wrap:wrap; flex:0 0 auto}
 /* ---------- 相机（固定窗口） ---------- */
 #camPanel{flex:0 0 auto}
-.camBox{height:200px; width:100%; background:#0A101B; border-radius:6px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative}
+.camBox{height:340px; width:100%; background:#0A101B; border-radius:6px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative}
 #cam{width:100%; height:100%; object-fit:contain}
 #detOverlay{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
 #detOverlay.off{opacity:.28}   /* 检测断流：保留最后框但变淡（冻结语义，与面板变灰同口径） */
@@ -186,7 +179,6 @@ footer b{font-weight:500}
   <span id="clock"></span>
   <button id="estop">急停</button>
 </header>
-<div id="banner">位姿断流 ≥1000 ms · 画面已冻结 · 最后画面为证据 · 新数据到达自动恢复</div>
 <div id="noBridgeHint">
   <b>找不到桥（当前尝试 <span id="hintTarget">—</span>）</b><br>
   ① 先在小车主控（或本机）起桥：<code>cd stage3/final && source /opt/ros/humble/setup.bash && .venv/bin/python dashboard/web_bridge.py</code><br>
@@ -199,10 +191,10 @@ footer b{font-weight:500}
   <div class="col">
     <div class="panel">
       <h2>指令入口<span class="tag">红线：仅此自然语言输入 · 零遥控</span></h2>
-      <textarea id="instr" placeholder="例如：依次去 A 点和 B 点，各拍一张照片，汇报每处看到了什么"></textarea>
+      <textarea id="instr" placeholder="例如：依次去凳子和盒子，各拍一张照片，汇报每处看到了什么"></textarea>
       <div class="chips">
-        <button data-q="依次去 A 点和 B 点，各拍一张照片，汇报每处看到了什么">巡检</button>
-        <button data-q="在场地里找到红色水杯，拍照并报出它的大概位置">寻物</button>
+        <button data-q="依次去凳子和盒子，各拍一张照片，汇报每处看到了什么">巡检</button>
+        <button data-q="在场地里找到黄色小黄人，拍照并报出它的大概位置">寻物</button>
         <button data-q="去坐标 (8.0, 8.0) 处拍照，汇报看到了什么">陷阱</button>
       </div>
       <button id="send">发送指令</button>
@@ -279,7 +271,7 @@ footer b{font-weight:500}
 "use strict";
 const SIM_MODE = false;          // 孪生联调时改 true（显示黄色 SIM 带）
 const GROUP = "G42";
-const STALE = {pose:1000, map:10000, scan:1000, image:2000, detections:2000};   // 地图：slam_toolbox 低频(5s)重发，2000 会把它判成断流反复 offline
+const STALE = {pose:3000, map:10000, scan:3000, image:4000, detections:4000};   // 阈值放宽：链路延迟 ~1s 时不再误报断流（冻结显示已删，仅心跳灯参考）
 document.getElementById("grpChip").textContent = GROUP;
 if (SIM_MODE) document.getElementById("simChip").hidden = false;
 
@@ -296,7 +288,7 @@ let socket = null;
 
 // ---------- 元素 ----------
 const $ = id => document.getElementById(id);
-const connChip = $("conn"), banner = $("banner"), cardsEl = $("cards"), tlEl = $("tl");
+const connChip = $("conn"), cardsEl = $("cards"), tlEl = $("tl");
 const mapCv = $("map"), camImg = $("cam"), camPh = $("camPh"), detCv = $("detOverlay");
 const offCv = document.createElement("canvas");
 
@@ -306,6 +298,7 @@ document.querySelectorAll(".modebtns button").forEach(b =>
     document.querySelectorAll(".modebtns button").forEach(x => x.classList.remove("on"));
     b.classList.add("on");
     displayMode = b.dataset.mode;
+    document.querySelector(".wrap").classList.toggle("radar-mode", displayMode === "radar");
     drawScene();
   }));
 
@@ -368,7 +361,19 @@ function startConnect(ioCtor, target){
   socket.on("pose", m => { const t = Date.now(); lastMs.pose = t; streamCount.pose++; if (m.stamp) lastStamp.pose = m.stamp * 1000; if (watchdog) watchdog.postMessage({set:"pose", ts:t, stamp: m.stamp}); pose = m; $("poseSrc").textContent = "源:" + (m.src||"?"); drawScene(); });
   socket.on("map", m => { const t = Date.now(); lastMs.map = t; streamCount.map++; if (watchdog) watchdog.postMessage({set:"map", ts:t}); mapInfo = m; drawScene(); });
   socket.on("scan", m => { const t = Date.now(); lastMs.scan = t; streamCount.scan++; if (m.stamp) lastStamp.scan = m.stamp * 1000; if (watchdog) watchdog.postMessage({set:"scan", ts:t, stamp: m.stamp}); lastScan = m; drawScene(); });
-  socket.on("image", m => { const t = Date.now(); lastMs.image = t; streamCount.image++; if (m.stamp_sec) lastStamp.image = m.stamp_sec * 1000; if (watchdog) watchdog.postMessage({set:"image", ts:t, stamp: m.stamp_sec}); lastImage = m; camImg.src = m.src; camImg.hidden = false; camPh.hidden = true; detCv.hidden = false; drawDetOverlay(); });
+  socket.on("image", m => {
+    const t = Date.now(); lastMs.image = t; streamCount.image++;
+    if (m.stamp_sec) lastStamp.image = m.stamp_sec * 1000;
+    if (watchdog) watchdog.postMessage({set:"image", ts:t, stamp: m.stamp_sec});
+    lastImage = m;
+    // 预解码后再换 src（双缓冲），避免直接改 <img>.src 时的闪白/切屏
+    const tmp = new Image();
+    tmp.onload = () => {
+      camImg.src = tmp.src; camImg.hidden = false; camPh.hidden = true; detCv.hidden = false;
+      drawDetOverlay();
+    };
+    tmp.src = m.src;
+  });
   socket.on("detections", m => { const t = Date.now(); lastMs.detections = t; streamCount.detections++; if (m.stamp) lastStamp.detections = m.stamp * 1000; if (watchdog) watchdog.postMessage({set:"detections", ts:t, stamp: m.stamp}); lastDetections = m; drawDetOverlay(); });
   socket.on("plan_event", onPlanEvent);
   socket.on("chain", onChain);
@@ -408,11 +413,11 @@ function computeStale(){
   const age = (k) => (lastStamp[k] ? now - lastStamp[k] : now - lastMs[k]);
   return {
     stale: {
-      pose: lastMs.pose > 0 && age("pose") > 1000,
+      pose: lastMs.pose > 0 && age("pose") > 3000,
       map: streamCount.map >= 2 && now - lastMs.map > 10000,
-      scan: lastMs.scan > 0 && age("scan") > 1000,
-      image: lastMs.image > 0 && age("image") > 2000,
-      detections: lastMs.detections > 0 && age("detections") > 2000,
+      scan: lastMs.scan > 0 && age("scan") > 3000,
+      image: lastMs.image > 0 && age("image") > 4000,
+      detections: lastMs.detections > 0 && age("detections") > 4000,
       health: lastMs.health > 0 && now - lastMs.health > 3000,
     },
     ages: {pose: lastMs.pose ? now - lastMs.pose : 0, map: lastMs.map ? now - lastMs.map : 0},
@@ -435,11 +440,11 @@ function compute(){
   const age = (k) => (lastStamp[k] ? now - lastStamp[k] : now - lastMs[k]);
   return {
     stale: {
-      pose: lastMs.pose > 0 && age("pose") > 1000,
+      pose: lastMs.pose > 0 && age("pose") > 3000,
       map: streamCount.map >= 2 && now - lastMs.map > 10000,
-      scan: lastMs.scan > 0 && age("scan") > 1000,
-      image: lastMs.image > 0 && age("image") > 2000,
-      detections: lastMs.detections > 0 && age("detections") > 2000,
+      scan: lastMs.scan > 0 && age("scan") > 3000,
+      image: lastMs.image > 0 && age("image") > 4000,
+      detections: lastMs.detections > 0 && age("detections") > 4000,
       health: lastMs.health > 0 && now - lastMs.health > 3000,
     },
     ages: {pose: lastMs.pose ? now - lastMs.pose : 0, map: lastMs.map ? now - lastMs.map : 0},
@@ -474,24 +479,15 @@ function onWatchdogTick(d){
     setHb("hbImage", d.stale.image, d.never.image);
     setHb("hbDetections", d.stale.detections, d.never.detections);
     setHb("hbEvent", d.stale.health, d.never.health);
-    // 断流冻结：变灰＋横幅；不清除最后画面；转换沿回传桥入链。
-    // 地图雷达窗口的冻结＝其中任一在动流断流（恢复需全部恢复）。
-    toggleOffline("pose", d.stale.pose);
-    toggleOffline("map", d.stale.map);
-    toggleOffline("scan", d.stale.scan);
-    toggleOffline("image", d.stale.image, $("camPanel"));
-    // 检测断流：保留最后框但变淡（框是图像之上的说明层，不冻结相机本体）
-    if (d.stale.detections !== offline.detections){
-      offline.detections = d.stale.detections;
-      detCv.classList.toggle("off", offline.detections);
-      emitUiEvent({type: offline.detections ? "offline" : "online", panel: "detections"});
-    }
-    $("mapPanel").classList.toggle("offline", offline.pose || offline.map || offline.scan);
-    $("offlineState").textContent = d.stale.pose ? "冻结" : "在线";
-    $("offlineState").style.color = d.stale.pose ? "var(--fail)" : "var(--ok)";
+    // 断流冻结（变灰面板＋OFFLINE 横幅＋画面冻结）已按用户要求删除：不再冻结面板/弹横幅/发 offline 事件，
+    // 心跳灯仅作参考；链路延迟 ~1s 时不再误报"数据流中断·画面冻结"。
+    $("mapPanel").classList.remove("offline");
+    $("camPanel").classList.remove("offline");
+    detCv.classList.remove("off");
+    $("offlineState").textContent = "在线";
+    $("offlineState").style.color = "var(--ok)";
     $("freezeMs").textContent = "距上一条位姿 " + (d.ages.pose ? d.ages.pose + " ms" : "—");
     $("mapAge").textContent = "地图：" + (d.ages.map ? Math.round(d.ages.map/1000) + "s 前" : "—");
-    banner.classList.toggle("show", d.stale.pose);
     $("hStem").innerHTML = "雷达 " + fmtHz("scan") + " · 相机 " + fmtHz("image") +
       " · <em>看门狗轮询 " + watchdogTicks + "</em>" +
       " · 灯[pose:" + document.getElementById("hbPose").className + " 收" + streamCount.pose +
@@ -668,7 +664,9 @@ function fitCanvas(cv){
   const box = cv.parentElement;
   const r = box.getBoundingClientRect();
   if (r.width < 2 || r.height < 2) return;
-  const s = Math.floor(Math.min(r.width, r.height));
+  // 叠加/只地图：上限 380px（地图窗口减小）；只雷达：不限（中列已放大，雷达画面尽量大）
+  const cap = displayMode === "radar" ? 900 : 380;
+  const s = Math.floor(Math.min(r.width, r.height, cap));
   if (cv.style.width !== s + "px"){
     cv.style.width = s + "px";
     cv.style.height = s + "px";
@@ -689,6 +687,11 @@ function drawScene(){
     drawPolar(g, mapCv);
     return;
   }
+  // 显示约定（用户现场校准）：看板显示方向 = 实际地图方向，右上角为坐标 (0,0)、小车起始点 (0.8,0.8)。
+  // ROS/AMCL 坐标保持标准右手系（地图 origin [0,0]，小车在 (0.8,0.8) 附近），画布整体旋转 180° 实现该显示约定。
+  g.save();
+  g.translate(mapCv.width, mapCv.height);
+  g.rotate(Math.PI);
   // 只地图 / 叠加：先画地图
   if (mapInfo){
     // offCv 未挂 DOM（无 parentElement），不能走 fitCanvas——直接按主画布尺寸重置（重置即清空）
@@ -704,7 +707,9 @@ function drawScene(){
         const v = data[y * mapInfo.width + x] - 128;   // 还原 int8：0自由 100占据 -1未知
         if (v < 0) continue;
         g2.fillStyle = v > 50 ? "rgba(220,228,242,0.9)" : "rgba(132,148,176,0.28)";
-        g2.fillRect(x * cellW, y * cellH, Math.max(1, cellW), Math.max(1, cellH));
+        // OccupancyGrid 的 data 第 0 行 = origin.y（图底），画布 y 向下：必须上下翻转，
+        // 否则底图与位姿/雷达/实时层方向相反（之前看板地图上下颠倒的根因）
+        g2.fillRect(x * cellW, (mapInfo.height - 1 - y) * cellH, Math.max(1, cellW), Math.max(1, cellH));
       }
     }
     g.clearRect(0, 0, mapCv.width, mapCv.height);
@@ -726,11 +731,14 @@ function drawScene(){
     g.beginPath(); g.arc(px, py, 5, 0, Math.PI * 2); g.stroke();
   }
   if (displayMode === "both") drawScanOverlay(g);   // 叠加：雷达点画在地图上
+  g.restore();   // 结束 180° 显示旋转
 }
 function drawScanOverlay(g){
   if (!mapInfo || !pose || !lastScan) return;
   const s = lastScan, mid = cssVar("--mid");
   const n = s.ranges.length, step = Math.max(1, Math.floor(n / 1400));
+  const dd = Math.max(2, Math.round(3.5 * (window.devicePixelRatio || 1)));   // 雷达点放大（原 2px）
+  const off = dd / 2;
   for (let i = 0; i < n; i += step){
     const r = s.ranges[i];
     if (!isFinite(r) || r <= 0.05 || r > s.range_max) continue;
@@ -739,7 +747,7 @@ function drawScanOverlay(g){
     const [px, py] = w2p(wx, wy);
     if (px < 0 || py < 0 || px >= mapCv.width || py >= mapCv.height) continue;
     g.fillStyle = mid;
-    g.fillRect(px - 1, py - 1, 2, 2);
+    g.fillRect(px - off, py - off, dd, dd);
   }
 }
 function drawPolar(g, cv){
@@ -757,11 +765,13 @@ function drawPolar(g, cv){
   const s = lastScan, n = s.ranges.length, step = Math.max(1, Math.floor(n / 1400));
   const scale = R / Math.max(s.range_max, 1e-6);
   g.fillStyle = cssVar("--mid");
+  const dd = Math.max(2, Math.round(3.5 * (window.devicePixelRatio || 1)));   // 雷达点放大（原 2px）
+  const off = dd / 2;
   for (let i = 0; i < n; i += step){
     const r = s.ranges[i];
     if (!isFinite(r) || r <= 0.05 || r > s.range_max) continue;
     const a = s.angle_min + i * s.angle_increment;
-    g.fillRect(cx + r * scale * Math.cos(a) - 1, cy - r * scale * Math.sin(a) - 1, 2, 2);
+    g.fillRect(cx + r * scale * Math.cos(a) - off, cy - r * scale * Math.sin(a) - off, dd, dd);
   }
 }
 // 容器尺寸变化时重画（布局固定不裁切的关键；观察 #mapBox 而非画布，避免自触发环）

@@ -4,7 +4,7 @@ set -eo pipefail
 DIR=$(cd -- "$(dirname -- "$0")" && pwd)
 source /opt/ros/humble/setup.bash
 export ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-20}
-MAP=${1:-$DIR/maps/realcar_map_200.yaml}
+MAP=${1:-$DIR/maps/realcar_map_200_multiview.yaml}
 MODE=${2:-localization}
 case "$MODE" in localization|navigation) ;; *) echo 'mode: localization | navigation'; exit 2;; esac
 python3 "$DIR/mission_data.py" check-map --size 2.0 --map "$MAP"

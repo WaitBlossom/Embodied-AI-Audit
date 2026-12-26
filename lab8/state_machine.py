@@ -243,10 +243,13 @@ class StateMachine:
                         failed = res
                         break
                 if failed is None:
-                    report = self._report("完成（全部步骤执行，干跑）",
-                                          ["五规则全部通过（①–⑤，含计划长度闸）",
-                                           f"执行 {len(plan.tool_calls)} 个工具调用"],
-                                          plan)
+                    # 只有干跑执行器才标注"干跑"；实车真执行（agent_serve）不能误标预演
+                    _dry = type(self.executor).__name__ == "DryRunExecutor"
+                    report = self._report(
+                        "完成（全部步骤执行，干跑）" if _dry else "完成（全部步骤执行）",
+                        ["五规则全部通过（①–⑤，含计划长度闸）",
+                         f"执行 {len(plan.tool_calls)} 个工具调用"],
+                        plan)
                     state = REPORTING
                     continue
                 if replan_count < self.max_replans:

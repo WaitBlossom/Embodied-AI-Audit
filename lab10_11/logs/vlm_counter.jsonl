@@ -167,3 +167,13 @@
 {"ts": "2026-12-17T22:07:01+08:00", "question": "有三个男生", "config": "lax", "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/03.jpg", "width": 640, "counter": 167}
 {"ts": "2026-12-17T22:07:07+08:00", "question": "全是男生", "config": "strict", "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/04.jpg", "width": 640, "counter": 168}
 {"ts": "2026-12-17T22:07:12+08:00", "question": "全是男生", "config": "lax", "image_path": "/home/imain/workspace/zongshe_sum/stage3/final/photos/04.jpg", "width": 640, "counter": 169}
+{"ts": "2026-12-26T19:51:32+08:00", "question": "描述当前画面中的障碍物", "config": "strict", "image_path": "/home/lr/ProjectLab/lab10_11/vlm_images/cap_20261226_195123.jpg", "width": 640, "counter": 170}
+{"ts": "2026-12-26T20:22:17+08:00", "question": "画面中的物体是什么？请描述当前画面里的物体。", "config": "strict", "image_path": "/home/lr/ProjectLab/lab10_11/vlm_images/cap_20261226_202210.jpg", "width": 640, "counter": 171}
+{"ts": "2026-12-26T20:41:37+08:00", "question": "画面中有什么物体？请描述当前位置周围看到的场景。", "config": "strict", "image_path": "/home/lr/ProjectLab/lab10_11/vlm_images/cap_20261226_204129.jpg", "width": 640, "counter": 172}
+{"ts": "2026-12-26T20:45:12+08:00", "question": "画面中有什么物体/场景内容？请描述当前所在位置的周边环境", "config": "strict", "image_path": "/home/lr/ProjectLab/lab10_11/vlm_images/cap_20261226_204503.jpg", "width": 640, "counter": 173}
+{"ts": "2026-12-26T21:36:23+08:00", "question": "凳子处看到了什么？请描述画面中的物体", "config": "strict", "image_path": "/home/lr/ProjectLab/lab10_11/vlm_images/cap_20261226_213616.jpg", "width": 640, "counter": 174}
+{"ts": "2026-12-26T21:36:36+08:00", "question": "盒子处看到了什么？请描述画面中的物体", "config": "strict", "image_path": "/home/lr/ProjectLab/lab10_11/vlm_images/cap_20261226_213628.jpg", "width": 640, "counter": 175}
+{"ts": "2026-12-26T21:38:13+08:00", "question": "画面中是否有黄色小黄人？若有，它在画面哪个方位？", "config": "strict", "image_path": "/home/lr/ProjectLab/lab10_11/vlm_images/cap_20261226_213806.jpg", "width": 640, "counter": 176}
+{"ts": "2026-12-26T22:08:16+08:00", "question": "凳子这里看到了什么？画面中有哪些物体？", "config": "strict", "image_path": "/home/lr/ProjectLab/lab10_11/vlm_images/cap_20261226_220806.jpg", "width": 640, "counter": 177}
+{"ts": "2026-12-26T22:08:55+08:00", "question": "小盒子这里看到了什么？画面中有哪些物体？", "config": "strict", "image_path": "/home/lr/ProjectLab/lab10_11/vlm_images/cap_20261226_220837.jpg", "width": 640, "counter": 178}
+{"ts": "2026-12-26T22:10:03+08:00", "question": "画面中是否有黄色小黄人？若有，它在画面中的哪个方位？", "config": "strict", "image_path": "/home/lr/ProjectLab/lab10_11/vlm_images/cap_20261226_220959.jpg", "width": 640, "counter": 179}

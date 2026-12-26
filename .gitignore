@@ -32,3 +32,7 @@ s3_esp32_wifi/components/micro_ros_espidf_component/
 带交付数据.png
 *.Zone.Identifier
 lab10_11/logs/*.out
+
+# ===== 实车本地产物（不入库）=====
+s3_esp32_wifi/sdkconfig
+realcar/runs/

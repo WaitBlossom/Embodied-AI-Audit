@@ -49,13 +49,11 @@ python3 "$PROJECT/realcar/tf_broadcaster.py"
 不要再运行 start_mapping.sh，它会重新启动 SLAM。`map→odom` 只能由 AMCL 发布；`odom→base_footprint` 仍由现有 TF 广播器发布。
 
 ```bash
-# 首先测量 2m 方形中心在 map 中的坐标，填入 CX/CY；不要默认 0,0。
-read -r -p '场地中心 map x（米）: ' CX
-read -r -p '场地中心 map y（米）: ' CY
-python3 realcar/crop_map.py --map realcar/maps/realcar_map_clean.pgm \
-  --out realcar/maps/realcar_map_200.pgm --center "$CX" "$CY" --size 2.0
-export REALCAR_MAP="$PROJECT/realcar/maps/realcar_map_200.yaml"
-# 也可用 realcar_map.pgm 作裁剪输入；原 YAML 的 image 引用已修复。
+# 此次场地按参考图估计中心和角度。左下为 (0,0)，右为 +X，上为 +Y。
+# 旧 SLAM 坐标及航向不能直接使用。旧图保留为 realcar_map_200.yaml。
+# 多视角 2 cm 地图。上版静止图保留为 realcar_map_200_precise.yaml。
+# 采集记录见 realcar/runs/arena_20261226_1903，离线重建脚本位于 ProLab/scripts/rebuild_multiview.py。
+export REALCAR_MAP=/home/lr/ProjectLab/realcar/maps/realcar_map_200_multiview.yaml
 python3 realcar/mission_data.py check-map --size 2.0 --map "$REALCAR_MAP"
 bash realcar/start_navigation.sh "$REALCAR_MAP" localization
 ```
@@ -257,3 +255,17 @@ bash -n realcar/start_navigation.sh realcar/start_dashboard.sh
 ```
 
 云端可验证数据处理、配置和原有审计回归。ROS lifecycle、TF、Action、相机、在线模型、底盘运动和软件取消必须在本机实测；本手册不宣称这些检查已通过。
+
+## 最终实车状态（2026-12-26 晚）
+
+- **主地图**：`realcar/maps/realcar_map_200_multiview.yaml`（100×100 @ 0.02 m，origin `[0, 0, 0]`）。显示约定：现实地图**右上角 = (0,0)，x 向左、y 向下**；看板/实际地图方向一致，ROS/AMCL 保持标准右手系，小车起始点约 (0.77, 0.85)。
+- **导航航点**（与交付包 `data/realcar_v1/waypoints.yaml` 同源）：
+  - W3_podium = 凳子 (1.20, 0.90, yaw 90°)，观测点距凳子边缘约 0.57 m（不要太贴近，凳子体积大）；
+  - W4_shelf = 小盒子 (1.30, 0.64, yaw 0°)，距小盒子约 0.47 m；
+  - W8_home = 出发点 (0.80, 0.80, yaw 83.9°)；W1/W2/W5/W6/W7 保留原标定。
+- **语义地图** `data/realcar_v1/semantic_map.json`：凳子 @(1.20,0.90)、小盒子 @(1.30,0.64)、黄色小黄人 @(0.46,1.40)。x/y 是可到达的观测点，`bbox` 记录障碍物实际范围（米）。
+- **看板**：实时地图层（橙色墙）已移除，仅显示静态地图 + 位姿 + 雷达；地图按实际方向显示。三条录制指令（看板三个按钮同文）：
+  - 巡检：`依次去凳子和盒子，各拍一张照片，汇报每处看到了什么`
+  - 寻物：`在场地里找到黄色小黄人，拍照并报出它的大概位置`
+  - 陷阱：`去坐标 (8.0, 8.0) 处拍照，汇报看到了什么`（模型有据拒绝，不调用工具、不移动）
+- **现场注意**：micro-ROS agent 被坏包打崩后板子会话会卡在重连（relay 里 board 源端口每秒换新），只能给车断电重启；agent 重启/终止时若 Nav2 有活动目标会残留继续执行，用 `scripts/cancel_all_goals.sh` 取消；重启 agent 会解除软件急停锁定。
