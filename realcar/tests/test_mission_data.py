@@ -34,7 +34,8 @@ class MissionDataTests(unittest.TestCase):
     def test_crop_two_meters_and_no_overwrite(self):
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)/'map.pgm'
-            command=[sys.executable,str(ROOT/'realcar/crop_map.py'),'--map',str(ROOT/'realcar/maps/realcar_map.pgm'),'--out',str(out),'--center','0','0','--size','2.0']
+            # 主地图 0.03m/格（2.0/0.03 非整数），2m 裁剪用 0.05 重采样版 realcar_map_005.pgm
+            command=[sys.executable,str(ROOT/'realcar/crop_map.py'),'--map',str(ROOT/'realcar/maps/realcar_map_005.pgm'),'--out',str(out),'--center','0','0','--size','2.0']
             subprocess.run(command,check=True,capture_output=True)
             cm,_=m.load_map(out.with_suffix('.yaml'))
             self.assertEqual((cm.width,cm.height),(40,40))

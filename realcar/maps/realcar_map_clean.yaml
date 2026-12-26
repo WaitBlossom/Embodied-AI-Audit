@@ -1,7 +1,7 @@
 image: realcar_map_clean.pgm
 mode: trinary
-resolution: 0.05
-origin: [-4.320, -2.970, 0]
+resolution: 0.03
+origin: [-3.000, -4.850, 0]
 negate: 0
 occupied_thresh: 0.65
 free_thresh: 0.25

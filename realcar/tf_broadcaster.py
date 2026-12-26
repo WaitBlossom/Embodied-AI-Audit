@@ -43,11 +43,12 @@ class TfBroadcaster(Node):
         self.tf = TransformBroadcaster(self)
         self.stf = StaticTransformBroadcaster(self)
 
-        # 静态偏移：TODO 量实车再改。初值 base_footprint==base_link；
-        # 雷达高于底盘约 0.10 m（先按 0.10，建图后用 rviz 核对）。
+        # 静态偏移（2026-12-26 实测）：车体 23cm(长×x) × 15cm(宽×y)，base_footprint=车体中心；
+        # 雷达距车前面 12cm → x = 0.23/2 - 0.12 = -0.005 m；
+        # 雷达距车右面 8cm → y = -0.15/2 + 0.08 = +0.005 m；z≈0.10 m。
         self.stf.sendTransform([
             make_static("base_footprint", "base_link", 0.0, 0.0, 0.0),
-            make_static("base_link", "laser_frame", 0.0, 0.0, 0.10),
+            make_static("base_link", "laser_frame", -0.005, 0.005, 0.10),
         ])
 
         self.create_subscription(Odometry, "/odom_ros", self.on_odom, 10)

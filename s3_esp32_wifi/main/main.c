@@ -67,11 +67,11 @@ static const char *TAG = "S3";
 /* ==================== 小车参数（参考 RacingTask，lab2 四电机底盘） ==================== */
 #define PI                              (3.14159265358979f)
 
-/* 轮距：2026-12-25 第二轮标定（在 WC=198.1/WB=0.288 固件上测）：
- *   rotation odom角/实测角 = 2.560/2.443 = 1.0477
- *   distance k = 0.855/0.864 = 0.9899（轮周长 198.1→196.1，odom 角度同比 ×0.9899）
- *   CAR_WHEEL_BASE = 0.288 × 0.9899 × 1.0477 = 0.2987 m（RacingTask 图纸值 0.31） */
-#define CAR_WHEEL_BASE                  (0.2987f)
+/* 轮距：2026-12-26 第三轮标定（雷达镜像修复后 exp_rot_sign.py 激光实测真实转角）：
+ *   odom角/激光实测角 = 0.9766 (wz0.5 1.5s) / 0.9820 (wz0.5 3s) / 0.9731 (wz0.4 3s)，均值 0.9772
+ *   → odom 转角偏小 ~2.3%：CAR_WHEEL_BASE = 0.2987 × 0.9772 = 0.2919 m
+ *   （此前 2026-12-25 人工量角标定 0.2987 误差较大，已由激光实测替代） */
+#define CAR_WHEEL_BASE                  (0.2919f)
 
 /* 编码器脉冲转距离系数（同 RacingTask motor.h）
  * 2026-12-25 两轮实测标定：
@@ -484,8 +484,13 @@ static void lidar_handle_packet(const uint8_t *pkt, int count)
         if (a >= 360.0f) a -= 360.0f;
         if (a < 0.0f) a += 360.0f;
 
-        /* 与 ydlidar_ros2_driver(reversion=false,inverted=false) 一致：
-         * raw 0..360 -> ROS [-180,180]，索引 idx = (raw>180 ? raw-180 : raw+180) */
+        /* 实车雷达角度方向与 ROS 逆时针约定左右镜像（2026-12-26 实测转向时扫描云
+         * 与 odom 旋转方向相反；车左转扫到的东西出现在右侧）：绕车头轴翻转 a -> 360 - a。
+         * 0°/180°（正前/正后）不变，左右互换，再按原 raw 0..360 -> ROS [-180,180] 入桶。 */
+        a = 360.0f - a;
+        if (a >= 360.0f) a -= 360.0f;
+
+        /* raw 0..360 -> ROS [-180,180]，索引 idx = (raw>180 ? raw-180 : raw+180) */
         int deg = (int)ceilf(a);
         if (deg >= 360) deg -= 360;
         int idx = (deg > 180) ? (deg - 180) : (deg + 180);
