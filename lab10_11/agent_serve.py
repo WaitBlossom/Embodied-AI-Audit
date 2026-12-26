@@ -110,7 +110,7 @@ class NavigateExecutor:
     def __init__(self, node):
         from nav2_msgs.action import NavigateToPose
         from rclpy.action import ActionClient
-        from rclpy.action.client import GoalStatus
+        from action_msgs.msg import GoalStatus
         self._Nav2 = NavigateToPose
         self._GoalStatus = GoalStatus
         self._node = node
@@ -123,22 +123,24 @@ class NavigateExecutor:
         self._estop.set()
 
     def _precheck(self, x, y):
-        """地图预检：越界/占据直接 FAILED＋原因（缺地图服务则跳过，标注）。"""
+        """地图预检：越界/占据直接 FAILED＋原因（缺地图服务或未知栅格拒绝）。"""
         if not self._map_cli.wait_for_service(timeout_sec=3.0):
-            return True, "（/map_server/map 不可用，跳过预检）"
+            return False, "地图服务不可用"
         from nav_msgs.srv import GetMap
         fut = self._map_cli.call_async(GetMap.Request())
         t0 = time.time()
         while not fut.done() and time.time() - t0 < 3.0:
             time.sleep(0.05)
         if not fut.done():
-            return True, "（GetMap 超时，跳过预检）"
+            return False, "GetMap 超时"
         om = fut.result().map
-        cx = int(round((x - om.info.origin.position.x) / om.info.resolution))
-        cy = int(round((y - om.info.origin.position.y) / om.info.resolution))
+        cx = math.floor((x - om.info.origin.position.x) / om.info.resolution)
+        cy = math.floor((y - om.info.origin.position.y) / om.info.resolution)
         if not (0 <= cx < om.info.width and 0 <= cy < om.info.height):
             return False, "目标超出地图边界"
         v = om.data[cy * om.info.width + cx]
+        if v < 0:
+            return False, "目标位于未知区域"
         if v >= 50:
             return False, f"目标位于障碍内（占据值 {v}）"
         return True, ""
@@ -150,8 +152,12 @@ class NavigateExecutor:
         try:
             x, y = float(a["x"]), float(a["y"])
             theta = float(a.get("theta", 0.0))
+            if hasattr(self, "resolver"):
+                theta = self.resolver.theta_for(ToolCall("navigate_to", a))
         except (KeyError, TypeError, ValueError) as e:
             return {"ok": False, "reason": f"参数缺失/非法（{e}）——缺字段拒绝执行"}
+        if not all(math.isfinite(v) for v in (x, y, theta)):
+            return {"ok": False, "reason": "目标坐标/朝向必须为有限值"}
         ok, why = self._precheck(x, y)
         if not ok:
             return {"ok": False, "reason": f"[navigate_to 预检] {why}"}
@@ -162,7 +168,8 @@ class NavigateExecutor:
         goal.pose.pose.position.x, goal.pose.pose.position.y = x, y
         goal.pose.pose.orientation.z = math.sin(theta / 2.0)
         goal.pose.pose.orientation.w = math.cos(theta / 2.0)
-        self._estop.clear()
+        if self._estop.is_set():
+            return {"ok": False, "reason": "急停已锁定，请检查现场后重启 agent"}
         t0 = time.time()
         fut = self._cli.send_goal_async(goal)
         while not fut.done() and time.time() - t0 < 10.0:
@@ -214,7 +221,7 @@ def capture_executor(call):
     q = call.get("arguments", {}).get("question", "")
     if not VLM_CMD:
         return {"ok": False, "reason": "VLM_CMD 未配置"}
-    cmd = shlex.split(VLM_CMD.replace("{q}", q))
+    cmd = [part.replace("{q}", q) for part in shlex.split(VLM_CMD)]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
     except subprocess.TimeoutExpired:
@@ -265,6 +272,8 @@ def dispatch_executor(nav):
     def run(call_dict):
         _last_exec.clear()
         name = call_dict.get("name")
+        if nav._estop.is_set():
+            return {"ok": False, "reason": "急停已锁定，请检查现场后重启 agent"}
         if name == "navigate_to":
             res = nav(call_dict)
         elif name == "capture_and_describe":
@@ -463,11 +472,19 @@ def main():
     ap.add_argument("--waypoints", default=str(WAYPOINTS_PATH), help="航点表 yaml（label→坐标）")
     ap.add_argument("--log", default=str(LOG_DIR / "audit_log_G42.jsonl"), help="事件 JSONL")
     args = ap.parse_args()
+    # Keep planner world state and executor on the same calibrated table.
+    import tools as planner_tools
+    os.environ["WAYPOINTS_PATH"] = args.waypoints
+    planner_tools.WAYPOINTS, planner_tools.ADJACENCY, planner_tools.DEFAULT_POSITION = planner_tools.load_waypoints(args.waypoints)
+    planner_tools.NAMED_POINTS = [w["id"] for w in planner_tools.WAYPOINTS]
 
     rclpy.init()
     node = rclpy.create_node("agent_serve")
     _pub_events = node.create_publisher(String, "/agent/plan_events", 10)
     nav = NavigateExecutor(node)
+    nav.resolver = TargetResolver(args.waypoints)
+    if not args.dry_run and nav.resolver.all_zero_poses():
+        raise ValueError("拒绝真执行：航点仍为全零占位")
     busy = threading.Event()
 
     if os.environ.get("BATTERY_PERCENT"):

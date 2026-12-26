@@ -4,13 +4,13 @@
 
 用法：
   python3 crop_map.py --map maps/realcar_map.pgm --out maps/realcar_map_160.pgm \
-                      --center 0 0 --size 1.6
+                      --center 0 0 --size 2.0
 
---center x y  有效边界中心（地图世界坐标，m；默认 0 0 = 机器人起点）
---size L      有效边界边长（m；默认 1.6 → 160cm × 160cm）
+--center x y  有效边界中心（地图世界坐标，m；必须现场测量）
+--size L      有效边界边长（m；默认 2.0 → 200cm × 200cm）
 分辨率/阈值沿用原 yaml；输出同名 .yaml，origin 按新图左下角计算。
 """
-import argparse, os, re
+import argparse, os, re, math
 
 def read_pgm(path):
     data = open(path, "rb").read()
@@ -49,14 +49,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--map", required=True, help="输入 .pgm（同目录需有同名 .yaml）")
     ap.add_argument("--out", required=True, help="输出 .pgm")
-    ap.add_argument("--center", nargs=2, type=float, default=[0.0, 0.0],
-                    help="有效边界中心 (x y) 米，默认 0 0")
-    ap.add_argument("--size", type=float, default=1.6, help="有效边界边长（米），默认 1.6")
+    ap.add_argument("--center", nargs=2, type=float, required=True,
+                    help="有效边界中心 (x y) 米，必须现场测量")
+    ap.add_argument("--size", type=float, default=2.0, help="有效边界边长（米），默认 2.0")
     args = ap.parse_args()
 
     yaml_path = os.path.splitext(args.map)[0] + ".yaml"
     meta = read_yaml(yaml_path)
     res = meta["resolution"]
+    if not math.isfinite(args.size) or args.size <= 0 or res <= 0:
+        raise ValueError("size/resolution 必须为正")
+    if not all(math.isfinite(v) for v in args.center) or abs(meta["origin"][2]) > 1e-9:
+        raise ValueError("中心必须有限，输入地图 yaw 必须为 0")
+    if not math.isclose(args.size / res, round(args.size / res), abs_tol=1e-6):
+        raise ValueError("边长必须为分辨率的整数倍")
+    if os.path.exists(args.out) or os.path.exists(os.path.splitext(args.out)[0] + ".yaml"):
+        raise FileExistsError("输出已存在，使用新文件名保留原成果")
     ox, oy = meta["origin"][0], meta["origin"][1]
     magic, w, h, maxv, pix = read_pgm(args.map)
 
@@ -69,10 +77,10 @@ def main():
     keep = 0
     for nr in range(n):                   # nr: 0 = 顶行（y 最大）
         ny = ny0 + (n - 1 - nr + 0.5) * res
-        oy_i = int(round((h - 1) - (ny - oy) / res))
+        oy_i = h - 1 - math.floor((ny - oy) / res)
         for nc in range(n):
             nx = nx0 + (nc + 0.5) * res
-            ox_i = int(round((nx - ox) / res))
+            ox_i = math.floor((nx - ox) / res)
             if 0 <= oy_i < h and 0 <= ox_i < w:
                 v = pix[oy_i * w + ox_i]
                 out[nr * n + nc] = v

@@ -41,3 +41,7 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p speed:=0.15 -
 
 硬件/固件要点：雷达 X3 Pro UART1 RX=GPIO18(115200)，M_CTR=GPIO17 用 MCPWM 10kHz PWM 12% 调速（~6Hz）；
 板子固件每帧串口打印 `scan#n valid/noise/min/max`（COM7 115200）并开启孤立噪点过滤。
+
+## 实车定位、导航与看板联调
+
+见 [A–D 操作手册](README_NAVIGATION.md)。本任务使用 2m×2m 任务地图；旧 arena_160 为历史模板，勿用于新任务。新入口：`start_navigation.sh`、`start_dashboard.sh`；现场航点由 `mission_data.py` 采集并导出到交付目录。

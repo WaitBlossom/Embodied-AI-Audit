@@ -1,0 +1,88 @@
+# 必须现场逐点标定；null 不是可执行坐标。
+waypoints:
+- id: W1_door
+  name: 门口
+  aliases:
+  - 大门
+  - 实验室门口
+  pose:
+    x: null
+    y: null
+    yaw: null
+  calibrated: false
+- id: W2_charge
+  name: 充电站
+  aliases:
+  - 充电桩
+  - 充电点
+  pose:
+    x: null
+    y: null
+    yaw: null
+  calibrated: false
+- id: W3_podium
+  name: 讲台
+  aliases:
+  - 教师位
+  pose:
+    x: null
+    y: null
+    yaw: null
+  calibrated: false
+- id: W4_shelf
+  name: 器材架
+  aliases:
+  - 货架
+  - 工具架
+  pose:
+    x: null
+    y: null
+    yaw: null
+  calibrated: false
+- id: W5_window
+  name: 窗边
+  aliases:
+  - 靠窗区域
+  pose:
+    x: null
+    y: null
+    yaw: null
+  calibrated: false
+- id: W6_bench
+  name: 实验台
+  aliases:
+  - 学生实验桌
+  pose:
+    x: null
+    y: null
+    yaw: null
+  calibrated: false
+- id: W7_trash
+  name: 垃圾桶
+  aliases:
+  - 垃圾箱
+  pose:
+    x: null
+    y: null
+    yaw: null
+  calibrated: false
+- id: W8_home
+  name: 出发点
+  aliases:
+  - 车库
+  - 起始位
+  pose:
+    x: null
+    y: null
+    yaw: null
+  calibrated: false
+adjacency:
+- - W2_charge
+  - W4_shelf
+- - W3_podium
+  - W5_window
+- - W6_bench
+  - W7_trash
+- - W1_door
+  - W8_home
+default_position: W8_home

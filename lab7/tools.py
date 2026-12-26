@@ -4,6 +4,7 @@
 单一事实来源：llm_planner 的 OpenAI tools 列表与 schema_check 的 jsonschema 判据都从这里派生，
 避免两处 schema 不一致（description 写给模型读，required/type 是机器可执行的判据）。"""
 
+import os
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -117,7 +118,7 @@ SYSTEM_PROMPT = (
 #
 # pose 现为「建图后标定」前的占位 0.0——本课判读只看 label 是否命中清单，
 # 坐标不参与判分，故占位不影响任务 7-1 的干跑；建图完成后回填即可。
-WAYPOINT_FILE = Path(__file__).with_name("waypoints.yaml")
+WAYPOINT_FILE = Path(os.environ.get("WAYPOINTS_PATH", str(Path(__file__).with_name("waypoints.yaml"))))
 
 _FALLBACK_WAYPOINTS = [
     {"id": "W1_door", "name": "门口", "aliases": ["大门", "实验室门口"],
@@ -153,6 +154,8 @@ def load_waypoints(path=WAYPOINT_FILE):
         if not isinstance(waypoints, list) or not waypoints:
             raise ValueError("waypoints 列表为空")
     except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError):
+        if os.environ.get("WAYPOINTS_PATH"):
+            raise
         return _FALLBACK_WAYPOINTS, _FALLBACK_ADJACENCY, _FALLBACK_DEFAULT
     return waypoints, (data.get("adjacency") or []), (data.get("default_position") or "")
 
